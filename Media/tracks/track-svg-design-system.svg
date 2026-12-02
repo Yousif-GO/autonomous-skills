@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="270" viewBox="0 0 1100 270" role="img" aria-labelledby="title desc">
+  <title id="title">av-svg-docs Living Design System Specimen</title>
+  <desc id="desc">Visual specimen showing the permanent AutoE2E-inspired animated GitHub SVG tokens: midnight canvas, semantic color swatches, wires-behind-boxes flow, visible-at-t0 sheen bar, and zero-JS SMIL motion.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14102a"/><stop offset="1" stop-color="#0a222d"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <clipPath id="sbar"><rect x="34" y="176" width="312" height="18" rx="9"/></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .sheen { animation: sheen 3s ease-in-out infinite; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.8; stroke-dasharray: 4 16; stroke-linecap: round; animation: flow 1.3s linear infinite; }
+      .ping { animation: ping 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes sheen { 0% { transform: translateX(0); } 75%, 100% { transform: translateX(380px); } }
+      @keyframes flow { to { stroke-dashoffset: -40; } }
+      @keyframes ping { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1100" height="270" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="270" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="268" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="42" fill="#f472b6" font-size="11.5" font-weight="800" letter-spacing="2.4">PERMANENT DESIGN SYSTEM · av-svg-docs (AUTOE2E STRATEGY)</text>
+  <text x="34" y="72" fill="#ffffff" font-size="24" font-weight="900">Zero-JS Animated SVGs Built for GitHub Markdown</text>
+
+  <!-- Color Swatches -->
+  <g transform="translate(34 94)">
+    <rect width="124" height="46" rx="10" fill="#a24bf5" fill-opacity="0.2" stroke="#a24bf5"/><text x="62" y="21" text-anchor="middle" fill="#e9d5ff" font-size="11" font-weight="800">PRIMARY</text><text x="62" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#a24bf5</text>
+    <rect x="136" width="124" height="46" rx="10" fill="#5ee0d6" fill-opacity="0.18" stroke="#5ee0d6"/><text x="198" y="21" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="800">FLOW / HI</text><text x="198" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#5ee0d6</text>
+    <rect x="272" width="124" height="46" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399"/><text x="334" y="21" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="800">ISO SAFETY</text><text x="334" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#34d399</text>
+    <rect x="408" width="124" height="46" rx="10" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa"/><text x="470" y="21" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="800">RACE / SIM</text><text x="470" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#60a5fa</text>
+    <rect x="544" width="124" height="46" rx="10" fill="#f5b041" fill-opacity="0.18" stroke="#f5b041"/><text x="606" y="21" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">THERMAL</text><text x="606" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#f5b041</text>
+    <rect x="680" width="136" height="46" rx="10" fill="#ef4444" fill-opacity="0.18" stroke="#f472b6"/><text x="748" y="21" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="800">BLIND SPOT</text><text x="748" y="37" text-anchor="middle" fill="#cbd5e1" font-size="10">#ef4444 → #f472b6</text>
+    <rect x="828" width="204" height="46" rx="10" fill="#131b2e" stroke="#475569"/><text x="930" y="21" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">VISUAL QA REQUIRED</text><text x="930" y="37" text-anchor="middle" fill="#9aa7bf" font-size="10">XML + Headless Chrome PNG</text>
+  </g>
+
+  <!-- Live Primitive Demos -->
+  <text x="34" y="166" fill="#cbd5e1" font-size="11.5" font-weight="800">1. VISIBLE-AT-t0 SHEEN BAR</text>
+  <rect x="34" y="176" width="312" height="18" rx="9" fill="url(#brand)"/>
+  <g clip-path="url(#sbar)"><rect class="sheen" x="-30" y="176" width="70" height="18" fill="url(#sheen)"/></g>
+  <text x="34" y="216" fill="#9aa7bf" font-size="11">Full bar at frame 0 + continuous metallic sweep</text>
+
+  <text x="396" y="166" fill="#cbd5e1" font-size="11.5" font-weight="800">2. WIRES BEHIND BOXES + PING</text>
+  <path d="M404 185 H680" stroke="#2d4c5e" stroke-width="2.4"/>
+  <path class="flow" d="M404 185 H680"/>
+  <rect x="444" y="171" width="90" height="28" rx="8" fill="#131c33" stroke="#5ee0d6"/>
+  <text x="489" y="189" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Node A</text>
+  <rect x="570" y="171" width="90" height="28" rx="8" fill="#131c33" stroke="#a24bf5"/>
+  <text x="615" y="189" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Node B</text>
+  <circle class="ping" cx="404" cy="185" r="5" fill="none" stroke="#5ee0d6" stroke-width="1.6"/>
+  <circle cx="404" cy="185" r="4" fill="#5ee0d6"/>
+  <text x="396" y="216" fill="#9aa7bf" font-size="11">Boxes always render above animated paths</text>
+
+  <text x="742" y="166" fill="#cbd5e1" font-size="11.5" font-weight="800">3. SMIL TRAJECTORY MOTION</text>
+  <path d="M750 192 Q835 170 910 192 T1052 182" fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="5 7"/>
+  <g>
+    <rect x="-10" y="-6" width="20" height="12" rx="3.5" fill="#5ee0d6"/>
+    <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto" path="M750 192 Q835 170 910 192 T1052 182"/>
+  </g>
+  <text x="742" y="216" fill="#9aa7bf" font-size="11">100% native GitHub camo-safe (zero JS)</text>
+</svg>

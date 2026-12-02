@@ -10,6 +10,12 @@ description: >-
 
 # Autonomous Driving Datasets, Hugging Face & Closed-Loop Simulation
 
+<p align="center">
+  <img src="../../../Media/tracks/track-training-nrrft.svg" alt="Autonomous Driving Datasets, Hugging Face & Closed-Loop Simulation" width="100%">
+</p>
+
+> **Navigation:** [← Training & Data Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when selecting public datasets, verifying licensing/gating, pulling shards without filling disk space, or setting up closed-loop evaluation.
 
 ## Reference Manual

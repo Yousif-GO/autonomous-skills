@@ -1,6 +1,6 @@
 {
   "name": "autonomous-skills",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Autonomous vehicle engineering skills for Antigravity and Claude Code: comma four, Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, TUM Frenetix, PoliMi ActThinkAbstain, industry patterns, NR-RFT training, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/VAMOS/MAT, CVaR-MPPI, Bekker terramechanics, DARPA RACER/BARN, mining/ag/construction), and 4-gate ISO 11270 safety validation.",
   "author": {
     "name": "Yousif-GO",
@@ -25,6 +25,7 @@
     "./skills/core/ask-av",
     "./skills/core/av-architecture-review",
     "./skills/core/av-safety-gate",
+    "./skills/core/av-svg-docs",
     "./skills/hardware-and-openpilot/comma4-openpilot-baseline",
     "./skills/hardware-and-openpilot/jetson-orin-nx-deployment",
     "./skills/models-and-research/frontier-ad-models",

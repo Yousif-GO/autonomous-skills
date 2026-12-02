@@ -10,6 +10,12 @@ description: >-
 
 # Industry Autonomous Driving Patterns & Transferable Lessons
 
+<p align="center">
+  <img src="../../../Media/tracks/track-research-ecosystem.svg" alt="Industry Production Architectures & 6 Transferable Lessons" width="100%">
+</p>
+
+> **Navigation:** [← Models & Research Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill to ground architecture trade-offs in what billion-dollar production programs actually deployed in 2025–2026.
 
 ## Reference Manual

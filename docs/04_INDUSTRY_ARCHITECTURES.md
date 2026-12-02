@@ -1,5 +1,11 @@
 # Industry Autonomous Driving Architectures (2025–2026) & Transferable Lessons for Comma Four
 
+<p align="center">
+  <img src="../Media/tracks/track-research-ecosystem.svg" alt="04_INDUSTRY_ARCHITECTURES" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🧠 Research Track](../skills/models-and-research/README.md) · [🏠 Repo Home](../README.md)
+
 Across 2025–2026, major autonomous driving programs converged on **end-to-end neural policies trained with world-model simulation and reinforcement learning (RL)** while diverging on sensor/compute philosophy (pure-vision fleet-trained stacks vs. multi-sensor L4 stacks). This document summarizes every major program and extracts the exact engineering lessons transferable to a **comma four + Jetson Orin NX 16GB** lateral-only stack.
 
 ---

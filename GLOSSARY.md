@@ -1,5 +1,11 @@
 # Autonomous Driving Domain Glossary
 
+<p align="center">
+  <img src="./Media/tracks/track-core-navigator.svg" alt="Autonomous Skills Navigation Map" width="100%">
+</p>
+
+> **Navigation:** [🏠 Repo Home](./README.md) · [🧭 Skills Map](./skills/README.md) · [📚 Reference Manuals](./docs/README.md)
+
 Canonical vocabulary shared across all skills in `autonomous-skills`.
 
 - **ActThinkAbstain:** Complexity-aware adaptive VLA inference framework (PoliMi AIRLab, MIT) that classifies each scene into **Act** (fast reactive loop), **Think** (wake gated VLM), or **Abstain** (conservative fallback / alert).

@@ -1,5 +1,11 @@
 # Hardware & Openpilot Baseline (Comma Four, Jetson Orin NX 16GB, Chestnut eGPU)
 
+<p align="center">
+  <img src="../Media/tracks/track-hardware-usb3.svg" alt="01_HARDWARE_AND_OPENPILOT_BASELINE" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🔧 Hardware Track](../skills/hardware-and-openpilot/README.md) · [🏠 Repo Home](../README.md)
+
 This document details the exact hardware specifications, openpilot 0.9.8–0.11.2 architectural evolution, MADS lateral-only decoupling, offline navigation primitives, and thermal/power constraints for building on top of a **comma four**.
 
 ---

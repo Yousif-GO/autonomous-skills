@@ -232,7 +232,7 @@ def make_pillars() -> str:
 def make_stats() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-labelledby="title desc">
   <title id="title">Autonomous Skills at a glance</title>
-  <desc id="desc">14 modular skills, 9 technical reference manuals, 3 full-spectrum autonomy domains, and 4 mandatory ISO 11270 safety validation gates.</desc>
+  <desc id="desc">15 modular skills, 9 technical reference manuals, 3 full-spectrum autonomy domains, and 4 mandatory ISO 11270 safety validation gates.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#140f2a"/><stop offset="1" stop-color="#0a2027"/>
@@ -254,7 +254,7 @@ def make_stats() -> str:
   <rect x="1" y="1" width="998" height="118" rx="20" fill="url(#bg)" stroke="url(#brand)" stroke-opacity="0.45"/>
   <path d="M250 24V96M500 24V96M750 24V96" stroke="#ffffff" stroke-opacity="0.08"/>
   <g transform="translate(34 0)">
-    <text x="0" y="60" class="v">14<tspan class="u" dx="6">skills</tspan></text>
+    <text x="0" y="60" class="v">15<tspan class="u" dx="6">skills</tspan></text>
     <text x="0" y="84" class="l">MODULAR WORKFLOWS</text>
     <rect class="bar" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
@@ -999,7 +999,7 @@ def main() -> None:
     write_svg(MEDIA_README / "section-01-architecture.svg", make_section("01", "Dual-Loop Architecture", "How comma four &amp; Jetson Orin NX decouple safety from reasoning", "#a24bf5", 374))
     write_svg(MEDIA_README / "section-02-benchmarks.svg", make_section("02", "Benchmarks &amp; Reality Gaps", "Hardware compute, VLA latency physics, and outdoor perception", "#5ee0d6", 448))
     write_svg(MEDIA_README / "section-03-safety.svg", make_section("03", "4-Gate Safety Protocol", "Mandatory ISO 11270 pre-road validation sequence", "#34d399", 386))
-    write_svg(MEDIA_README / "section-04-catalog.svg", make_section("04", "Skill Catalog", "14 progressive-disclosure skills across 6 tracks", "#60a5fa", 254))
+    write_svg(MEDIA_README / "section-04-catalog.svg", make_section("04", "Skill Catalog", "15 progressive-disclosure skills across 6 tracks", "#60a5fa", 254))
     write_svg(MEDIA_README / "section-05-quickstart.svg", make_section("05", "30-Second Setup", "Install once for Google Antigravity, Claude Code, or Gemini CLI", "#f472b6", 292))
 
     write_svg(MEDIA_CHARTS / "arch-dual-loop-comma4.svg", make_dual_loop_arch())

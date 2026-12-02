@@ -9,6 +9,12 @@ description: >-
 
 # AV Architecture Review
 
+<p align="center">
+  <img src="../../../Media/charts/arch-dual-loop-comma4.svg" alt="Dual-Loop Reference Architecture Audit Baseline" width="100%">
+</p>
+
+> **Navigation:** [← Core Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill whenever reviewing a proposed autonomous driving stack, hardware BOM, model deployment plan, or openpilot integration.
 
 ## Reference Manuals

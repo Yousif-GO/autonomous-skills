@@ -1,5 +1,11 @@
 # Autonomous Driving Datasets & Hugging Face Model Catalog
 
+<p align="center">
+  <img src="../Media/tracks/track-training-nrrft.svg" alt="06_DATASETS_AND_HF_CATALOG" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🏋️ Training Track](../skills/training-and-data/README.md) · [🏠 Repo Home](../README.md)
+
 > **Disk Space Policy:** Full autonomous driving datasets range from tens of gigabytes to **133 TB**. This workspace stores **all Hugging Face model/dataset metadata cards and READMEs locally** under `huggingface/` (zero bloat), and provides `scripts/download_datasets_selective.sh` so you can pull only the specific shards or quantized weights you need.
 
 ---

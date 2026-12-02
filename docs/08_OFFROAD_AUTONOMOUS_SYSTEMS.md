@@ -1,5 +1,11 @@
 # Off-Road Autonomous Driving Systems (2025–2026): Commercial Landscape, Academic Frontier, Open Ecosystem & Competition Strategies
 
+<p align="center">
+  <img src="../Media/tracks/track-offroad-terrain.svg" alt="08_OFFROAD_AUTONOMOUS_SYSTEMS" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🚜 Off-Road Track](../skills/offroad/README.md) · [🏠 Repo Home](../README.md)
+
 Between late 2024 and December 2026, off-road autonomous driving shifted from constrained single-OEM pilot fleets toward **scaled mixed-fleet commercialization** and **foundation-model-driven perception**. Commercially, capital and industrial partnerships concentrated around **retrofit-first heavy equipment autonomy** and **embodiment-agnostic physical AI**, while academic research moved beyond static geometric occupancy grids toward foundation-vision traversability, velocity-conditioned dynamics, 3D Gaussian occupancy, and GNSS-denied radar/thermal fusion.
 
 > **Three Structural Evidence Limits (2025–2026):**

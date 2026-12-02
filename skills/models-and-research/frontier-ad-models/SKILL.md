@@ -9,6 +9,12 @@ description: >-
 
 # Frontier Open-Source Autonomous Driving Models
 
+<p align="center">
+  <img src="../../../Media/charts/chart-vla-latency-blind-distance.svg" alt="Perception and VLA Inference Latency vs Blind Travel at 250 km/h" width="100%">
+</p>
+
+> **Navigation:** [← Models & Research Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when comparing or integrating 2026 VLAs, camera-first BEV reactive planners, or single-camera world-action models.
 
 ## Reference Manual

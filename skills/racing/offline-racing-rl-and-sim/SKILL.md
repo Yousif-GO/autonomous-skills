@@ -10,6 +10,12 @@ description: >-
 
 # Offline Racing RL, World Models, Vision Policies & Simulation
 
+<p align="center">
+  <img src="../../../Media/tracks/track-racing-apex.svg" alt="Offline Racing RL, Vision-Only Policies, World Models & Sim-to-Real" width="100%">
+</p>
+
+> **Navigation:** [← Autonomous Racing Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when training vision-only or multi-modal racing policies offline, bridging sim-to-real, selecting open racing datasets, or deciding how to use VLAs and world models without violating high-speed latency budgets.
 
 ## Reference Manual

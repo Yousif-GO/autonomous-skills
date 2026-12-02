@@ -10,6 +10,12 @@ description: >-
 
 # Comma Four & Openpilot Baseline
 
+<p align="center">
+  <img src="../../../Media/tracks/track-hardware-usb3.svg" alt="Comma Four + Jetson Orin NX 16GB Single-Cable USB 3 Architecture" width="100%">
+</p>
+
+> **Navigation:** [← Hardware & Openpilot Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill for Setup 1 (standalone comma four), fork selection, MADS lateral-only configuration, `mapd` offline navigation, and interfacing with openpilot's `msgq`/Cereal, `modeld`, `plannerd`, `controlsd`, and `opendbc/safety/`.
 
 ## Reference Manual

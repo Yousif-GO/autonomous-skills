@@ -1,5 +1,11 @@
 # Frontier Open-Source Autonomous Driving Models & Benchmarks (2026)
 
+<p align="center">
+  <img src="../Media/tracks/track-research-ecosystem.svg" alt="02_FRONTIER_MODELS_AND_BENCHMARKS" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🧠 Research Track](../skills/models-and-research/README.md) · [🏠 Repo Home](../README.md)
+
 This document catalogs and critiques the leading 2026 open-source autonomous driving models on GitHub and Hugging Face, focusing on **camera compatibility with comma four**, **Jetson Orin NX 16GB memory/latency feasibility**, **navigation conditioning**, **licensing**, and the **open-loop vs. closed-loop reality gap**.
 
 ---

@@ -1,5 +1,11 @@
 # CLAUDE.md — Autonomous Skills Repository
 
+<p align="center">
+  <img src="./Media/tracks/track-core-navigator.svg" alt="Autonomous Skills Navigation Map" width="100%">
+</p>
+
+> **Navigation:** [🏠 Repo Home](./README.md) · [🧭 Skills Map](./skills/README.md) · [📚 Reference Manuals](./docs/README.md) · [🎨 SVG Docs Standard](./skills/core/av-svg-docs/SKILL.md)
+
 This repository is a modular collection of **autonomous driving engineering skills** compatible with **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Codex**, and `npx skills`.
 
 ## Operating Rules for Agents Working in This Repo
@@ -13,5 +19,5 @@ This repository is a modular collection of **autonomous driving engineering skil
    - Wrap neural outputs in a deterministic kinematic shield (e.g., TUM Frenetix single-track feasibility check).
    - Respect real hardware & thermal envelopes (Jetson Orin Nano = 8 GB max / no HW video encoder; Orin NX 16GB = 157 TOPS, 102.4 GB/s, 40 W fanless derates to 35 °C ambient; comma four wide+narrow ≠ binocular stereo).
    - Respect open-loop vs. closed-loop reality gap and require all 4 pre-road validation gates.
-3. **Validate Before Committing:** Run `npm run check` (or `node scripts/check-frontmatter.mjs`) after adding or editing any `SKILL.md` to verify YAML frontmatter and `.claude-plugin/plugin.json` registration.
+3. **Validate Before Committing:** Run `npm run check` (`node scripts/check-frontmatter.mjs`) after adding or editing any `SKILL.md`, and follow `skills/core/av-svg-docs/SKILL.md` (`npm run svgs` + headless Chrome PNG visual QA) whenever editing animated SVGs or docs.
 4. **Keep Large Binaries Out of Git:** Never commit model weights, datasets, or cloned external repos here. Users can pull the optional research pack with `python3 scripts/download_ad_research_pack.py`.

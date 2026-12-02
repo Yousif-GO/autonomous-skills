@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="296" viewBox="0 0 1100 296" role="img" aria-labelledby="title desc">
+  <title id="title">Autonomous Skills Interactive Navigation Map</title>
+  <desc id="desc">Animated routing map from ask-av into Street Hardware, Frontier Models, Training Pipeline, Autonomous Racing, Off-Road Field Autonomy, and converging on the 4-Gate Safety Check and Animated SVG Docs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#110c24"/><stop offset="1" stop-color="#071e28"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#5ee0d6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h { fill: #ffffff; font-size: 13px; font-weight: 800; }
+      .s { fill: #9aa7bf; font-size: 10.5px; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.4; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.6s linear infinite; }
+      .ping { animation: ping 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      @keyframes ping { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1100" height="296" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="296" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="294" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="42" fill="#5ee0d6" font-size="11.5" font-weight="800" letter-spacing="2.4">SKILL NAVIGATION MAP · PROGRESSIVE DISCLOSURE</text>
+  <text x="34" y="72" fill="#ffffff" font-size="24" font-weight="900">Pick Your Domain Track → Build Safely → Ship Verified</text>
+
+  <!-- Routing metro wires BEHIND nodes -->
+  <path d="M214 182 H286 V122 H838 V182 H882" stroke="#2d485d" stroke-width="2" fill="none"/>
+  <path d="M214 182 H882" stroke="#2d485d" stroke-width="2" fill="none"/>
+  <path d="M214 182 H286 V242 H838 V182 H882" stroke="#2d485d" stroke-width="2" fill="none"/>
+  <path class="flow" d="M214 182 H286 V122 H838 V182 H882"/>
+  <path class="flow" d="M214 182 H882"/>
+  <path class="flow" d="M214 182 H286 V242 H838 V182 H882"/>
+
+  <!-- Start Node: ask-av -->
+  <rect x="34" y="142" width="180" height="80" rx="14" fill="#1c133a" stroke="#a24bf5" stroke-width="2"/>
+  <circle class="ping" cx="56" cy="164" r="5" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+  <circle cx="56" cy="164" r="4.5" fill="#c084fc"/>
+  <text x="70" y="168" class="h">START: ask-av</text>
+  <text x="50" y="190" class="s">Routes any AD prompt</text>
+  <text x="50" y="206" class="s">to the exact track</text>
+
+  <!-- 6 Track Stations (2 columns × 3 rows) -->
+  <rect x="322" y="96" width="224" height="52" rx="12" fill="#131c33" stroke="#a24bf5" stroke-opacity="0.5"/>
+  <text x="338" y="118" class="h">1. Hardware &amp; Openpilot</text>
+  <text x="338" y="136" class="s">Comma 4 · Orin NX · JetLink · MADS</text>
+
+  <rect x="578" y="96" width="224" height="52" rx="12" fill="#131c33" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="594" y="118" class="h">2. Models &amp; Research</text>
+  <text x="594" y="136" class="s">VLAs · TUM · PoliMi · Industry</text>
+
+  <rect x="322" y="156" width="224" height="52" rx="12" fill="#102134" stroke="#5ee0d6" stroke-opacity="0.5"/>
+  <text x="338" y="178" class="h">3. Training &amp; Simulation</text>
+  <text x="338" y="196" class="s">NR-RFT · Distill · CARLA · AlpaSim</text>
+
+  <rect x="578" y="156" width="224" height="52" rx="12" fill="#151938" stroke="#60a5fa" stroke-opacity="0.6"/>
+  <text x="594" y="178" class="h">4. Autonomous Racing</text>
+  <text x="594" y="196" class="s">SPARK · tkDNN · Sony AI · Cosmos 3</text>
+
+  <rect x="322" y="216" width="224" height="52" rx="12" fill="#0d2522" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="338" y="238" class="h">5. Off-Road &amp; Field</text>
+  <text x="338" y="256" class="s">4D Radar · GOOSE · PIVOT · Chrono</text>
+
+  <rect x="578" y="216" width="224" height="52" rx="12" fill="#23142d" stroke="#f472b6" stroke-opacity="0.55"/>
+  <text x="594" y="238" class="h">6. Core &amp; SVG Docs</text>
+  <text x="594" y="256" class="s">Arch Review · av-svg-docs</text>
+
+  <!-- Finish Node: Safety Gate -->
+  <rect x="882" y="136" width="184" height="92" rx="14" fill="#0d2922" stroke="#34d399" stroke-width="2"/>
+  <text x="974" y="164" text-anchor="middle" class="h">av-safety-gate</text>
+  <text x="974" y="184" text-anchor="middle" fill="#bbf7d0" font-size="11">4 Sequential Gates</text>
+  <text x="974" y="201" text-anchor="middle" fill="#bbf7d0" font-size="11">ISO 11270 · &lt;1.0 s</text>
+  <text x="974" y="218" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="800">CLEARED FOR ROAD</text>
+</svg>

@@ -1,5 +1,7 @@
 # Master Guidelines for Autonomous Driving Development (Comma Four + Jetson Orin NX 16GB)
 
+> **Navigation:** [📚 All Manuals](./README.md) · [🧭 Skills Map](../skills/README.md) · [🏠 Repo Home](../README.md)
+
 <p align="center">
   <img src="../Media/charts/flow-4-safety-gates.svg" alt="Mandatory 4-Gate Pre-Road Validation Protocol" width="100%">
 </p>

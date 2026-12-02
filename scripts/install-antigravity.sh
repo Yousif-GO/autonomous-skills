@@ -27,7 +27,8 @@ description: >-
   radar, thermal IR, DINOv3/SigLIP2/SAM3, PIVOT, VAMOS, MAT, GOOSE 2D/3D
   PTv3+PPT, CVaR-MPPI, Bekker terramechanics, elevation_mapping_cupy, Project
   Chrono, Verti-Bench, DARPA RACER, BARN, mining/ag/construction retrofits),
-  and mandatory 4-gate ISO 11270 safety validation.
+  animated GitHub SVG documentation (`av-svg-docs`), and mandatory 4-gate
+  ISO 11270 safety validation.
 ---
 
 # Autonomous Skills Collection (`Yousif-GO/autonomous-skills`)
@@ -45,6 +46,7 @@ A pullable collection of autonomous vehicle engineering skills from [Yousif-GO/a
 - **[ask-av](./repo/skills/core/ask-av/SKILL.md)** — Router to pick the right AV skill, architecture tier, and safety workflow.
 - **[av-architecture-review](./repo/skills/core/av-architecture-review/SKILL.md)** — 7-point audit against safety invariants, Orin NX 16GB RAM/thermal budgets, camera geometry, and licenses.
 - **[av-safety-gate](./repo/skills/core/av-safety-gate/SKILL.md)** — Mandatory 4-Gate Pre-Road Validation Protocol & ISO 11270 panda checks.
+- **[av-svg-docs](./repo/skills/core/av-svg-docs/SKILL.md)** — Permanent AutoE2E-style zero-JS animated GitHub SVG design system, gotcha guards, and Chrome visual QA workflow.
 
 ## Hardware & Openpilot (`./repo/skills/hardware-and-openpilot/`)
 

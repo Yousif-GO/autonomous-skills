@@ -10,6 +10,12 @@ description: >-
 
 # University Autonomous Driving Stacks
 
+<p align="center">
+  <img src="../../../Media/tracks/track-research-ecosystem.svg" alt="University Robotics Stacks, Frontier Models & Industry Convergence" width="100%">
+</p>
+
+> **Navigation:** [← Models & Research Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when adding **deterministic kinematic verification**, **complexity-aware VLM gating**, **structured Behavior Trees**, or **OSM SD-map priors** to a neural driving stack.
 
 ## Reference Manual

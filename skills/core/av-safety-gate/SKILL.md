@@ -9,6 +9,12 @@ description: >-
 
 # AV Safety Gate — Mandatory 4-Gate Pre-Road Validation Protocol
 
+<p align="center">
+  <img src="../../../Media/charts/flow-4-safety-gates.svg" alt="Mandatory 4-Gate Pre-Road Safety Validation Protocol" width="100%">
+</p>
+
+> **Navigation:** [← Core Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 No fine-tuned ONNX policy, external neural planner, or Jetson Orin NX navigation loop may be driven on a public road until it passes **all 4 gates sequentially**.
 
 ## Reference Manuals

@@ -9,6 +9,12 @@ description: >-
 
 # Ask AV — Autonomous Driving Skill Router
 
+<p align="center">
+  <img src="../../../Media/tracks/track-core-navigator.svg" alt="Autonomous Skills Navigation Map" width="100%">
+</p>
+
+> **Navigation:** [← Core Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill to route any autonomous vehicle question, design session, or implementation task to the exact right skill and reference manual.
 
 ## 1. Pick Your Architecture Tier First
@@ -21,12 +27,14 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 | Offline auto-labeling, NR-RFT intervention mining, or teacher-student distillation | **Workstation Teacher → Edge Student** | `comma4-training-pipeline`, `frontier-ad-models`, `av-datasets-and-sim` |
 | High-speed (200–300+ km/h) or scaled (F1TENTH/FSD/Drone) autonomous racing | **Motorsport & Edge Racing** | `autonomous-racing-perception`, `offline-racing-rl-and-sim`, `university-av-stacks` |
 | Unstructured off-road (ag, mining, construction, forestry, defense, DARPA RACER, BARN, GOOSE) | **Off-Road & Field Autonomy** | `offroad-perception-and-traversability`, `offroad-control-commercial-and-competitions`, `university-av-stacks` |
+| Creating or updating animated GitHub SVG docs, diagrams, charts, or READMEs | **Animated Visual Docs** | `av-svg-docs` |
 
 ## 2. Skill Directory Map
 
-- **Core Governance & Safety:**
+- **Core Governance, Safety & Visual Docs:**
   - `skills/core/av-architecture-review/SKILL.md` — Audit any AD architecture against the 7 safety invariants, RAM/thermal budgets, and licenses.
   - `skills/core/av-safety-gate/SKILL.md` — Mandatory 4-Gate Pre-Road Validation & ISO 11270 / panda / MADS / Frenetix review.
+  - `skills/core/av-svg-docs/SKILL.md` — Permanent AutoE2E-style animated GitHub SVG design system, gotcha guards & visual QA.
 - **Hardware & Openpilot:**
   - `skills/hardware-and-openpilot/comma4-openpilot-baseline/SKILL.md` — Comma four specs, openpilot 0.9.8–0.11.2, MADS, `mapd`, `Desire`, forks.
   - `skills/hardware-and-openpilot/jetson-orin-nx-deployment/SKILL.md` — Orin NX 16GB vs. Nano 8GB vs. Chestnut, JetLink USB 3, thermal/power, dual-loop RAM budgets.

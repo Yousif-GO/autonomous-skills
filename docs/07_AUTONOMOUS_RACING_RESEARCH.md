@@ -1,5 +1,11 @@
 # Offline and Autonomous Racing Research (2024–2026): Camera Perception, Competitions, Datasets & Models
 
+<p align="center">
+  <img src="../Media/tracks/track-racing-apex.svg" alt="07_AUTONOMOUS_RACING_RESEARCH" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🏎️ Racing Track](../skills/racing/README.md) · [🏠 Repo Home](../README.md)
+
 Between 2024 and late 2026, autonomous racing moved from single-car oval time trials to multi-car, wheel-to-wheel competition on Formula 1 and road-course circuits at **250–300+ km/h** across the **Indy Autonomous Challenge (IAC)**, **Abu Dhabi Autonomous Racing League (A2RL)**, **RoboRacer (F1TENTH)**, and **Formula Student Driverless (FSD)**. While LiDAR and radar remain the primary range backbones on full-scale racecars, cameras play a critical complementary role in **low-latency heading estimation**, **semantic disambiguation**, **surround-view redundancy**, and **end-to-end vision policy learning**.
 
 ---

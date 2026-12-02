@@ -1,5 +1,11 @@
 # AGENTS.md — Autonomous Driving Agent Guidelines
 
+<p align="center">
+  <img src="./Media/tracks/track-core-navigator.svg" alt="Autonomous Skills Navigation Map" width="100%">
+</p>
+
+> **Navigation:** [🏠 Repo Home](./README.md) · [🧭 Skills Map](./skills/README.md) · [📚 Reference Manuals](./docs/README.md) · [🎨 SVG Docs Standard](./skills/core/av-svg-docs/SKILL.md)
+
 This file defines universal instructions for AI coding agents (**Antigravity**, **Claude Code**, **Gemini CLI**, **Codex**, **Cursor**, **Windsurf**) operating on autonomous vehicle projects with `autonomous-skills`.
 
 ## Core Workflow

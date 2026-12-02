@@ -9,6 +9,12 @@ description: >-
 
 # Comma Four Training, Fine-Tuning & Distillation Pipeline
 
+<p align="center">
+  <img src="../../../Media/tracks/track-training-nrrft.svg" alt="Comma Four Training Pipeline: NR-RFT Intervention Mining & Teacher Distillation" width="100%">
+</p>
+
+> **Navigation:** [← Training & Data Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when building datasets from comma four recordings (`rlog.zst`, `fcamera.hevc`, `ecamera.hevc`), fine-tuning `driving_policy.onnx`, mining disengagement recoveries (NR-RFT), or distilling a workstation teacher into an edge TensorRT/ONNX student.
 
 ## Reference Manual

@@ -11,6 +11,12 @@ description: >-
 
 # Off-Road Control, Terramechanics, Competitions & Commercial Playbooks
 
+<p align="center">
+  <img src="../../../Media/charts/chart-offroad-traversability.svg" alt="Off-Road Traversability, Terramechanics Control & Competition Benchmarks" width="100%">
+</p>
+
+> **Navigation:** [← Off-Road & Field Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when building off-road mapping/control stacks, enforcing terramechanics and OOD safety barriers, preparing for live field robotics trials (BARN, DARPA RACER, FRE, IGVC), or designing commercial off-road autonomy architectures.
 
 ## Reference Manual

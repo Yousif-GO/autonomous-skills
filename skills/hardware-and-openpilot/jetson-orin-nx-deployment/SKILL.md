@@ -8,6 +8,12 @@ description: >-
 
 # Jetson Orin NX 16GB Deployment (Setup 2 & Setup 3)
 
+<p align="center">
+  <img src="../../../Media/charts/compare-hardware-compute.svg" alt="Jetson Orin NX 16GB vs Orin Nano Super vs Chestnut eGPU vs Comma Four" width="100%">
+</p>
+
+> **Navigation:** [← Hardware & Openpilot Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when designing, provisioning, cooling, powering, or profiling an external **NVIDIA Jetson Orin NX 16GB** companion computer connected over USB 3 to a comma four.
 
 ## Reference Manuals

@@ -11,6 +11,12 @@ description: >-
 
 # Off-Road Perception, Foundation Traversability & Datasets
 
+<p align="center">
+  <img src="../../../Media/tracks/track-offroad-terrain.svg" alt="Off-Road Degraded-Environment Sensing: 4D Radar Dust Penetration & PIVOT" width="100%">
+</p>
+
+> **Navigation:** [← Off-Road & Field Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when designing off-road sensor suites for dust/mud/smoke/darkness/GNSS-denial, building unstructured terrain segmentation or 3D occupancy models, implementing foundation/VLM-hybrid traversability, or choosing off-road datasets.
 
 ## Reference Manual

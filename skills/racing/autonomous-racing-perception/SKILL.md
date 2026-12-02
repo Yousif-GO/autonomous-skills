@@ -9,6 +9,12 @@ description: >-
 
 # Autonomous Racing Perception (Full-Scale & Scaled)
 
+<p align="center">
+  <img src="../../../Media/tracks/track-racing-apex.svg" alt="Autonomous Racing Track: Wheel-to-Wheel Apex Overtake & 45 Hz Perception" width="100%">
+</p>
+
+> **Navigation:** [← Autonomous Racing Track README](../README.md) · [↑ All Skill Tracks](../../README.md) · [🏠 Repo Home](../../../README.md)
+
 Use this skill when designing high-speed camera perception, multi-modal camera-LiDAR-radar fusion, track segmentation, cone detection, event-camera VIO, or diagnosing track-deployment failure modes across **IAC**, **A2RL**, **RoboRacer (F1TENTH)**, **FSD**, and **A2RL Drone Racing**.
 
 ## Reference Manual

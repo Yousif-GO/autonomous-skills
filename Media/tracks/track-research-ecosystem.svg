@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="290" viewBox="0 0 1100 290" role="img" aria-labelledby="title desc">
+  <title id="title">Frontier Models, European Universities &amp; Industry Playbooks Convergence</title>
+  <desc id="desc">Three converging sources of autonomous driving breakthroughs: Frontier open-source VLAs and WAMs, European university deterministic safety and gating stacks (TUM, PoliMi, KIT-MRT), and production industry lessons (Tesla, Waymo, Baidu, Wayve, XPeng, Zhuoyu, Mobileye, Huawei, Li Auto).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120d26"/><stop offset="1" stop-color="#081f29"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#60a5fa"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h { fill: #ffffff; font-size: 14.5px; font-weight: 800; }
+      .s { fill: #9aa7bf; font-size: 11.5px; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.5; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.5s linear infinite; }
+      .ring { fill: none; stroke: url(#brand); stroke-width: 2.2; animation: beat 2.4s ease-in-out infinite; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      @keyframes beat { 0%, 100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1100" height="290" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="290" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="288" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="42" fill="#a78bfa" font-size="11.5" font-weight="800" letter-spacing="2.4">MODELS, UNIVERSITIES &amp; INDUSTRY TRACK · 2025–2026 SYNTHESIS</text>
+  <text x="34" y="72" fill="#ffffff" font-size="24" font-weight="900">Three Pillars Converging Into Deployable Edge Autonomy</text>
+
+  <!-- Converging wires BEHIND boxes -->
+  <path d="M364 128 H430 V184 H744" stroke="#314a60" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <path d="M364 184 H744" stroke="#314a60" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <path d="M364 240 H430 V184 H744" stroke="#314a60" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <path class="flow" d="M364 128 H430 V184 H740"/>
+  <path class="flow" d="M364 184 H740"/>
+  <path class="flow" d="M364 240 H430 V184 H740"/>
+
+  <!-- 3 Input Pillars -->
+  <rect x="34" y="102" width="330" height="50" rx="12" fill="#1a1436" stroke="#a24bf5" stroke-opacity="0.55"/>
+  <text x="50" y="124" class="h">Frontier Open Models</text>
+  <text x="50" y="142" class="s">Qwen-Drive · AutoE2E · SparseWAM · Alpamayo · SpanVLA</text>
+
+  <rect x="34" y="159" width="330" height="50" rx="12" fill="#102136" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="50" y="181" class="h">University Robotics Stacks</text>
+  <text x="50" y="199" class="s">TUM Frenetix · PoliMi ActThinkAbstain · KITScenes</text>
+
+  <rect x="34" y="216" width="330" height="50" rx="12" fill="#0d262b" stroke="#5ee0d6" stroke-opacity="0.55"/>
+  <text x="50" y="238" class="h">Industry Production Lessons</text>
+  <text x="50" y="256" class="s">Tesla · Waymo · Baidu · Wayve · XPeng · Zhuoyu · Mobileye</text>
+
+  <!-- Center Filter Pill -->
+  <rect x="466" y="138" width="236" height="92" rx="14" fill="#131932" stroke="#5ee0d6" stroke-opacity="0.6"/>
+  <text x="584" y="164" text-anchor="middle" class="h">Edge Feasibility Filter</text>
+  <text x="584" y="185" text-anchor="middle" class="s">• Camera count match (2 front)</text>
+  <text x="584" y="202" text-anchor="middle" class="s">• License check (Apache vs NC)</text>
+  <text x="584" y="219" text-anchor="middle" class="s">• Closed-loop survival &gt; ADE</text>
+
+  <!-- Right Deployable Output -->
+  <rect x="748" y="114" width="318" height="140" rx="16" fill="#112233"/>
+  <rect class="ring" x="748" y="114" width="318" height="140" rx="16"/>
+  <text x="907" y="146" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">Production-Grade Blueprint</text>
+  <text x="907" y="172" text-anchor="middle" fill="#cbd5e1" font-size="12">10–20 Hz Fast Reactive Path</text>
+  <text x="907" y="192" text-anchor="middle" fill="#cbd5e1" font-size="12">+ 20–50 Hz Deterministic Shield</text>
+  <text x="907" y="212" text-anchor="middle" fill="#cbd5e1" font-size="12">+ 0.5–1 Hz Gated Desire VLM</text>
+  <text x="907" y="238" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="800">VERIFIED ON REAL HARDWARE</text>
+</svg>

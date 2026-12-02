@@ -1,5 +1,11 @@
 # University & Research Lab Stacks (TUM, Politecnico di Milano, KIT-MRT, OpenDriveLab, SJTU)
 
+<p align="center">
+  <img src="../Media/tracks/track-research-ecosystem.svg" alt="03_UNIVERSITIES_AND_RESEARCH_STACKS" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🧠 Research Track](../skills/models-and-research/README.md) · [🏠 Repo Home](../README.md)
+
 European and global university robotics laboratories supply the **deterministic kinematic verification**, **OpenStreetMap SD-map fusion**, **complexity-aware VLM gating**, and **single-camera world-action modeling** that pure end-to-end neural policies still lack.
 
 ---

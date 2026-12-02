@@ -1,5 +1,11 @@
 # Design, Deployment & Training Pipeline for Comma Four + Jetson Orin NX 16GB
 
+<p align="center">
+  <img src="../Media/tracks/track-training-nrrft.svg" alt="05_DESIGN_AND_TRAINING_PIPELINE" width="100%">
+</p>
+
+> **Navigation:** [📚 All Manuals](./README.md) · [🏋️ Training Track](../skills/training-and-data/README.md) · [🏠 Repo Home](../README.md)
+
 This document provides the end-to-end engineering blueprint for building, training, validating, and deploying a **camera-only, lateral-only autonomous driving system with navigation** on a **comma four** (standalone or paired with an **NVIDIA Jetson Orin NX 16GB**).
 
 ---
