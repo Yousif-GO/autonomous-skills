@@ -1,0 +1,41 @@
+---
+name: ask-av
+description: >-
+  Router skill for autonomous driving engineering. Ask which autonomous-skills
+  module, architecture tier, and safety workflow fits your task across comma four,
+  Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, university stacks,
+  industry patterns, and training pipelines.
+---
+
+# Ask AV — Autonomous Driving Skill Router
+
+Use this skill to route any autonomous vehicle question, design session, or implementation task to the exact right skill and reference manual.
+
+## 1. Pick Your Architecture Tier First
+
+| Goal | Tier | Primary Skills to Load |
+|---|---|---|
+| Daily lateral-only driving + collecting local `rlog.zst`/HEVC data ($0 extra HW) | **Setup 1: Standalone Comma Four** | `comma4-openpilot-baseline`, `comma4-training-pipeline` |
+| Turnkey 880M openpilot RL models over USB 3 without Chestnut eGPU | **Setup 2: Comma Four + Orin NX via JetLink** | `jetson-orin-nx-deployment`, `comma4-openpilot-baseline`, `av-safety-gate` |
+| Custom camera-only navigation + VLM reasoning + deterministic kinematic shield | **Setup 3: Custom Dual-Loop Stack** | `jetson-orin-nx-deployment`, `frontier-ad-models`, `university-av-stacks`, `av-architecture-review`, `av-safety-gate` |
+| Offline auto-labeling, NR-RFT intervention mining, or teacher-student distillation | **Workstation Teacher → Edge Student** | `comma4-training-pipeline`, `frontier-ad-models`, `av-datasets-and-sim` |
+
+## 2. Skill Directory Map
+
+- **Core Governance & Safety:**
+  - `skills/core/av-architecture-review/SKILL.md` — Audit any AD architecture against the 7 safety invariants, RAM/thermal budgets, and licenses.
+  - `skills/core/av-safety-gate/SKILL.md` — Mandatory 4-Gate Pre-Road Validation & ISO 11270 / panda / MADS / Frenetix review.
+- **Hardware & Openpilot:**
+  - `skills/hardware-and-openpilot/comma4-openpilot-baseline/SKILL.md` — Comma four specs, openpilot 0.9.8–0.11.2, MADS, `mapd`, `Desire`, forks.
+  - `skills/hardware-and-openpilot/jetson-orin-nx-deployment/SKILL.md` — Orin NX 16GB vs. Nano 8GB vs. Chestnut, JetLink USB 3, thermal/power, dual-loop RAM budgets.
+- **Models, Universities & Industry:**
+  - `skills/models-and-research/frontier-ad-models/SKILL.md` — Qwen-Drive-1.0, AutoE2E, Alpamayo 1.5/2-Edge, SparseWAM, BADAS-3.0, SpanVLA, ReCogDrive, Hydra-MDP.
+  - `skills/models-and-research/university-av-stacks/SKILL.md` — TUM (`Frenetix`, `CommonRoad`), PoliMi AIRLab (`ActThinkAbstain`, `BTGenBot-2`, `multimodal-BT`), KIT-MRT (`KITScenes`), OpenDriveLab.
+  - `skills/models-and-research/industry-av-patterns/SKILL.md` — Tesla, Waymo, Baidu Apollo, Wayve, XPeng, Zhuoyu/DJI, BYD, Mobileye, Huawei, Li Auto + 6 transferable lessons.
+- **Training, Data & Simulation:**
+  - `skills/training-and-data/comma4-training-pipeline/SKILL.md` — `rlog.zst`/HEVC → `openpilot.distill` → `openpilot-local-finetune` → NR-RFT → teacher distillation.
+  - `skills/training-and-data/av-datasets-and-sim/SKILL.md` — Dataset & HF catalog + CARLA / CommonRoad / AlpaSim closed-loop sim.
+
+## 3. Master Reference
+
+Always consult [`../../../docs/00_MASTER_GUIDELINES.md`](../../../docs/00_MASTER_GUIDELINES.md) and [`../../../GLOSSARY.md`](../../../GLOSSARY.md) before finalizing any architectural decision.

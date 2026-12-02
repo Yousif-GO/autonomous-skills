@@ -1,0 +1,36 @@
+{
+  "name": "autonomous-skills",
+  "version": "1.0.0",
+  "description": "Autonomous vehicle engineering skills for Antigravity and Claude Code: comma four, Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, TUM Frenetix, PoliMi ActThinkAbstain, industry patterns, NR-RFT training, and 4-gate ISO 11270 safety validation.",
+  "author": {
+    "name": "Yousif-GO",
+    "url": "https://github.com/Yousif-GO"
+  },
+  "homepage": "https://github.com/Yousif-GO/autonomous-skills",
+  "repository": "https://github.com/Yousif-GO/autonomous-skills",
+  "license": "MIT",
+  "keywords": [
+    "autonomous-driving",
+    "openpilot",
+    "comma-four",
+    "jetson-orin-nx",
+    "vla",
+    "frenetix",
+    "safety",
+    "skills",
+    "claude-code",
+    "antigravity"
+  ],
+  "skills": [
+    "./skills/core/ask-av",
+    "./skills/core/av-architecture-review",
+    "./skills/core/av-safety-gate",
+    "./skills/hardware-and-openpilot/comma4-openpilot-baseline",
+    "./skills/hardware-and-openpilot/jetson-orin-nx-deployment",
+    "./skills/models-and-research/frontier-ad-models",
+    "./skills/models-and-research/university-av-stacks",
+    "./skills/models-and-research/industry-av-patterns",
+    "./skills/training-and-data/comma4-training-pipeline",
+    "./skills/training-and-data/av-datasets-and-sim"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "autonomous-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous driving skills collection for Antigravity and Claude Code",
+  "scripts": {
+    "check": "node scripts/check-frontmatter.mjs",
+    "list": "bash scripts/list-skills.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yousif-GO/autonomous-skills.git"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+# Autonomous Driving Domain Glossary
+
+Canonical vocabulary shared across all skills in `autonomous-skills`.
+
+- **ActThinkAbstain:** Complexity-aware adaptive VLA inference framework (PoliMi AIRLab, MIT) that classifies each scene into **Act** (fast reactive loop), **Think** (wake gated VLM), or **Abstain** (conservative fallback / alert).
+- **Chestnut eGPU:** comma.ai's official external GPU dock (ASM2464PD USB-to-PCIe + AMD RX 9060 8GB, 288 GB/s GDDR6) for running 880M openpilot models via tinygrad.
+- **Closed-Loop Reality Gap:** The documented collapse of policies scoring high on open-loop metrics (ADE/FDE, non-reactive NAVSIM PDMS/EPDMS 88.6–91.7) down to 9–68% turn pass rates in closed-loop simulators due to covariate shift and compounding steering errors.
+- **comma four:** comma.ai's compact automotive windshield computer (Snapdragon 845 MAX, dual OX03C10 2.5 MP 140 dB HDR road cameras [wide + narrow], interior IR DM camera, integrated Red Panda CAN FD, auxiliary USB 3.1 Gen 2 port, 128 GB storage).
+- **`Desire` Vector:** Openpilot `modeld` input vector (100 values representing 5 seconds of maneuver intent such as keep lane, lane change, or turn) — the safest interface for injecting slow VLM or Behavior Tree navigation decisions.
+- **Frenetix:** High-performance C++/Fortran Frenet trajectory planner and single-track kinematic feasibility checker from TUM-AVS (`pip install frenetix`), used as a 20–50 Hz CPU safety shield on Jetson Orin NX.
+- **JetLink (`zoompilot/jetlink`):** Community USB 3 transport and inference server allowing comma devices running `zoompilot` or `StarPilot` to offload 880M openpilot driving models to Jetson, Mac, Linux, or mobile hosts with `< 1.0 s` fallback.
+- **MADS (Modular Assistive Driving System):** Community openpilot lateral-only decoupling (sunnypilot / zoompilot; equivalent to FrogPilot's Always-On Lateral) keeping automated steering independent of longitudinal speed control (human pedals or stock ACC).
+- **`mapd`:** Offline OpenStreetMap tile layer (`@pfeiferj`) providing road geometry, curve lookahead, fork topology, and speed limits without cloud HD maps.
+- **NR-RFT (Negative-Recovery Reinforcement Fine-Tuning):** Post-training recipe (Motional `SpanVLA`) that pairs suboptimal ("negative") pre-intervention trajectories with expert recovery trajectories to fix covariate-shift drift.
+- **Panda (`opendbc/safety/`):** Hardware-enforced CAN safety gate aligned with **ISO 11270** and **ISO 15622** (steering torque ceilings, torque ramp rates, driver override detection, watchdog timeouts, max 0.9 s per 1 m lateral deviation). Never weakened or bypassed.
+- **PDMS / EPDMS:** Predictive Driver Model Score / Extended PDMS from NAVSIM v1/v2 (non-reactive simulation benchmarks).
+- **SD-Map Prior:** Lightweight Standard-Definition map geometry (e.g., OpenStreetMap / Mobileye REM ~10 KB/km) fused with forward cameras to stabilize lane centering on unmarked roads and highway splits.
+- **VLA / WAM:** Vision-Language-Action model (`Qwen-Drive-1.0`, `Alpamayo`, `SpanVLA`) / World-Action Model (`SparseWAM`, `Huawei WEWA`).

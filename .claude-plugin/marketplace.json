@@ -1,0 +1,24 @@
+{
+  "name": "yousif-go",
+  "owner": {
+    "name": "Yousif-GO",
+    "url": "https://github.com/Yousif-GO"
+  },
+  "description": "Autonomous vehicle engineering skills for real robotics and edge driving systems (comma four, Jetson Orin NX 16GB, openpilot, frontier VLAs, kinematic safety).",
+  "plugins": [
+    {
+      "name": "autonomous-skills",
+      "source": "./",
+      "description": "Modular autonomous driving skills for Claude Code and Antigravity covering hardware, openpilot/MADS, frontier models, university/industry stacks, training pipelines, and 4-gate safety validation.",
+      "category": "engineering",
+      "keywords": [
+        "autonomous-driving",
+        "openpilot",
+        "comma-four",
+        "jetson-orin-nx",
+        "robotics",
+        "safety"
+      ]
+    }
+  ]
+}
