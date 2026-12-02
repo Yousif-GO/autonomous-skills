@@ -1,10 +1,19 @@
 #!/usr/bin/env python3
 """
-Download all autonomous driving research papers, GitHub repositories (shallow),
-and Hugging Face model/dataset metadata cards (GIT_LFS_SKIP_SMUDGE=1) for the
-Comma Four + Jetson Orin NX 16GB Knowledge Base.
+Download the comprehensive 2024-2026 Autonomous Driving Research Pack across ALL
+domains covered by Yousif-GO/autonomous-skills:
+  - 65+ open-source GitHub repositories (shallow --depth 1)
+  - 55+ verified 2024-2026 arXiv research paper PDFs
+  - 31+ Hugging Face model & dataset metadata cards (README + API JSON; no TB binary bloat)
+
+Usage:
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain racing
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain offroad
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain street
 """
 
+import argparse
 import concurrent.futures
 import json
 import os
@@ -17,308 +26,301 @@ ROOT = Path(os.environ.get("AD_WORKSPACE", Path.cwd())).resolve()
 REPOS_DIR = ROOT / "repos"
 PAPERS_DIR = ROOT / "papers"
 HF_DIR = ROOT / "huggingface"
-MANIFEST_PATH = ROOT / "scripts" / "download_manifest.json"
+MANIFEST_PATH = ROOT / "download_manifest.json"
 
-# Existing repos in workspace root to symlink instead of duplicating
-EXISTING_ROOT_REPOS = {
-    "openpilot_ecosystem/sunnypilot": ROOT / "sunnypilot",
-    "frontier_models/auto_e2e": ROOT / "auto_e2e",
-    "frontier_models/Qwen-Drive-1.0": ROOT / "Qwen-Drive-1.0",
-}
-
+# GitHub repositories grouped by domain
 GITHUB_REPOS = {
-    "openpilot_ecosystem": [
-        ("zoompilot-jetlink", "https://github.com/zoompilot/jetlink.git"),
-        ("zoompilot-jetlink-model-index", "https://github.com/zoompilot/jetlink-model-index.git"),
-        ("openpilot-local-finetune", "https://github.com/klebeer/openpilot-local-finetune.git"),
-        ("opendbc", "https://github.com/commaai/opendbc.git"),
-        ("FrogPilot", "https://github.com/422415/FrogPilot.git"),
-        ("StarPilot", "https://github.com/StarPilotHQ/StarPilot.git"),
+    "street": [
+        ("openpilot_ecosystem/openpilot", "https://github.com/commaai/openpilot.git"),
+        ("openpilot_ecosystem/opendbc", "https://github.com/commaai/opendbc.git"),
+        ("openpilot_ecosystem/sunnypilot", "https://github.com/sunnypilot/sunnypilot.git"),
+        ("openpilot_ecosystem/FrogPilot", "https://github.com/422415/FrogPilot.git"),
+        ("openpilot_ecosystem/zoompilot-jetlink", "https://github.com/zoompilot/jetlink.git"),
+        ("openpilot_ecosystem/zoompilot-jetlink-model-index", "https://github.com/zoompilot/jetlink-model-index.git"),
+        ("openpilot_ecosystem/openpilot-local-finetune", "https://github.com/klebeer/openpilot-local-finetune.git"),
+        ("frontier_models/Qwen-Drive-1.0", "https://github.com/QwenLM/Qwen-Drive-1.0.git"),
+        ("frontier_models/auto_e2e", "https://github.com/autowarefoundation/auto_e2e.git"),
+        ("frontier_models/SparseWAM", "https://github.com/AutoLab-SAI-SJTU/SparseWAM.git"),
+        ("frontier_models/SpanVLA", "https://github.com/motional/SpanVLA.git"),
+        ("frontier_models/recogdrive", "https://github.com/xiaomi-research/recogdrive.git"),
+        ("frontier_models/Hydra-MDP", "https://github.com/NVlabs/Hydra-MDP.git"),
+        ("frontier_models/alpamayo1.5", "https://github.com/NVlabs/alpamayo1.5.git"),
+        ("frontier_models/alpasim", "https://github.com/NVlabs/alpasim.git"),
+        ("frontier_models/flashdrive", "https://github.com/z-lab/flashdrive.git"),
+        ("frontier_models/UniAD", "https://github.com/OpenDriveLab/UniAD.git"),
+        ("frontier_models/VAD", "https://github.com/hustvl/VAD.git"),
+        ("universities/TUM-Frenetix", "https://github.com/TUM-AVS/Frenetix.git"),
+        ("universities/TUM-Frenetix-Motion-Planner", "https://github.com/TUM-AVS/Frenetix-Motion-Planner.git"),
+        ("universities/TUM-Frenetix-RL", "https://github.com/TUM-AVS/Frenetix-RL.git"),
+        ("universities/TUM-commonroad-io", "https://github.com/CommonRoad/commonroad-io.git"),
+        ("universities/TUM-commonroad-raceline-planner", "https://github.com/CommonRoad/commonroad-raceline-planner.git"),
+        ("universities/TUM-EthicalTrajectoryPlanning", "https://github.com/TUMFTM/EthicalTrajectoryPlanning.git"),
+        ("universities/TUM-FM-AD-Survey", "https://github.com/TUM-AVS/FM-AD-Survey.git"),
+        ("universities/POLIMI-ActThinkAbstain", "https://github.com/AIRLab-POLIMI/ActThinkAbstain.git"),
+        ("universities/POLIMI-BTGenBot-2", "https://github.com/AIRLab-POLIMI/BTGenBot-2.git"),
+        ("universities/POLIMI-multimodal-BT", "https://github.com/AIRLab-POLIMI/multimodal-BT.git"),
+        ("universities/POLIMI-ROAMFREE", "https://github.com/AIRLab-POLIMI/ROAMFREE.git"),
+        ("universities/KIT-MRT-kitscenes", "https://github.com/KIT-MRT/kitscenes.git"),
+        ("universities/OpenDriveLab-E2E-AD", "https://github.com/OpenDriveLab/End-to-end-Autonomous-Driving.git"),
+        ("universities/Awesome-Training-Ecosystem-E2E-AD", "https://github.com/Jiaaqiliu/Awesome-Training-Ecosystem-for-E2E-AD.git"),
+        ("industry/autoware", "https://github.com/autowarefoundation/autoware.git"),
+        ("industry/apollo", "https://github.com/ApolloAuto/apollo.git"),
+        ("industry/Apollo-Vision-Net", "https://github.com/ApolloAuto/Apollo-Vision-Net.git"),
+        ("industry/Apollo-Vision-Net-Deployment", "https://github.com/ApolloAuto/Apollo-Vision-Net-Deployment.git"),
+        ("industry/waymo-open-dataset", "https://github.com/waymo-research/waymo-open-dataset.git"),
+        ("industry/nuplan-devkit", "https://github.com/motional/nuplan-devkit.git"),
+        ("industry/navsim", "https://github.com/autonomousvision/navsim.git"),
+        ("industry/Bench2Drive", "https://github.com/Thinklab-SJTU/Bench2Drive.git"),
+        ("industry/wayve-LingoQA", "https://github.com/wayveai/LingoQA.git"),
+        ("industry/wayve-wayve_scenes", "https://github.com/wayveai/wayve_scenes.git"),
+        ("industry/argoverse-av2-api", "https://github.com/argoverse/av2-api.git"),
     ],
-    "frontier_models": [
-        ("SparseWAM", "https://github.com/AutoLab-SAI-SJTU/SparseWAM.git"),
-        ("recogdrive", "https://github.com/xiaomi-research/recogdrive.git"),
-        ("Hydra-MDP", "https://github.com/NVlabs/Hydra-MDP.git"),
-        ("alpamayo1.5", "https://github.com/NVlabs/alpamayo1.5.git"),
-        ("alpasim", "https://github.com/NVlabs/alpasim.git"),
-        ("SpanVLA", "https://github.com/motional/SpanVLA.git"),
+    "racing": [
+        ("racing/TUM-SPARK-camera-det", "https://github.com/TUMFTM/SPARK-camera-det.git"),
+        ("racing/TUM-DPFT", "https://github.com/TUMFTM/DPFT.git"),
+        ("racing/TUM-TAM-msgs", "https://github.com/TUMFTM/TAM__msgs.git"),
+        ("racing/UNIMORE-tkDNN", "https://github.com/ceccocats/tkDNN.git"),
+        ("racing/ForzaETH-race_stack", "https://github.com/ForzaETH/race_stack.git"),
+        ("racing/ForzaETH-rlpp", "https://github.com/forzaeth/rlpp.git"),
+        ("racing/assetto_corsa_gym", "https://github.com/dasGringuen/assetto_corsa_gym.git"),
+        ("racing/AWSIM-Labs-with-prediction", "https://github.com/tier4/AWSIM-Labs-with-prediction.git"),
+        ("racing/AutoDRIVE-F1TENTH-Sim-Racing", "https://github.com/Tinker-Twins/AutoDRIVE-F1TENTH-Sim-Racing.git"),
     ],
-    "universities": [
-        ("TUM-Frenetix", "https://github.com/TUM-AVS/Frenetix.git"),
-        ("TUM-Frenetix-Motion-Planner", "https://github.com/TUM-AVS/Frenetix-Motion-Planner.git"),
-        ("TUM-Frenetix-RL", "https://github.com/TUM-AVS/Frenetix-RL.git"),
-        ("TUM-commonroad-io", "https://github.com/CommonRoad/commonroad-io.git"),
-        ("TUM-commonroad-raceline-planner", "https://github.com/CommonRoad/commonroad-raceline-planner.git"),
-        ("TUM-EthicalTrajectoryPlanning", "https://github.com/TUMFTM/EthicalTrajectoryPlanning.git"),
-        ("TUM-SPARK-camera-det", "https://github.com/TUMFTM/SPARK-camera-det.git"),
-        ("TUM-FM-AD-Survey", "https://github.com/TUM-AVS/FM-AD-Survey.git"),
-        ("POLIMI-ActThinkAbstain", "https://github.com/AIRLab-POLIMI/ActThinkAbstain.git"),
-        ("POLIMI-BTGenBot-2", "https://github.com/AIRLab-POLIMI/BTGenBot-2.git"),
-        ("POLIMI-multimodal-BT", "https://github.com/AIRLab-POLIMI/multimodal-BT.git"),
-        ("POLIMI-ROAMFREE", "https://github.com/AIRLab-POLIMI/ROAMFREE.git"),
-        ("KIT-MRT-KITScenes-Multimodal", "https://github.com/KIT-MRT/KITScenes-Multimodal.git"),
-        ("OpenDriveLab-E2E-AD", "https://github.com/OpenDriveLab/End-to-end-Autonomous-Driving.git"),
-    ],
-    "industry": [
-        ("waymo-open-dataset", "https://github.com/waymo-research/waymo-open-dataset.git"),
-        ("nuplan-devkit", "https://github.com/motional/nuplan-devkit.git"),
-        ("Apollo-Vision-Net", "https://github.com/ApolloAuto/Apollo-Vision-Net.git"),
-        ("Apollo-Vision-Net-Deployment", "https://github.com/ApolloAuto/Apollo-Vision-Net-Deployment.git"),
-        ("wayve-LingoQA", "https://github.com/wayveai/LingoQA.git"),
-        ("wayve-wayve_scenes", "https://github.com/wayveai/wayve_scenes.git"),
-        ("argoverse-av2-api", "https://github.com/argoverse/av2-api.git"),
+    "offroad": [
+        ("offroad/elevation_mapping_cupy", "https://github.com/leggedrobotics/elevation_mapping_cupy.git"),
+        ("offroad/wild_visual_navigation", "https://github.com/leggedrobotics/wild_visual_navigation.git"),
+        ("offroad/kiss-icp", "https://github.com/PRBonn/kiss-icp.git"),
+        ("offroad/digiforests", "https://github.com/PRBonn/digiforests.git"),
+        ("offroad/AG-LOAM", "https://github.com/UCR-Robotics/AG-LOAM.git"),
+        ("offroad/genz-lio", "https://github.com/cocel-postech/genz-lio.git"),
+        ("offroad/mimosa", "https://github.com/ntnu-arl/mimosa.git"),
+        ("offroad/Offroad-Nav", "https://github.com/LARIAD/Offroad-Nav.git"),
+        ("offroad/MAT", "https://github.com/sair-lab/mat.git"),
+        ("offroad/GaussianFormer3D", "https://github.com/lunarlab-gatech/GaussianFormer3D.git"),
+        ("offroad/seb_naver", "https://github.com/ZJU-FAST-Lab/seb_naver.git"),
+        ("offroad/pytorch_mppi", "https://github.com/UM-ARM-Lab/pytorch_mppi.git"),
+        ("offroad/projectchrono", "https://github.com/projectchrono/chrono.git"),
+        ("offroad/Verti-Bench", "https://github.com/RobotiXX/Verti-Bench.git"),
+        ("offroad/cmu-exploration-dev-env", "https://github.com/HongbiaoZ/autonomous_exploration_development_environment.git"),
+        ("offroad/Survey-Unstructured-AD", "https://github.com/chaytonmin/Survey-Autonomous-Driving-in-Unstructured-Environments.git"),
+        ("offroad/ORAD-3D", "https://github.com/chaytonmin/ORAD-3D-Dataset-For-Off-Road-AD.git"),
+        ("offroad/STONE", "https://github.com/konyul/STONE.git"),
+        ("offroad/LiDARDustX", "https://github.com/vincentweikey/LiDARDustX.git"),
+        ("offroad/AutoMine-Nav", "https://github.com/DeSCI-aca/AutoMine-Nav.git"),
     ],
 }
 
-# Verified arXiv paper PDFs to download
-ARXIV_PAPERS = [
-    ("Qwen-Drive-1.0_2609.00111.pdf", "https://arxiv.org/pdf/2609.00111.pdf", "Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving"),
-    ("SparseWAM_2611.00044.pdf", "https://arxiv.org/pdf/2611.00044.pdf", "SparseWAM: Driving World-Action Models are Worth 16 Register Tokens"),
-    ("BADAS-3.0_2611.26294.pdf", "https://arxiv.org/pdf/2611.26294.pdf", "BADAS-3.0: Single-Camera Real-Time Video Encoder & Planning"),
-    ("SpanVLA_2604.19710.pdf", "https://arxiv.org/pdf/2604.19710.pdf", "SpanVLA: Efficient Action Bridging and Learning from Negative-Recovery Samples for VLA"),
-    ("Alpamayo-R1_2511.00088.pdf", "https://arxiv.org/pdf/2511.00088.pdf", "Alpamayo-R1: Bridging Reasoning and Action Prediction for Generalizable AD in the Long Tail"),
-    ("ReCogDrive_2506.08052.pdf", "https://arxiv.org/pdf/2506.08052.pdf", "ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving"),
-    ("Hydra-MDP_2406.06978.pdf", "https://arxiv.org/pdf/2406.06978.pdf", "Hydra-MDP: End-to-end Multimodal Planning with Multi-target Hydra-Distillation"),
-    ("Hydra-MDP-PP_2503.12820.pdf", "https://arxiv.org/pdf/2503.12820.pdf", "Hydra-MDP++: Advancing End-to-End Driving via Expert-Guided Hydra-Distillation"),
-    ("TUM-Frenetix_2402.01443.pdf", "https://arxiv.org/pdf/2402.01443.pdf", "FRENETIX: A High-Performance and Modular Motion Planning Framework for Autonomous Driving"),
-    ("TUM-FM-AD-Survey_2506.11526.pdf", "https://arxiv.org/pdf/2506.11526.pdf", "Foundation Models in Autonomous Driving: A Survey on Scenario Generation and Analysis"),
-    ("POLIMI-ActThinkAbstain_2603.05147.pdf", "https://arxiv.org/pdf/2603.05147.pdf", "Act, Think or Abstain: Complexity-Aware Adaptive Inference for VLA Models"),
-    ("POLIMI-BTGenBot-2_2602.01870.pdf", "https://arxiv.org/pdf/2602.01870.pdf", "BTGenBot-2: Efficient Behavior Tree Generation with Small Language Models"),
-    ("KITScenes-Multimodal_2606.02956.pdf", "https://arxiv.org/pdf/2606.02956.pdf", "The Road Ahead in Autonomous Driving: The KITScenes Multimodal Dataset"),
-    ("KITScenes-LongTail_2603.23607.pdf", "https://arxiv.org/pdf/2603.23607.pdf", "KITScenes LongTail Dataset"),
-    ("Waymo-EMMA_2410.23262.pdf", "https://arxiv.org/pdf/2410.23262.pdf", "EMMA: End-to-End Multimodal Model for Autonomous Driving"),
-    ("Wayve-GAIA-2_2503.20523.pdf", "https://arxiv.org/pdf/2503.20523.pdf", "GAIA-2: A Controllable Multi-View Generative World Model for Autonomous Driving"),
-    ("Wayve-LingoQA_2312.14115.pdf", "https://arxiv.org/pdf/2312.14115.pdf", "LingoQA: Visual Question Answering for Autonomous Driving"),
-    ("LiAuto-MindVLA-U1_2605.12624.pdf", "https://arxiv.org/pdf/2605.12624.pdf", "MindVLA-U1: VLA Beats VA with Unified Streaming Architecture for Autonomous Driving"),
-    ("Mobileye-RSS_1708.06374.pdf", "https://arxiv.org/pdf/1708.06374.pdf", "On a Formal Model of Safe and Scalable Self-driving Cars (RSS)"),
-    ("OpenDriveLab-UniAD_2212.10156.pdf", "https://arxiv.org/pdf/2212.10156.pdf", "Planning-oriented Autonomous Driving (UniAD)"),
-    ("OpenDriveLab-E2E-Survey_2306.16927.pdf", "https://arxiv.org/pdf/2306.16927.pdf", "End-to-End Autonomous Driving: Challenges and Frontiers (IEEE T-PAMI)"),
-    ("NAVSIM_2406.15349.pdf", "https://arxiv.org/pdf/2406.15349.pdf", "NAVSIM: Data-Driven Non-Reactive Autonomous Vehicle Simulation and Benchmarking"),
-]
+# Verified 2024-2026 (+ foundational) arXiv PDFs grouped by domain
+ARXIV_PAPERS = {
+    "street": [
+        ("Qwen-Drive-1.0_2609.00111.pdf", "https://arxiv.org/pdf/2609.00111.pdf", "Qwen-Drive-1.0"),
+        ("SparseWAM_2611.00044.pdf", "https://arxiv.org/pdf/2611.00044.pdf", "SparseWAM: 16 Register Tokens"),
+        ("BADAS-3.0_2611.26294.pdf", "https://arxiv.org/pdf/2611.26294.pdf", "BADAS-3.0"),
+        ("SpanVLA_2604.19710.pdf", "https://arxiv.org/pdf/2604.19710.pdf", "SpanVLA + NR-RFT"),
+        ("LiAuto-MindVLA-U1_2605.12624.pdf", "https://arxiv.org/pdf/2605.12624.pdf", "MindVLA-U1"),
+        ("AutoMoT_2603.14851.pdf", "https://arxiv.org/pdf/2603.14851.pdf", "AutoMoT Asynchronous MoT VLA"),
+        ("POLIMI-ActThinkAbstain_2603.05147.pdf", "https://arxiv.org/pdf/2603.05147.pdf", "ActThinkAbstain"),
+        ("POLIMI-BTGenBot-2_2602.01870.pdf", "https://arxiv.org/pdf/2602.01870.pdf", "BTGenBot-2"),
+        ("KITScenes-Multimodal_2606.02956.pdf", "https://arxiv.org/pdf/2606.02956.pdf", "KITScenes Multimodal"),
+        ("KITScenes-LongTail_2603.23607.pdf", "https://arxiv.org/pdf/2603.23607.pdf", "KITScenes LongTail"),
+        ("Alpamayo-R1_2511.00088.pdf", "https://arxiv.org/pdf/2511.00088.pdf", "NVIDIA Alpamayo-R1"),
+        ("ReCogDrive_2506.08052.pdf", "https://arxiv.org/pdf/2506.08052.pdf", "ReCogDrive"),
+        ("TUM-FM-AD-Survey_2506.11526.pdf", "https://arxiv.org/pdf/2506.11526.pdf", "TUM FM-AD Survey"),
+        ("OpenDriveVLA_2503.23463.pdf", "https://arxiv.org/pdf/2503.23463.pdf", "OpenDriveVLA"),
+        ("Wayve-GAIA-2_2503.20523.pdf", "https://arxiv.org/pdf/2503.20523.pdf", "Wayve GAIA-2"),
+        ("Hydra-MDP-PP_2503.12820.pdf", "https://arxiv.org/pdf/2503.12820.pdf", "Hydra-MDP++"),
+        ("Waymo-EMMA_2410.23262.pdf", "https://arxiv.org/pdf/2410.23262.pdf", "Waymo EMMA"),
+        ("NAVSIM_2406.15349.pdf", "https://arxiv.org/pdf/2406.15349.pdf", "NAVSIM"),
+        ("Hydra-MDP_2406.06978.pdf", "https://arxiv.org/pdf/2406.06978.pdf", "Hydra-MDP"),
+        ("Bench2Drive_2406.03877.pdf", "https://arxiv.org/pdf/2406.03877.pdf", "Bench2Drive"),
+        ("TUM-Frenetix_2402.01443.pdf", "https://arxiv.org/pdf/2402.01443.pdf", "TUM FRENETIX"),
+        ("Wayve-LingoQA_2312.14115.pdf", "https://arxiv.org/pdf/2312.14115.pdf", "Wayve LingoQA"),
+        ("OpenDriveLab-E2E-Survey_2306.16927.pdf", "https://arxiv.org/pdf/2306.16927.pdf", "OpenDriveLab E2E Survey"),
+        ("OpenDriveLab-UniAD_2212.10156.pdf", "https://arxiv.org/pdf/2212.10156.pdf", "UniAD"),
+        ("Mobileye-RSS_1708.06374.pdf", "https://arxiv.org/pdf/1708.06374.pdf", "Mobileye RSS"),
+    ],
+    "racing": [
+        ("RoRaTrack-MissingCam_2611.39878.pdf", "https://arxiv.org/pdf/2611.39878.pdf", "RoRaTrack Missing-Camera Segmentation"),
+        ("DiffDreamer_2610.31617.pdf", "https://arxiv.org/pdf/2610.31617.pdf", "DiffDreamer"),
+        ("GymKhana-PPO_2610.20873.pdf", "https://arxiv.org/pdf/2610.20873.pdf", "Gym-Khana Spinout Recovery"),
+        ("UNIMORE-7Cam-Fusion_2609.08338.pdf", "https://arxiv.org/pdf/2609.08338.pdf", "UNIMORE 7-Cam Late Fusion"),
+        ("PoliMOVE-LiDAR-Radar_2608.26669.pdf", "https://arxiv.org/pdf/2608.26669.pdf", "PoliMOVE Target Tracking"),
+        ("RoboRacer-IQL-Plasticity_2607.24320.pdf", "https://arxiv.org/pdf/2607.24320.pdf", "Continual-RL vs Offline IQL"),
+        ("TRI-Winter-Drift-MPC_2607.19484.pdf", "https://arxiv.org/pdf/2607.19484.pdf", "TRI High-Sideslip Winter MPC"),
+        ("A2RL-Vmax_2607.17813.pdf", "https://arxiv.org/pdf/2607.17813.pdf", "A2RL Vmax IROS 2026"),
+        ("TUM-SPARK_2606.17936.pdf", "https://arxiv.org/pdf/2606.17936.pdf", "TUM SPARK Keypoints+PnP"),
+        ("F1TENTH-RGBD-UKF_2603.27207.pdf", "https://arxiv.org/pdf/2603.27207.pdf", "Physical F1TENTH LiDAR+RGBD UKF"),
+        ("TUM-A2RL-Stack_2602.08571.pdf", "https://arxiv.org/pdf/2602.08571.pdf", "TUM Integrated A2RL Stack"),
+        ("EventCam-RTRRL_2602.02236.pdf", "https://arxiv.org/pdf/2602.02236.pdf", "Event-Camera BC + RTRRL"),
+        ("TUDelft-Drone-100kmh_2601.15222.pdf", "https://arxiv.org/pdf/2601.15222.pdf", "100 km/h Autonomous Drone Racing"),
+        ("KAIST-Drone-VIO_2512.20475.pdf", "https://arxiv.org/pdf/2512.20475.pdf", "KAIST Drift-Corrected VIO"),
+        ("End2Race_2509.16894.pdf", "https://arxiv.org/pdf/2509.16894.pdf", "End2Race Head-to-Head IL"),
+        ("SonyAI-Vision-GTSophy_2504.09021.pdf", "https://arxiv.org/pdf/2504.09021.pdf", "Sony AI Vision-Only Multi-Car RL"),
+        ("RaceVLA_2503.02572.pdf", "https://arxiv.org/pdf/2503.02572.pdf", "RaceVLA Drone Navigation"),
+        ("EventCam-LiDAR-Fusion_2409.19356.pdf", "https://arxiv.org/pdf/2409.19356.pdf", "Event-Camera + 2D LiDAR Fusion"),
+        ("MIT-PITT-RW-ARV_2408.15425.pdf", "https://arxiv.org/pdf/2408.15425.pdf", "MIT-PITT-RW Modular ARV Software"),
+        ("AssettoCorsaGym_2407.16680.pdf", "https://arxiv.org/pdf/2407.16680.pdf", "AssettoCorsaGym NeurIPS 2024"),
+    ],
+    "offroad": [
+        ("PIVOT-Barfoot_2609.20983.pdf", "https://arxiv.org/pdf/2609.20983.pdf", "PIVOT Physically Informed VLM Traversability"),
+        ("FoMo-NorLab_2608.27628.pdf", "https://arxiv.org/pdf/2608.27628.pdf", "FoMo Multi-Season Boreal Forest"),
+        ("LARIAD-Offroad-Nav_2604.03096.pdf", "https://arxiv.org/pdf/2604.03096.pdf", "LARIAD Offroad-Nav"),
+        ("STONE-4DRadar_2603.09175.pdf", "https://arxiv.org/pdf/2603.09175.pdf", "STONE 4D Radar Traversability"),
+        ("ETH-GrandTour_2602.18164.pdf", "https://arxiv.org/pdf/2602.18164.pdf", "ETH GrandTour Wild Dataset"),
+        ("MAT-Jump-Offroad_2602.00877.pdf", "https://arxiv.org/pdf/2602.00877.pdf", "MAT Learning When to Jump"),
+        ("VAMOS_2510.20818.pdf", "https://arxiv.org/pdf/2510.20818.pdf", "VAMOS Hierarchical VLA + Affordance"),
+        ("ORAD-3D_2510.16500.pdf", "https://arxiv.org/pdf/2510.16500.pdf", "ORAD-3D Off-Road Benchmark"),
+        ("OmniVLA_2509.19480.pdf", "https://arxiv.org/pdf/2509.19480.pdf", "OmniVLA Robot Navigation"),
+        ("DINOv3_2508.10104.pdf", "https://arxiv.org/pdf/2508.10104.pdf", "Meta AI DINOv3"),
+        ("MIT-Anomalies-Synthesis_2505.22805.pdf", "https://arxiv.org/pdf/2505.22805.pdf", "Anomalies by Synthesis"),
+        ("LiDARDustX_2505.22631.pdf", "https://arxiv.org/pdf/2505.22631.pdf", "LiDARDustX Dusty Mine Benchmark"),
+        ("MIT-Streaming-Flow-Policy_2505.21851.pdf", "https://arxiv.org/pdf/2505.21851.pdf", "Streaming Flow Policy"),
+        ("GaussianFormer3D_2505.10685.pdf", "https://arxiv.org/pdf/2505.10685.pdf", "GaussianFormer3D"),
+        ("SigLIP2_2502.14786.pdf", "https://arxiv.org/pdf/2502.14786.pdf", "Google SigLIP 2"),
+        ("Verti-Bench_2502.11426.pdf", "https://arxiv.org/pdf/2502.11426.pdf", "Verti-Bench RSS 2025"),
+        ("GOOSE-Ex_2409.18788.pdf", "https://arxiv.org/pdf/2409.18788.pdf", "GOOSE-Ex Excavator Segmentation"),
+        ("PIETRA_2409.03005.pdf", "https://arxiv.org/pdf/2409.03005.pdf", "PIETRA Physics-Informed Evidential"),
+        ("Depth-Anything-V2_2406.09414.pdf", "https://arxiv.org/pdf/2406.09414.pdf", "Depth Anything V2"),
+        ("ETH-Wild-Visual-Nav_2404.07110.pdf", "https://arxiv.org/pdf/2404.07110.pdf", "ETH Wild Visual Navigation"),
+    ],
+}
 
-# Hugging Face model & dataset cards (metadata only via GIT_LFS_SKIP_SMUDGE=1 or raw README)
-HF_REPOS = [
-    ("models", "Qwen/Qwen-Drive-1.0-4B"),
-    ("models", "AutowareFoundation/auto_e2e"),
-    ("models", "nvidia/Alpamayo2-Edge"),
-    ("models", "nvidia/Alpamayo-1.5-10B"),
-    ("datasets", "nvidia/PhysicalAI-Autonomous-Vehicles"),
-    ("datasets", "kit-mrt/kitscenes-longtail"),
-    ("datasets", "commaai/commavq"),
-    ("datasets", "commaai/commaSteeringControl"),
-]
+# Hugging Face model & dataset metadata cards grouped by domain
+HF_REPOS = {
+    "street": [
+        ("models", "Qwen/Qwen-Drive-1.0-4B"),
+        ("models", "AutowareFoundation/auto_e2e"),
+        ("models", "nvidia/Alpamayo2-Edge"),
+        ("models", "nvidia/Alpamayo2-Super"),
+        ("models", "nvidia/Alpamayo-1.5-10B"),
+        ("models", "nvidia/Alpamayo-R1-10B"),
+        ("models", "Oscar-Huang/AutoMoT"),
+        ("models", "Eachannn/VLArena"),
+        ("datasets", "nvidia/PhysicalAI-Autonomous-Vehicles"),
+        ("datasets", "KIT-MRT/KITScenes-Multimodal"),
+        ("datasets", "kit-mrt/kitscenes-longtail"),
+        ("datasets", "commaai/commavq"),
+        ("datasets", "commaai/commaSteeringControl"),
+    ],
+    "racing": [
+        ("models", "SerValera/RaceVLA_models"),
+        ("models", "facebook/dinov3-vits16"),
+        ("models", "depth-anything/Depth-Anything-V2-Small-hf"),
+        ("models", "nvidia/segformer-b0-finetuned-ade-512-512"),
+        ("datasets", "a2rl-vmax/a2rl-vmax"),
+        ("datasets", "dasgringuen/assettoCorsaGym"),
+    ],
+    "offroad": [
+        ("models", "NHirose/omnivla-original"),
+        ("models", "mateoguaman/vamos"),
+        ("models", "XYZ9843/GOOSE-M2F"),
+        ("models", "roboticslaburjc-org/cross-dataset-visual-offroad-segmentation"),
+        ("models", "CAT-IROS-2026/cat"),
+        ("models", "mvdelibas/mars-terrain-seg-s5mars-yolo11s"),
+        ("datasets", "Voxel51/STONE"),
+        ("datasets", "Skyy93/GOOSELoc"),
+        ("datasets", "Voxel51/treescope-vat0723-multimodal"),
+        ("datasets", "Voxel51/Construction-Site-Traversability"),
+        ("datasets", "apairo-robotics/tartandrive_offroad"),
+        ("datasets", "mateoguaman/VAMOS_dataset"),
+        ("datasets", "Winter24/3d_pointcloud_rubber_tree"),
+        ("datasets", "vla-model/construction-multimodel-dataset"),
+    ],
+}
 
 
-def dir_size_mb(path: Path) -> float:
-    total = 0
-    for p in path.rglob("*"):
-        if p.is_file() and not p.is_symlink():
-            try:
-                total += p.stat().st_size
-            except OSError:
-                pass
-    return round(total / (1024 * 1024), 2)
-
-
-def clone_repo(category: str, name: str, url: str) -> dict:
-    dest = REPOS_DIR / category / name
+def clone_repo(rel_name: str, url: str) -> dict:
+    dest = REPOS_DIR / rel_name
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
-        return {
-            "category": category,
-            "name": name,
-            "url": url,
-            "path": str(dest),
-            "status": "already_exists",
-            "size_mb": dir_size_mb(dest),
-        }
+        return {"name": rel_name, "url": url, "status": "already_exists"}
     env = os.environ.copy()
     env["GIT_TERMINAL_PROMPT"] = "0"
     env["GIT_LFS_SKIP_SMUDGE"] = "1"
-    cmd = ["git", "clone", "--depth", "1", "--single-branch", url, str(dest)]
     try:
-        res = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=180)
-        if res.returncode == 0:
-            return {
-                "category": category,
-                "name": name,
-                "url": url,
-                "path": str(dest),
-                "status": "cloned",
-                "size_mb": dir_size_mb(dest),
-            }
-        else:
-            return {
-                "category": category,
-                "name": name,
-                "url": url,
-                "path": str(dest),
-                "status": "failed",
-                "error": (res.stderr or res.stdout).strip()[:300],
-            }
-    except Exception as e:
+        res = subprocess.run(
+            ["git", "clone", "--depth", "1", "--single-branch", url, str(dest)],
+            env=env, capture_output=True, text=True, timeout=180,
+        )
         return {
-            "category": category,
-            "name": name,
-            "url": url,
-            "path": str(dest),
-            "status": "error",
-            "error": str(e)[:300],
+            "name": rel_name, "url": url,
+            "status": "cloned" if res.returncode == 0 else "failed",
+            "error": "" if res.returncode == 0 else (res.stderr or res.stdout).strip()[:240],
         }
+    except Exception as e:
+        return {"name": rel_name, "url": url, "status": "error", "error": str(e)[:240]}
 
 
 def download_paper(filename: str, url: str, title: str) -> dict:
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
     dest = PAPERS_DIR / filename
     if dest.exists() and dest.stat().st_size > 10_000:
-        return {
-            "filename": filename,
-            "title": title,
-            "url": url,
-            "path": str(dest),
-            "status": "already_exists",
-            "size_mb": round(dest.stat().st_size / (1024 * 1024), 2),
-        }
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AD-Research-Archiver/1.0"},
-    )
+        return {"filename": filename, "title": title, "url": url, "status": "already_exists"}
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AD-Research-Archiver/2.0"})
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
         if data[:4] != b"%PDF":
-            return {
-                "filename": filename,
-                "title": title,
-                "url": url,
-                "path": str(dest),
-                "status": "not_pdf",
-                "error": f"Response did not start with %PDF (got {len(data)} bytes)",
-            }
+            return {"filename": filename, "title": title, "url": url, "status": "not_pdf"}
         dest.write_bytes(data)
-        return {
-            "filename": filename,
-            "title": title,
-            "url": url,
-            "path": str(dest),
-            "status": "downloaded",
-            "size_mb": round(len(data) / (1024 * 1024), 2),
-        }
+        return {"filename": filename, "title": title, "url": url, "status": "downloaded", "size_mb": round(len(data) / 1048576, 2)}
     except Exception as e:
-        return {
-            "filename": filename,
-            "title": title,
-            "url": url,
-            "path": str(dest),
-            "status": "failed",
-            "error": str(e)[:300],
-        }
+        return {"filename": filename, "title": title, "url": url, "status": "failed", "error": str(e)[:240]}
 
 
 def fetch_hf_metadata(kind: str, repo_id: str) -> dict:
-    safe_name = repo_id.replace("/", "__")
-    dest_dir = HF_DIR / kind / safe_name
+    dest_dir = HF_DIR / kind / repo_id.replace("/", "__")
     dest_dir.mkdir(parents=True, exist_ok=True)
     base_url = f"https://huggingface.co/{'datasets/' if kind == 'datasets' else ''}{repo_id}"
-    api_url = f"https://huggingface.co/api/{kind}/{repo_id}"
-    readme_url = f"{base_url}/raw/main/README.md"
-    result = {
-        "kind": kind,
-        "repo_id": repo_id,
-        "url": base_url,
-        "path": str(dest_dir),
-        "files": [],
-    }
-    headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AD-Research-Archiver/1.0"}
-    # Fetch HF API JSON metadata
-    try:
-        req = urllib.request.Request(api_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            meta = resp.read()
-        (dest_dir / "hf_api_metadata.json").write_bytes(meta)
-        result["files"].append("hf_api_metadata.json")
-        meta_obj = json.loads(meta.decode("utf-8", errors="ignore"))
-        result["gated"] = meta_obj.get("gated", False)
-        result["likes"] = meta_obj.get("likes", None)
-        result["downloads"] = meta_obj.get("downloads", None)
-    except Exception as e:
-        result["api_error"] = str(e)[:200]
-
-    # Fetch README.md
-    try:
-        req = urllib.request.Request(readme_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            readme = resp.read()
-        (dest_dir / "README.md").write_bytes(readme)
-        result["files"].append("README.md")
-    except Exception as e:
-        result["readme_error"] = str(e)[:200]
-
-    result["status"] = "fetched" if result["files"] else "failed_or_gated"
-    return result
+    headers = {"User-Agent": "Mozilla/5.0 AD-Research-Archiver/2.0"}
+    files = []
+    for fname, url in [("hf_api_metadata.json", f"https://huggingface.co/api/{kind}/{repo_id}"), ("README.md", f"{base_url}/raw/main/README.md")]:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as resp:
+                (dest_dir / fname).write_bytes(resp.read())
+            files.append(fname)
+        except Exception:
+            pass
+    return {"kind": kind, "repo_id": repo_id, "url": base_url, "status": "fetched" if files else "failed_or_gated", "files": files}
 
 
-def main():
-    REPOS_DIR.mkdir(parents=True, exist_ok=True)
-    PAPERS_DIR.mkdir(parents=True, exist_ok=True)
-    HF_DIR.mkdir(parents=True, exist_ok=True)
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Download 2024-2026 Autonomous Driving Research Pack")
+    parser.add_argument("--domain", choices=["all", "street", "racing", "offroad"], default="all")
+    parser.add_argument("--skip-repos", action="store_true")
+    parser.add_argument("--skip-papers", action="store_true")
+    parser.add_argument("--skip-hf", action="store_true")
+    args = parser.parse_args()
 
-    # Create symlinks for existing root repos
-    symlinks_info = []
-    for rel_path, target in EXISTING_ROOT_REPOS.items():
-        link_path = REPOS_DIR / rel_path
-        link_path.parent.mkdir(parents=True, exist_ok=True)
-        if not link_path.exists() and target.exists():
-            link_path.symlink_to(target)
-        symlinks_info.append({
-            "link": str(link_path),
-            "target": str(target),
-            "exists": target.exists(),
-        })
+    domains = ["street", "racing", "offroad"] if args.domain == "all" else [args.domain]
+    manifest = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "domain": args.domain, "repos": [], "papers": [], "huggingface": []}
 
-    print("=== 1/3 Cloning GitHub repositories (shallow --depth 1) ===", flush=True)
-    repo_tasks = []
-    for cat, items in GITHUB_REPOS.items():
-        for name, url in items:
-            repo_tasks.append((cat, name, url))
+    if not args.skip_repos:
+        tasks = [item for d in domains for item in GITHUB_REPOS[d]]
+        print(f"=== Cloning {len(tasks)} GitHub repos ({args.domain}) ===", flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            for r in ex.map(lambda t: clone_repo(*t), tasks):
+                manifest["repos"].append(r)
+                print(f"  [REPO] {r['name']}: {r['status']} {r.get('error', '')}", flush=True)
 
-    repo_results = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = [ex.submit(clone_repo, cat, name, url) for cat, name, url in repo_tasks]
-        for f in concurrent.futures.as_completed(futs):
-            r = f.result()
-            repo_results.append(r)
-            print(f"  [REPO] {r['category']}/{r['name']}: {r['status']} ({r.get('size_mb', 0)} MB) {r.get('error', '')}", flush=True)
+    if not args.skip_papers:
+        tasks = [item for d in domains for item in ARXIV_PAPERS[d]]
+        print(f"\n=== Downloading {len(tasks)} arXiv PDFs ({args.domain}) ===", flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+            for r in ex.map(lambda t: download_paper(*t), tasks):
+                manifest["papers"].append(r)
+                print(f"  [PAPER] {r['filename']}: {r['status']} {r.get('error', '')}", flush=True)
 
-    print("\n=== 2/3 Downloading arXiv research papers ===", flush=True)
-    paper_results = []
-    # Polite concurrency for arXiv (3 workers)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-        futs = [ex.submit(download_paper, fn, url, title) for fn, url, title in ARXIV_PAPERS]
-        for f in concurrent.futures.as_completed(futs):
-            r = f.result()
-            paper_results.append(r)
-            print(f"  [PAPER] {r['filename']}: {r['status']} ({r.get('size_mb', 0)} MB) {r.get('error', '')}", flush=True)
+    if not args.skip_hf:
+        tasks = [item for d in domains for item in HF_REPOS[d]]
+        print(f"\n=== Fetching {len(tasks)} Hugging Face cards ({args.domain}) ===", flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            for r in ex.map(lambda t: fetch_hf_metadata(*t), tasks):
+                manifest["huggingface"].append(r)
+                print(f"  [HF] {r['kind']}/{r['repo_id']}: {r['status']} files={r['files']}", flush=True)
 
-    print("\n=== 3/3 Fetching Hugging Face model & dataset metadata cards ===", flush=True)
-    hf_results = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = [ex.submit(fetch_hf_metadata, kind, rid) for kind, rid in HF_REPOS]
-        for f in concurrent.futures.as_completed(futs):
-            r = f.result()
-            hf_results.append(r)
-            print(f"  [HF] {r['kind']}/{r['repo_id']}: {r['status']} files={r['files']} gated={r.get('gated')}", flush=True)
-
-    manifest = {
-        "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "existing_root_symlinks": symlinks_info,
-        "repos": sorted(repo_results, key=lambda x: (x["category"], x["name"])),
-        "papers": sorted(paper_results, key=lambda x: x["filename"]),
-        "huggingface": sorted(hf_results, key=lambda x: (x["kind"], x["repo_id"])),
-    }
-    MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2))
-    print(f"\nManifest written to {MANIFEST_PATH}", flush=True)
+    MANIFEST_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"\nDone! Manifest saved to {MANIFEST_PATH}")
 
 
 if __name__ == "__main__":

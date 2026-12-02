@@ -32,10 +32,10 @@
       <rect x="31" y="24" width="22" height="16" rx="4" fill="#c4a5ff"/>
       <circle cx="42" cy="32" r="4.5" fill="#1b1236"/>
     </g>
-    <text x="28" y="120" class="k" fill="#c4a5ff">STREET &amp; EDGE ADAS</text>
-    <text x="28" y="148" class="h">Comma 4 + Orin NX 16GB</text>
-    <text x="28" y="174" class="s">MADS lateral-only, JetLink 880M, 4-bit</text>
-    <text x="28" y="193" class="s">Qwen-Drive + Frenetix + ISO 11270 gates.</text>
+    <text x="28" y="120" class="k" fill="#c4a5ff">ON-ROAD &amp; EDGE AD</text>
+    <text x="28" y="148" class="h">L2+ Retrofits to L4 Stacks</text>
+    <text x="28" y="174" class="s">VLAs, BEV planners, openpilot/Autoware,</text>
+    <text x="28" y="193" class="s">TUM Frenetix, PoliMi gating &amp; ISO 11270.</text>
   </g>
 
   <g class="card card2">

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-labelledby="title desc">
   <title id="title">Autonomous Skills at a glance</title>
-  <desc id="desc">15 modular skills, 9 technical reference manuals, 3 full-spectrum autonomy domains, and 4 mandatory ISO 11270 safety validation gates.</desc>
+  <desc id="desc">15 modular skills, 10 reference manuals, 72 curated GitHub repos, and 65 verified 2024-2026 arXiv papers across street, racing, and off-road autonomy.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#140f2a"/><stop offset="1" stop-color="#0a2027"/>
@@ -27,18 +27,18 @@
     <rect class="bar" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(284 0)">
-    <text x="0" y="60" class="v">9<tspan class="u" dx="6">manuals</tspan></text>
-    <text x="0" y="84" class="l">VERIFIED 2026 DOCS</text>
+    <text x="0" y="60" class="v">10<tspan class="u" dx="6">manuals</tspan></text>
+    <text x="0" y="84" class="l">2024–2026 FIELD DOCS</text>
     <rect class="bar b2" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(534 0)">
-    <text x="0" y="60" class="v">3<tspan class="u" dx="6">domains</tspan></text>
-    <text x="0" y="84" class="l">STREET · RACE · OFF-ROAD</text>
+    <text x="0" y="60" class="v">72<tspan class="u" dx="6">repos</tspan></text>
+    <text x="0" y="84" class="l">OPEN CODEBASES</text>
     <rect class="bar b3" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(784 0)">
-    <text x="0" y="60" class="v">4<tspan class="u" dx="6">gates</tspan></text>
-    <text x="0" y="84" class="l">ISO 11270 SAFETY</text>
+    <text x="0" y="60" class="v">65<tspan class="u" dx="6">papers</tspan></text>
+    <text x="0" y="84" class="l">ARXIV + 33 HF HUBS</text>
     <rect class="bar b4" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
 </svg>

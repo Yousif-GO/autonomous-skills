@@ -10,6 +10,8 @@
 
 ---
 
+> **Full 3-Year (2024–2026) Research Index:** For the expanded cross-domain index covering **72 GitHub repos**, **65 arXiv papers**, and **33 Hugging Face hubs** across On-Road, Autonomous Racing (`A2RL Vmax`, `BETTY`, `AssettoCorsaGym`), and Off-Road (`ORAD-3D`, `STONE`, `GOOSE-Ex`, `GOOSELoc`, `FoMo`, `LiDARDustX`, `DigiForests`, `GrandTour`), see [`09_COMPLETE_2024_2026_RESEARCH_INDEX.md`](./09_COMPLETE_2024_2026_RESEARCH_INDEX.md).
+
 ## 1. Hugging Face Models Catalog
 
 | Model | HF Repo ID | License | Weight Size (Full) | Local Metadata Card | Role in Comma Four / Orin NX Pipeline |

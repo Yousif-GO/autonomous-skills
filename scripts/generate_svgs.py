@@ -119,8 +119,8 @@ def make_hero() -> str:
   <g transform="translate(48 214)">
     <rect width="212" height="50" rx="12" fill="#141c33" stroke="#5ee0d6" stroke-opacity="0.45"/>
     <circle cx="20" cy="25" r="5" fill="#5ee0d6"/>
-    <text x="34" y="22" fill="#ffffff" font-size="13" font-weight="800">Street &amp; Edge ADAS</text>
-    <text x="34" y="39" fill="#9aa7bf" font-size="11">Comma 4 · Orin NX · MADS</text>
+    <text x="34" y="22" fill="#ffffff" font-size="13" font-weight="800">On-Road &amp; Edge AD</text>
+    <text x="34" y="39" fill="#9aa7bf" font-size="11">L2–L4 · VLAs · Safety</text>
 
     <rect x="228" width="218" height="50" rx="12" fill="#1a1433" stroke="#a24bf5" stroke-opacity="0.45"/>
     <circle cx="248" cy="25" r="5" fill="#c084fc"/>
@@ -130,7 +130,7 @@ def make_hero() -> str:
     <rect x="462" width="224" height="50" rx="12" fill="#10242c" stroke="#34d399" stroke-opacity="0.45"/>
     <circle cx="482" cy="25" r="5" fill="#34d399"/>
     <text x="496" y="22" fill="#ffffff" font-size="13" font-weight="800">Off-Road &amp; Field</text>
-    <text x="496" y="39" fill="#9aa7bf" font-size="11">4D Radar · GOOSE · Chrono</text>
+    <text x="496" y="39" fill="#9aa7bf" font-size="11">Ag · Mining · 4D Radar · Sim</text>
   </g>
 
   <!-- Right Animated Sensor & Trajectory Scene -->
@@ -191,10 +191,10 @@ def make_pillars() -> str:
       <rect x="31" y="24" width="22" height="16" rx="4" fill="#c4a5ff"/>
       <circle cx="42" cy="32" r="4.5" fill="#1b1236"/>
     </g>
-    <text x="28" y="120" class="k" fill="#c4a5ff">STREET &amp; EDGE ADAS</text>
-    <text x="28" y="148" class="h">Comma 4 + Orin NX 16GB</text>
-    <text x="28" y="174" class="s">MADS lateral-only, JetLink 880M, 4-bit</text>
-    <text x="28" y="193" class="s">Qwen-Drive + Frenetix + ISO 11270 gates.</text>
+    <text x="28" y="120" class="k" fill="#c4a5ff">ON-ROAD &amp; EDGE AD</text>
+    <text x="28" y="148" class="h">L2+ Retrofits to L4 Stacks</text>
+    <text x="28" y="174" class="s">VLAs, BEV planners, openpilot/Autoware,</text>
+    <text x="28" y="193" class="s">TUM Frenetix, PoliMi gating &amp; ISO 11270.</text>
   </g>
 
   <g class="card card2">
@@ -232,7 +232,7 @@ def make_pillars() -> str:
 def make_stats() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-labelledby="title desc">
   <title id="title">Autonomous Skills at a glance</title>
-  <desc id="desc">15 modular skills, 9 technical reference manuals, 3 full-spectrum autonomy domains, and 4 mandatory ISO 11270 safety validation gates.</desc>
+  <desc id="desc">15 modular skills, 10 reference manuals, 72 curated GitHub repos, and 65 verified 2024-2026 arXiv papers across street, racing, and off-road autonomy.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#140f2a"/><stop offset="1" stop-color="#0a2027"/>
@@ -259,18 +259,18 @@ def make_stats() -> str:
     <rect class="bar" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(284 0)">
-    <text x="0" y="60" class="v">9<tspan class="u" dx="6">manuals</tspan></text>
-    <text x="0" y="84" class="l">VERIFIED 2026 DOCS</text>
+    <text x="0" y="60" class="v">10<tspan class="u" dx="6">manuals</tspan></text>
+    <text x="0" y="84" class="l">2024–2026 FIELD DOCS</text>
     <rect class="bar b2" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(534 0)">
-    <text x="0" y="60" class="v">3<tspan class="u" dx="6">domains</tspan></text>
-    <text x="0" y="84" class="l">STREET · RACE · OFF-ROAD</text>
+    <text x="0" y="60" class="v">72<tspan class="u" dx="6">repos</tspan></text>
+    <text x="0" y="84" class="l">OPEN CODEBASES</text>
     <rect class="bar b3" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(784 0)">
-    <text x="0" y="60" class="v">4<tspan class="u" dx="6">gates</tspan></text>
-    <text x="0" y="84" class="l">ISO 11270 SAFETY</text>
+    <text x="0" y="60" class="v">65<tspan class="u" dx="6">papers</tspan></text>
+    <text x="0" y="84" class="l">ARXIV + 33 HF HUBS</text>
     <rect class="bar b4" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
 </svg>"""
@@ -996,9 +996,9 @@ def main() -> None:
     write_svg(MEDIA_README / "pillars.svg", make_pillars())
     write_svg(MEDIA_README / "stats.svg", make_stats())
     write_svg(MEDIA_README / "footer.svg", make_footer())
-    write_svg(MEDIA_README / "section-01-architecture.svg", make_section("01", "Dual-Loop Architecture", "How comma four &amp; Jetson Orin NX decouple safety from reasoning", "#a24bf5", 374))
-    write_svg(MEDIA_README / "section-02-benchmarks.svg", make_section("02", "Benchmarks &amp; Reality Gaps", "Hardware compute, VLA latency physics, and outdoor perception", "#5ee0d6", 448))
-    write_svg(MEDIA_README / "section-03-safety.svg", make_section("03", "4-Gate Safety Protocol", "Mandatory ISO 11270 pre-road validation sequence", "#34d399", 386))
+    write_svg(MEDIA_README / "section-01-architecture.svg", make_section("01", "Domains &amp; Architectures", "On-road dual-loop, 250+ km/h racing, and degraded off-road stacks", "#a24bf5", 422))
+    write_svg(MEDIA_README / "section-02-benchmarks.svg", make_section("02", "Benchmarks &amp; Physics", "Compute limits, VLA latency reality, and outdoor perception", "#5ee0d6", 398))
+    write_svg(MEDIA_README / "section-03-safety.svg", make_section("03", "Safety &amp; Training", "Mandatory 4-gate validation, NR-RFT, and 2024–2026 research pack", "#34d399", 336))
     write_svg(MEDIA_README / "section-04-catalog.svg", make_section("04", "Skill Catalog", "15 progressive-disclosure skills across 6 tracks", "#60a5fa", 254))
     write_svg(MEDIA_README / "section-05-quickstart.svg", make_section("05", "30-Second Setup", "Install once for Google Antigravity, Claude Code, or Gemini CLI", "#f472b6", 292))
 
