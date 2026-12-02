@@ -43,6 +43,7 @@ gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path 
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/models-and-research
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/training-and-data
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/racing
+gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/offroad
 
 # Any agent via skills.sh
 npx skills@latest add Yousif-GO/autonomous-skills
@@ -84,6 +85,12 @@ npx skills@latest add Yousif-GO/autonomous-skills
 | **[`autonomous-racing-perception`](./skills/racing/autonomous-racing-perception/SKILL.md)** | High-speed (200–300+ km/h) & scaled (RoboRacer/F1TENTH, FSD, A2RL Drone) camera perception: TUM `SPARK` keypoints+PnP, UNIMORE 4.5 ms 7-cam `tkDNN` late fusion, `RoRaTrack` missing-camera resilience, event cameras, and track failure modes. |
 | **[`offline-racing-rl-and-sim`](./skills/racing/offline-racing-rl-and-sim/SKILL.md)** | Offline RL/IL (`AssettoCorsaGym`, IQL vs. CBP-n, `End2Race`, `RLPP`), Sony AI asymmetric vision-only RL, TRI drift control, `Cosmos 3 Nano` / `DiffDreamer` world models, `AutoMoT`/`FlashDrive` VLA latency reality, and racing datasets (`A2RL Vmax`, `BETTY`, `RoRaTrack`, `RACECAR`, `FSOCO`). |
 
+### Off-Road & Field Autonomy (`skills/offroad/`)
+| Skill | Purpose |
+|---|---|
+| **[`offroad-perception-and-traversability`](./skills/offroad/offroad-perception-and-traversability/SKILL.md)** | Degraded-environment sensing (76–81 GHz 4D imaging radar, thermal IR, Ouster REV8, monocular depth limits), foundation/VLM-hybrid traversability (`DINOv3`, `SigLIP2`, `SAM3`, `Velociraptor`, `PIVOT`, `VAMOS`, `MAT`, `GaussianFormer3D`), ICRA 2025/2026 GOOSE 2D/3D winning levers (`PTv3+PPT`), and off-road datasets (`ORAD-3D`, `STONE`, `GOOSE-Ex`, `GOOSELoc`, `FoMo`, `LiDARDustX`, `DigiForests`, `GrandTour`). |
+| **[`offroad-control-commercial-and-competitions`](./skills/offroad/offroad-control-commercial-and-competitions/SKILL.md)** | Production ROS 2 Jazzy off-road stack (`elevation_mapping_cupy` v2.2.0, `KISS-ICP`, `Nav2 MPPI`), `CVaR-MPPI` with GP residuals, Bekker pressure-sinkage runtime monitor, `Project Chrono 10.0` / `Verti-Bench`, live competition playbooks (BARN, DARPA RACER, FRE, ELROB, IGVC), and retrofit-first commercial patterns (ag, mining, construction, forestry, defense). |
+
 ---
 
 ## Reference Manuals (`docs/`) & Optional Research Pack
@@ -97,6 +104,7 @@ Full, self-contained technical documentation lives in [`docs/`](./docs/):
 - [`05_DESIGN_AND_TRAINING_PIPELINE.md`](./docs/05_DESIGN_AND_TRAINING_PIPELINE.md)
 - [`06_DATASETS_AND_HF_CATALOG.md`](./docs/06_DATASETS_AND_HF_CATALOG.md)
 - [`07_AUTONOMOUS_RACING_RESEARCH.md`](./docs/07_AUTONOMOUS_RACING_RESEARCH.md)
+- [`08_OFFROAD_AUTONOMOUS_SYSTEMS.md`](./docs/08_OFFROAD_AUTONOMOUS_SYSTEMS.md)
 
 To optionally download all 30+ referenced GitHub repositories (shallow clones), 22 arXiv research paper PDFs, and 9 Hugging Face metadata cards into your local workspace (~2.5 GB total):
 

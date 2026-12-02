@@ -1,7 +1,7 @@
 {
   "name": "autonomous-skills",
-  "version": "1.1.0",
-  "description": "Autonomous vehicle engineering skills for Antigravity and Claude Code: comma four, Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, TUM Frenetix, PoliMi ActThinkAbstain, industry patterns, NR-RFT training, autonomous racing (IAC/A2RL/FSD/RoboRacer), and 4-gate ISO 11270 safety validation.",
+  "version": "1.2.0",
+  "description": "Autonomous vehicle engineering skills for Antigravity and Claude Code: comma four, Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, TUM Frenetix, PoliMi ActThinkAbstain, industry patterns, NR-RFT training, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/VAMOS/MAT, CVaR-MPPI, Bekker terramechanics, DARPA RACER/BARN, mining/ag/construction), and 4-gate ISO 11270 safety validation.",
   "author": {
     "name": "Yousif-GO",
     "url": "https://github.com/Yousif-GO"
@@ -33,6 +33,8 @@
     "./skills/training-and-data/comma4-training-pipeline",
     "./skills/training-and-data/av-datasets-and-sim",
     "./skills/racing/autonomous-racing-perception",
-    "./skills/racing/offline-racing-rl-and-sim"
+    "./skills/racing/offline-racing-rl-and-sim",
+    "./skills/offroad/offroad-perception-and-traversability",
+    "./skills/offroad/offroad-control-commercial-and-competitions"
   ]
 }

@@ -20,6 +20,7 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 | Custom camera-only navigation + VLM reasoning + deterministic kinematic shield | **Setup 3: Custom Dual-Loop Stack** | `jetson-orin-nx-deployment`, `frontier-ad-models`, `university-av-stacks`, `av-architecture-review`, `av-safety-gate` |
 | Offline auto-labeling, NR-RFT intervention mining, or teacher-student distillation | **Workstation Teacher → Edge Student** | `comma4-training-pipeline`, `frontier-ad-models`, `av-datasets-and-sim` |
 | High-speed (200–300+ km/h) or scaled (F1TENTH/FSD/Drone) autonomous racing | **Motorsport & Edge Racing** | `autonomous-racing-perception`, `offline-racing-rl-and-sim`, `university-av-stacks` |
+| Unstructured off-road (ag, mining, construction, forestry, defense, DARPA RACER, BARN, GOOSE) | **Off-Road & Field Autonomy** | `offroad-perception-and-traversability`, `offroad-control-commercial-and-competitions`, `university-av-stacks` |
 
 ## 2. Skill Directory Map
 
@@ -39,6 +40,9 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 - **Autonomous Racing (Full-Scale & Scaled):**
   - `skills/racing/autonomous-racing-perception/SKILL.md` — IAC/A2RL/RoboRacer/FSD/Drone camera perception, TUM SPARK, UNIMORE 7-cam tkDNN, RoRaTrack, event cameras, track failure modes.
   - `skills/racing/offline-racing-rl-and-sim/SKILL.md` — Offline RL/IL (AssettoCorsaGym, IQL, End2Race, RLPP), Sony AI asymmetric vision RL, TRI drift control, Cosmos 3 Nano, DiffDreamer, AutoMoT/FlashDrive, racing datasets.
+- **Off-Road & Field Autonomy:**
+  - `skills/offroad/offroad-perception-and-traversability/SKILL.md` — 76–81 GHz 4D imaging radar, thermal IR, DINOv3/SigLIP2/SAM3, PIVOT/VAMOS/MAT, GOOSE 2D/3D winning levers (PTv3+PPT), ORAD-3D/STONE/GOOSE-Ex/FoMo/LiDARDustX datasets.
+  - `skills/offroad/offroad-control-commercial-and-competitions/SKILL.md` — `elevation_mapping_cupy` v2.2.0, CVaR-MPPI with GP residuals, Bekker pressure-sinkage monitor, Project Chrono 10.0 / Verti-Bench, BARN/DARPA RACER/FRE/IGVC strategies, commercial retrofit playbooks.
 
 ## 3. Master Reference
 
