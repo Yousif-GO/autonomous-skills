@@ -16,3 +16,12 @@ Canonical vocabulary shared across all skills in `autonomous-skills`.
 - **PDMS / EPDMS:** Predictive Driver Model Score / Extended PDMS from NAVSIM v1/v2 (non-reactive simulation benchmarks).
 - **SD-Map Prior:** Lightweight Standard-Definition map geometry (e.g., OpenStreetMap / Mobileye REM ~10 KB/km) fused with forward cameras to stabilize lane centering on unmarked roads and highway splits.
 - **VLA / WAM:** Vision-Language-Action model (`Qwen-Drive-1.0`, `Alpamayo`, `SpanVLA`) / World-Action Model (`SparseWAM`, `Huawei WEWA`).
+- **A2RL Vmax:** IROS 2026 long-range (300 m) autonomous racing 3D benchmark (305k LiDAR, 386k radar, 38,545 3D boxes, Yas Marina); omits public RGB streams.
+- **Asymmetric Recurrent Actor-Critic:** Sony AI vision-only racing RL architecture where the simulator critic sees privileged global state while the deployed actor uses only ego-centric RGB, IMU/telemetry, and recurrent memory.
+- **AutoMoT:** Asynchronous Mixture-of-Transformers VLA (4B Understanding + 1.6B Action Expert via KV-cache) decoupling slow strategic reasoning from fast waypoint decoding.
+- **BETTY Dataset:** MIT-PITT-RW 32 TB multi-camera + LiDAR full-scale racing dataset across 6 tracks including 63 m/s crashes and GPS-denied zones.
+- **FlashDrive:** Z Lab inference acceleration stack cutting `Alpamayo-1.5-10B` latency 4.7× (717 ms → 151 ms on RTX PRO 6000; still ~10.5 m blind travel at 250 km/h).
+- **RLPP (`ForzaETH/rlpp`):** Residual RL controller trained atop pure pursuit for zero-shot sim-to-real RoboRacer transfer.
+- **RoRaTrack:** Multi-camera IAC road segmentation benchmark capturing high-speed motion blur and single-camera hardware failure adaptation.
+- **SPARK (`TUMFTM/SPARK-camera-det`):** TUM 45 Hz unrectified FP16 TensorRT YOLO-keypoint + EPnP/SQPnP monocular 3D pose estimator exploiting identical spec-car geometry for low-covariance opponent heading.
+- **tkDNN (`ceccocats/tkDNN`):** UNIMORE Racing's custom TensorRT inference library executing batched 7-camera 2D detection in 4.5 ms on RTX 6000 Ada.

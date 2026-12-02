@@ -19,6 +19,7 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 | Turnkey 880M openpilot RL models over USB 3 without Chestnut eGPU | **Setup 2: Comma Four + Orin NX via JetLink** | `jetson-orin-nx-deployment`, `comma4-openpilot-baseline`, `av-safety-gate` |
 | Custom camera-only navigation + VLM reasoning + deterministic kinematic shield | **Setup 3: Custom Dual-Loop Stack** | `jetson-orin-nx-deployment`, `frontier-ad-models`, `university-av-stacks`, `av-architecture-review`, `av-safety-gate` |
 | Offline auto-labeling, NR-RFT intervention mining, or teacher-student distillation | **Workstation Teacher → Edge Student** | `comma4-training-pipeline`, `frontier-ad-models`, `av-datasets-and-sim` |
+| High-speed (200–300+ km/h) or scaled (F1TENTH/FSD/Drone) autonomous racing | **Motorsport & Edge Racing** | `autonomous-racing-perception`, `offline-racing-rl-and-sim`, `university-av-stacks` |
 
 ## 2. Skill Directory Map
 
@@ -35,6 +36,9 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 - **Training, Data & Simulation:**
   - `skills/training-and-data/comma4-training-pipeline/SKILL.md` — `rlog.zst`/HEVC → `openpilot.distill` → `openpilot-local-finetune` → NR-RFT → teacher distillation.
   - `skills/training-and-data/av-datasets-and-sim/SKILL.md` — Dataset & HF catalog + CARLA / CommonRoad / AlpaSim closed-loop sim.
+- **Autonomous Racing (Full-Scale & Scaled):**
+  - `skills/racing/autonomous-racing-perception/SKILL.md` — IAC/A2RL/RoboRacer/FSD/Drone camera perception, TUM SPARK, UNIMORE 7-cam tkDNN, RoRaTrack, event cameras, track failure modes.
+  - `skills/racing/offline-racing-rl-and-sim/SKILL.md` — Offline RL/IL (AssettoCorsaGym, IQL, End2Race, RLPP), Sony AI asymmetric vision RL, TRI drift control, Cosmos 3 Nano, DiffDreamer, AutoMoT/FlashDrive, racing datasets.
 
 ## 3. Master Reference
 

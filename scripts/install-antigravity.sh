@@ -21,7 +21,10 @@ description: >-
   openpilot/MADS, frontier VLAs/WAMs (Qwen-Drive-1.0, AutoE2E, Alpamayo,
   SparseWAM, BADAS-3.0, SpanVLA, Hydra-MDP), university stacks (TUM Frenetix,
   PoliMi ActThinkAbstain, KITScenes), industry patterns, NR-RFT training,
-  datasets/simulation, and mandatory 4-gate ISO 11270 safety validation.
+  datasets/simulation, autonomous racing (IAC, A2RL, RoboRacer/F1TENTH, FSD,
+  TUM SPARK, UNIMORE tkDNN, Sony AI vision RL, TRI drift, Cosmos 3 Nano,
+  A2RL Vmax, BETTY, AssettoCorsaGym), and mandatory 4-gate ISO 11270 safety
+  validation.
 ---
 
 # Autonomous Skills Collection (`Yousif-GO/autonomous-skills`)
@@ -55,6 +58,11 @@ A pullable collection of autonomous vehicle engineering skills from [Yousif-GO/a
 
 - **[comma4-training-pipeline](./repo/skills/training-and-data/comma4-training-pipeline/SKILL.md)** — `rlog.zst`/HEVC → `openpilot.distill` → `openpilot-local-finetune` → SpanVLA NR-RFT → offline teacher distillation.
 - **[av-datasets-and-sim](./repo/skills/training-and-data/av-datasets-and-sim/SKILL.md)** — Datasets & Hugging Face catalog + CARLA / CommonRoad / AlpaSim closed-loop sim.
+
+## Autonomous Racing (`./repo/skills/racing/`)
+
+- **[autonomous-racing-perception](./repo/skills/racing/autonomous-racing-perception/SKILL.md)** — IAC/A2RL/RoboRacer/FSD/Drone camera perception, TUM `SPARK`, UNIMORE 4.5 ms 7-cam `tkDNN`, `RoRaTrack`, event cameras, and track failure modes.
+- **[offline-racing-rl-and-sim](./repo/skills/racing/offline-racing-rl-and-sim/SKILL.md)** — Offline RL/IL (`AssettoCorsaGym`, IQL, `End2Race`, `RLPP`), Sony AI asymmetric vision RL, TRI drift control, `Cosmos 3 Nano`/`DiffDreamer`, `AutoMoT`/`FlashDrive`, and racing datasets (`A2RL Vmax`, `BETTY`, `RoRaTrack`).
 
 ## Updating
 

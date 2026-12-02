@@ -42,6 +42,7 @@ gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path 
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/hardware-and-openpilot
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/models-and-research
 gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/training-and-data
+gemini skills install https://github.com/Yousif-GO/autonomous-skills.git --path skills/racing
 
 # Any agent via skills.sh
 npx skills@latest add Yousif-GO/autonomous-skills
@@ -77,6 +78,12 @@ npx skills@latest add Yousif-GO/autonomous-skills
 | **[`comma4-training-pipeline`](./skills/training-and-data/comma4-training-pipeline/SKILL.md)** | End-to-end training from `rlog.zst` + HEVC logs: `openpilot.distill` → `klebeer/openpilot-local-finetune` → Motional `SpanVLA` NR-RFT intervention mining → offline teacher distillation (`Qwen-Drive-1.0` / `Hydra-MDP`). |
 | **[`av-datasets-and-sim`](./skills/training-and-data/av-datasets-and-sim/SKILL.md)** | Public dataset & Hugging Face catalog (`commaVQ`, `commaSteeringControl`, `KITScenes`, `PhysicalAI-AV`, `nuPlan`, `NAVSIM`, `WOD-E2E`, `WayveScenes101`, `Argoverse 2`, `INDUS-AD`) + closed-loop sim (CARLA, CommonRoad, AlpaSim). |
 
+### Autonomous Racing (`skills/racing/`)
+| Skill | Purpose |
+|---|---|
+| **[`autonomous-racing-perception`](./skills/racing/autonomous-racing-perception/SKILL.md)** | High-speed (200–300+ km/h) & scaled (RoboRacer/F1TENTH, FSD, A2RL Drone) camera perception: TUM `SPARK` keypoints+PnP, UNIMORE 4.5 ms 7-cam `tkDNN` late fusion, `RoRaTrack` missing-camera resilience, event cameras, and track failure modes. |
+| **[`offline-racing-rl-and-sim`](./skills/racing/offline-racing-rl-and-sim/SKILL.md)** | Offline RL/IL (`AssettoCorsaGym`, IQL vs. CBP-n, `End2Race`, `RLPP`), Sony AI asymmetric vision-only RL, TRI drift control, `Cosmos 3 Nano` / `DiffDreamer` world models, `AutoMoT`/`FlashDrive` VLA latency reality, and racing datasets (`A2RL Vmax`, `BETTY`, `RoRaTrack`, `RACECAR`, `FSOCO`). |
+
 ---
 
 ## Reference Manuals (`docs/`) & Optional Research Pack
@@ -89,6 +96,7 @@ Full, self-contained technical documentation lives in [`docs/`](./docs/):
 - [`04_INDUSTRY_ARCHITECTURES.md`](./docs/04_INDUSTRY_ARCHITECTURES.md)
 - [`05_DESIGN_AND_TRAINING_PIPELINE.md`](./docs/05_DESIGN_AND_TRAINING_PIPELINE.md)
 - [`06_DATASETS_AND_HF_CATALOG.md`](./docs/06_DATASETS_AND_HF_CATALOG.md)
+- [`07_AUTONOMOUS_RACING_RESEARCH.md`](./docs/07_AUTONOMOUS_RACING_RESEARCH.md)
 
 To optionally download all 30+ referenced GitHub repositories (shallow clones), 22 arXiv research paper PDFs, and 9 Hugging Face metadata cards into your local workspace (~2.5 GB total):
 
