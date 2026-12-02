@@ -55,6 +55,10 @@ Off-road platforms must retain uptime through airborne dust, mud-coated optics, 
 
 ## 3. Academic Frontier (2025–2026): Four Converging Pillars
 
+<p align="center">
+  <img src="../Media/charts/chart-offroad-traversability.svg" alt="Off-Road Foundation & VLM-Hybrid Traversability Gains" width="100%">
+</p>
+
 Comprehensive survey: *Journal of Field Robotics* (March 2026), `chaytonmin/Survey-Autonomous-Driving-in-Unstructured-Environments`.
 
 ### Pillar 1: Self-Supervised, Foundation-Vision & VLM-Hybrid Traversability
@@ -109,6 +113,10 @@ Comprehensive survey: *Journal of Field Robotics* (March 2026), `chaytonmin/Surv
 ## 5. Competitions (2025–2026) & Empirically Proven Winning Strategies
 
 ### A. ICRA 2025 & 2026 GOOSE 2D/3D Challenges — 6 Proven Perception Levers
+
+<p align="center">
+  <img src="../Media/charts/chart-goose-2d-backbones.svg" alt="ICRA 2026 GOOSE 2D Fine-Grained Outdoor Segmentation Backbones" width="100%">
+</p>
 Top 2026 2D FGSS entries beat the SegFormer baseline (29.22% composite mIoU) by **>45 points**:
 1. **Self-Supervised / VLM Pretraining > Raw Parameter Count:** Replacing ConvNeXt with `DINOv3 ViT-L/16 + ViT-Adapter` jumped MIP Lab (1st) by **+13.12 mIoU** (56.68% → 69.80% dev). Under fixed Mask2Former, HFUT-LION (2nd, 75.40% test ensemble) proved `DINOv3 ViT-H+` (840M, 74.68%), `SigLIP2-Giant` (72.90%), and even `DINOv3-ConvNeXt-L` (200M, 70.40%) all beat a 3.0B ImageNet-22k `SwinV2-Giant` (66.05%).
 2. **Coarse-Hierarchy Auxiliary Supervision:** Linear classifier on DINOv3 `[CLS]` supervising 11 coarse super-categories added **+1.40 mIoU** (69.80% → 71.20%).

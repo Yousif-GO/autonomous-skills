@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img" aria-labelledby="title desc">
+  <title id="title">Edge Compute Comparison: Comma Four vs Orin Nano vs Orin NX 16GB vs Chestnut eGPU</title>
+  <desc id="desc">Memory Capacity &amp; Bandwidth Bottlenecks — Orin NX 16GB doubles VRAM over Nano/Chestnut for dual-loop VLM + TensorRT; 40W fanless derates to 35 °C.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14102a"/><stop offset="0.55" stop-color="#101a2e"/><stop offset="1" stop-color="#0b2430"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#f472b6"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334063"/><stop offset="1" stop-color="#6f7fa3"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.25"/><stop offset="0.65" stop-color="#5ee0d6" stop-opacity="0.08"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bandWarn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444" stop-opacity="0.22"/><stop offset="0.65" stop-color="#f472b6" stop-opacity="0.07"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="orbTeal" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ee0d6" stop-opacity="0.16"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbPurple" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.18"/><stop offset="1" stop-color="#a24bf5" stop-opacity="0"/></radialGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="488">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0" result="soft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect x="2" y="2" width="996" height="484" rx="22"/></clipPath>
+    <clipPath id="clip-a"><rect x="276" y="174" width="356" height="256"/></clipPath>
+    <clipPath id="clip-f"><rect x="648" y="174" width="340" height="256"/></clipPath>
+    <clipPath id="ba0"><rect x="276" y="210.0" width="198.40" height="18" rx="9"/></clipPath><clipPath id="bf0"><rect x="648" y="210.0" width="79.36" height="18" rx="9"/></clipPath>
+    <style>
+      .num { font-variant-numeric: tabular-nums; }
+      .ride { animation: ride 9.5s infinite both; }
+      .fade { animation: ride 9.5s infinite both, fade 9.5s infinite both; }
+      @keyframes ride {
+        0%, 72% { transform: translateX(0); animation-timing-function: cubic-bezier(.7, 0, .84, 0); }
+        80%, 84% { transform: translateX(var(--d)); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+        100% { transform: translateX(0); }
+      }
+      @keyframes fade { 0%, 74% { opacity: 1; } 80%, 85% { opacity: 0; } 94%, 100% { opacity: 1; } }
+      .sheen { animation: sheen 3.6s cubic-bezier(.45, 0, .25, 1) infinite; }
+      @keyframes sheen { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(340px); } }
+      .band { animation: breathe 3.2s ease-in-out infinite; }
+      @keyframes breathe { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      .ping { animation: ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ping { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.1); opacity: 0; } }
+      .shine { animation: sweep 8s ease-in-out infinite; }
+      @keyframes sweep { 0% { transform: translateX(-460px); } 55%, 100% { transform: translateX(1300px); } }
+      .orb1 { animation: drift1 14s ease-in-out infinite alternate; }
+      .orb2 { animation: drift2 17s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform: translate(-70px, 40px); } }
+      @keyframes drift2 { to { transform: translate(90px, -50px); } }
+      .a0 { --d: -198.40px; animation-delay: 0.00s; } .f0 { --d: -79.36px; animation-delay: 0.14s; } .a1 { --d: -99.20px; animation-delay: 0.08s; } .f1 { --d: -223.20px; animation-delay: 0.22s; } .a2 { --d: -99.20px; animation-delay: 0.16s; } .f2 { --d: -79.05px; animation-delay: 0.30s; } .a3 { --d: -49.60px; animation-delay: 0.24s; } .f3 { --d: -23.17px; animation-delay: 0.38s; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+  <rect x="2" y="2" width="996" height="484" rx="22" fill="url(#bg)"/>
+  <g clip-path="url(#card)">
+    <circle class="orb1" cx="880" cy="70" r="220" fill="url(#orbTeal)"/>
+    <circle class="orb2" cx="140" cy="428" r="240" fill="url(#orbPurple)"/>
+    <g class="shine"><rect x="0" y="0" width="340" height="488" fill="url(#shine)" transform="skewX(-18)"/></g>
+  </g>
+  <rect x="2" y="2" width="996" height="484" rx="22" fill="none" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="36" y="46" fill="#f472b6" font-size="12" font-weight="800" letter-spacing="2.8">HARDWARE REALITY CHECK · EDGE COMPUTE COMPARISON</text>
+  <text x="36" y="82" fill="#ffffff" font-size="25" font-weight="800">Memory Capacity &amp; Bandwidth Bottlenecks</text>
+  <text x="36" y="106" fill="#a9b6cc" font-size="13.5">Orin NX 16GB doubles VRAM over Nano/Chestnut for dual-loop VLM + TensorRT; 40W fanless derates to 35 °C.</text>
+
+  <rect x="36" y="124" width="20" height="10" rx="5" fill="url(#brand)"/><text x="64" y="133" fill="#cbd5e1" font-size="12" font-weight="700">Recommended Dual-Loop Research Host</text><rect x="362.0" y="124" width="20" height="10" rx="5" fill="url(#slate)"/><text x="390.0" y="133" fill="#cbd5e1" font-size="12" font-weight="700">Alternative Edge Hardware</text>
+
+  <text x="276" y="168" fill="#e2e8f0" font-size="14" font-weight="800">Memory Capacity<tspan dx="8" fill="#8b97ad" font-size="11.5" font-weight="600">unified / VRAM (GB)</tspan></text>
+  <path d="M276.0 182V406" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="276.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">0</text>
+  <path d="M325.6 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="325.6" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">4</text>
+  <path d="M375.2 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="375.2" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">8</text>
+  <path d="M424.8 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="424.8" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">12</text>
+  <path d="M474.4 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="474.4" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">16 GB</text>
+  <text x="648" y="168" fill="#e2e8f0" font-size="14" font-weight="800">Memory Bandwidth<tspan dx="8" fill="#8b97ad" font-size="11.5" font-weight="600">peak internal (GB/s)</tspan></text>
+  <path d="M648.0 182V406" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="648.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">0</text>
+  <path d="M710.0 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="710.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">80</text>
+  <path d="M772.0 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="772.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">160</text>
+  <path d="M834.0 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="834.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">240</text>
+  <path d="M896.0 182V406" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="896.0" y="426" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">320 GB/s</text>
+  <path d="M36 178H968" stroke="#ffffff" stroke-opacity="0.08"/>
+  
+  <rect class="band" x="24" y="197" width="952" height="44" rx="14" fill="url(#band)"/>
+  <rect x="24" y="203" width="3.5" height="32" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="48" cy="219" r="6.5" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <circle cx="48" cy="219" r="6" fill="url(#brand)"/>
+  <text x="64" y="218" fill="#ffffff" font-size="14" font-weight="800">Jetson Orin NX 16GB</text>
+  <text x="64" y="233" fill="#9aa7bf" font-size="10.8" font-weight="600">157 TOPS · 2× DLA · HW H.265/AV1</text>
+  <rect x="276" y="210.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a0">
+      <rect x="276" y="210.0" width="198.40" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#ba0)"><rect class="sheen" x="206" y="210.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a0" x="484.40" y="224" fill="#ffffff" font-size="13.5" font-weight="800">16 GB</text>
+  </g>
+  <rect x="648" y="210.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f0">
+      <rect x="648" y="210.0" width="79.36" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#bf0)"><rect class="sheen" x="578" y="210.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f0" x="737.36" y="224" fill="#ffffff" font-size="13.5" font-weight="800">102.4 GB/s</text>
+  </g>
+  <circle cx="48" cy="271" r="4" fill="#3b4a66"/>
+  <text x="64" y="270" fill="#d5dceb" font-size="14" font-weight="700">Chestnut eGPU (RX 9060)</text>
+  <text x="64" y="285" fill="#9aa7bf" font-size="10.8" font-weight="600">AMD tinygrad only · $899 kit</text>
+  <rect x="276" y="262.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <rect class="ride a1" x="276" y="262.0" width="99.20" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num a1" x="385.20" y="276" fill="#c7d2e4" font-size="13.5" font-weight="700">8 GB</text>
+  </g>
+  <rect x="648" y="262.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <rect class="ride f1" x="648" y="262.0" width="223.20" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num f1" x="881.20" y="276" fill="#c7d2e4" font-size="13.5" font-weight="700">288 GB/s</text>
+  </g>
+  <circle cx="48" cy="323" r="4" fill="#3b4a66"/>
+  <text x="64" y="322" fill="#d5dceb" font-size="14" font-weight="700">Jetson Orin Nano Super</text>
+  <text x="64" y="337" fill="#9aa7bf" font-size="10.8" font-weight="600">67 TOPS · NO HW video encoder</text>
+  <rect x="276" y="314.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <rect class="ride a2" x="276" y="314.0" width="99.20" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num a2" x="385.20" y="328" fill="#c7d2e4" font-size="13.5" font-weight="700">8 GB</text>
+  </g>
+  <rect x="648" y="314.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <rect class="ride f2" x="648" y="314.0" width="79.05" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num f2" x="737.05" y="328" fill="#c7d2e4" font-size="13.5" font-weight="700">~102 GB/s</text>
+  </g>
+  <circle cx="48" cy="375" r="4" fill="#3b4a66"/>
+  <text x="64" y="374" fill="#d5dceb" font-size="14" font-weight="700">Comma Four (SD845 MAX)</text>
+  <text x="64" y="389" fill="#9aa7bf" font-size="10.8" font-weight="600">Standalone · tinygrad + ISP</text>
+  <rect x="276" y="366.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <rect class="ride a3" x="276" y="366.0" width="49.60" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num a3" x="335.60" y="380" fill="#c7d2e4" font-size="13.5" font-weight="700">Mobile*</text>
+  </g>
+  <rect x="648" y="366.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <rect class="ride f3" x="648" y="366.0" width="23.17" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num f3" x="681.17" y="380" fill="#c7d2e4" font-size="13.5" font-weight="700">29.9 GB/s</text>
+  </g>
+  <text x="36" y="468" fill="#7c8da8" font-size="11.5">*Comma four exact RAM is undisclosed on comma.ai specs; bar reflects mobile LPDDR ceiling (external compute required for VLMs).</text>
+  </g>
+</svg>

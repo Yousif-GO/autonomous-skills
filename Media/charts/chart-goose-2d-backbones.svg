@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="664" viewBox="0 0 1000 664" role="img" aria-labelledby="title desc">
+  <title id="title">ICRA 2026 GOOSE 2D Fine-Grained Outdoor Segmentation Benchmark</title>
+  <desc id="desc">Self-Supervised Vision Foundation Models Dominate Outdoors — Pretraining recipe (DINOv3, SigLIP2) beats raw ImageNet-22k parameter scaling (3.0B SwinV2-Giant).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14102a"/><stop offset="0.55" stop-color="#101a2e"/><stop offset="1" stop-color="#0b2430"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#f472b6"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334063"/><stop offset="1" stop-color="#6f7fa3"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.22"/><stop offset="0.7" stop-color="#5ee0d6" stop-opacity="0.07"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bandWarn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444" stop-opacity="0.22"/><stop offset="0.7" stop-color="#f59e0b" stop-opacity="0.06"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="orbTeal" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ee0d6" stop-opacity="0.16"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbPurple" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.18"/><stop offset="1" stop-color="#a24bf5" stop-opacity="0"/></radialGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="664">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0" result="soft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect x="2" y="2" width="996" height="660" rx="22"/></clipPath>
+    <clipPath id="clip-main"><rect x="348" y="140" width="635" height="426"/></clipPath>
+    <clipPath id="cb0"><rect x="348" y="170.0" width="415.14" height="18" rx="9"/></clipPath><clipPath id="cb1"><rect x="348" y="214.0" width="411.18" height="18" rx="9"/></clipPath><clipPath id="cb3"><rect x="348" y="302.0" width="392.02" height="18" rx="9"/></clipPath><clipPath id="cb7"><rect x="348" y="478.0" width="319.23" height="18" rx="9"/></clipPath>
+    <style>
+      .num { font-variant-numeric: tabular-nums; }
+      .ride { animation: ride 9.5s infinite both; }
+      .fade { animation: ride 9.5s infinite both, fade 9.5s infinite both; }
+      @keyframes ride {
+        0%, 72% { transform: translateX(0); animation-timing-function: cubic-bezier(.7, 0, .84, 0); }
+        80%, 84% { transform: translateX(var(--d)); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+        100% { transform: translateX(0); }
+      }
+      @keyframes fade { 0%, 74% { opacity: 1; } 80%, 85% { opacity: 0; } 94%, 100% { opacity: 1; } }
+      .sheen { animation: sheen 3.6s cubic-bezier(.45, 0, .25, 1) infinite; }
+      @keyframes sheen { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(540px); } }
+      .band { animation: breathe 3.2s ease-in-out infinite; }
+      @keyframes breathe { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      .ping { animation: ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ping { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.1); opacity: 0; } }
+      .orb1 { animation: drift1 14s ease-in-out infinite alternate; }
+      .orb2 { animation: drift2 17s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform: translate(-70px, 40px); } }
+      @keyframes drift2 { to { transform: translate(90px, -50px); } }
+      .b0 { --d: -415.14px; animation-delay: 0.00s; } .b1 { --d: -411.18px; animation-delay: 0.07s; } .b2 { --d: -401.38px; animation-delay: 0.14s; } .b3 { --d: -392.02px; animation-delay: 0.21s; } .b4 { --d: -387.61px; animation-delay: 0.28s; } .b5 { --d: -385.85px; animation-delay: 0.35s; } .b6 { --d: -363.66px; animation-delay: 0.42s; } .b7 { --d: -319.23px; animation-delay: 0.49s; } .b8 { --d: -160.88px; animation-delay: 0.56s; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+  <rect x="2" y="2" width="996" height="660" rx="22" fill="url(#bg)"/>
+  <g clip-path="url(#card)">
+    <circle class="orb1" cx="880" cy="70" r="220" fill="url(#orbTeal)"/>
+    <circle class="orb2" cx="140" cy="604" r="240" fill="url(#orbPurple)"/>
+  </g>
+  <rect x="2" y="2" width="996" height="660" rx="22" fill="none" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="36" y="46" fill="#5ee0d6" font-size="12" font-weight="800" letter-spacing="2.8">OFF-ROAD PERCEPTION · ICRA 2026 GOOSE 2D FGSS (56 FINE / 11 COARSE CLASSES)</text>
+  <text x="36" y="82" fill="#ffffff" font-size="25" font-weight="800">Self-Supervised Vision Foundation Models Dominate Outdoors</text>
+  <text x="36" y="107" fill="#a9b6cc" font-size="13.5">Pretraining recipe (DINOv3, SigLIP2) beats raw ImageNet-22k parameter scaling (3.0B SwinV2-Giant).</text>
+  <path d="M36 134H964" stroke="#ffffff" stroke-opacity="0.08"/>
+  <path d="M348.0 148V556" stroke="#ffffff" stroke-opacity="0.16"/><text x="348.0" y="574" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">0%</text><path d="M458.1 148V556" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/><text x="458.1" y="574" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">20%</text><path d="M568.2 148V556" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/><text x="568.2" y="574" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">40%</text><path d="M678.4 148V556" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/><text x="678.4" y="574" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">60%</text><path d="M788.5 148V556" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/><text x="788.5" y="574" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">80% mIoU</text>
+  
+  <rect class="band" x="24" y="160" width="952" height="38" rx="12" fill="url(#band)"/>
+  <rect x="24" y="165" width="3.5" height="28" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="46" cy="179" r="5.5" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+  <circle cx="46" cy="179" r="5" fill="url(#brand)"/>
+  <text x="62" y="183.5" fill="#ffffff" font-size="13.5" font-weight="800">HFUT-LION Ensemble (DINOv3+SigLIP2)</text>
+  <rect x="348" y="170.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <g class="ride b0">
+      <rect x="348" y="170.0" width="415.14" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#cb0)"><rect class="sheen" x="268" y="170.0" width="80" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num b0" x="775.14" y="184" fill="#ffffff" font-size="13" font-weight="800">75.40% test</text>
+  </g>
+  <rect class="band" x="24" y="204" width="952" height="38" rx="12" fill="url(#band)"/>
+  <rect x="24" y="209" width="3.5" height="28" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="46" cy="223" r="5.5" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+  <circle cx="46" cy="223" r="5" fill="url(#brand)"/>
+  <text x="62" y="227.5" fill="#ffffff" font-size="13.5" font-weight="800">DINOv3 ViT-H+ (840M, Mask2Former)</text>
+  <rect x="348" y="214.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <g class="ride b1">
+      <rect x="348" y="214.0" width="411.18" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#cb1)"><rect class="sheen" x="268" y="214.0" width="80" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num b1" x="771.18" y="228" fill="#ffffff" font-size="13" font-weight="800">74.68%</text>
+  </g>
+  <circle cx="46" cy="267" r="3.8" fill="#3b4a66"/>
+  <text x="62" y="271.5" fill="#d5dceb" font-size="13.5" font-weight="600">SigLIP2-Giant (1.87B, Mask2Former)</text>
+  <rect x="348" y="258.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <rect class="ride b2" x="348" y="258.0" width="401.38" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num b2" x="761.38" y="272" fill="#c7d2e4" font-size="13" font-weight="700">72.90%</text>
+  </g>
+  <rect class="band" x="24" y="292" width="952" height="38" rx="12" fill="url(#band)"/>
+  <rect x="24" y="297" width="3.5" height="28" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="46" cy="311" r="5.5" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+  <circle cx="46" cy="311" r="5" fill="url(#brand)"/>
+  <text x="62" y="315.5" fill="#ffffff" font-size="13.5" font-weight="800">MIP Lab DINOv3-L + Coarse [CLS]</text>
+  <rect x="348" y="302.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <g class="ride b3">
+      <rect x="348" y="302.0" width="392.02" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#cb3)"><rect class="sheen" x="268" y="302.0" width="80" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num b3" x="752.02" y="316" fill="#ffffff" font-size="13" font-weight="800">71.20% dev</text>
+  </g>
+  <circle cx="46" cy="355" r="3.8" fill="#3b4a66"/>
+  <text x="62" y="359.5" fill="#d5dceb" font-size="13.5" font-weight="600">DINOv3-ConvNeXt-L (only 200M!)</text>
+  <rect x="348" y="346.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <rect class="ride b4" x="348" y="346.0" width="387.61" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num b4" x="747.61" y="360" fill="#c7d2e4" font-size="13" font-weight="700">70.40%</text>
+  </g>
+  <circle cx="46" cy="399" r="3.8" fill="#3b4a66"/>
+  <text x="62" y="403.5" fill="#d5dceb" font-size="13.5" font-weight="600">GOOSE-M2F (Swin-L + Tiled TTA)</text>
+  <rect x="348" y="390.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <rect class="ride b5" x="348" y="390.0" width="385.85" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num b5" x="745.85" y="404" fill="#c7d2e4" font-size="13" font-weight="700">70.08% test</text>
+  </g>
+  <circle cx="46" cy="443" r="3.8" fill="#3b4a66"/>
+  <text x="62" y="447.5" fill="#d5dceb" font-size="13.5" font-weight="600">SwinV2-Giant (3.0B, ImageNet-22k)</text>
+  <rect x="348" y="434.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <rect class="ride b6" x="348" y="434.0" width="363.66" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num b6" x="723.66" y="448" fill="#c7d2e4" font-size="13" font-weight="700">66.05%</text>
+  </g>
+  <rect class="band" x="24" y="468" width="952" height="38" rx="12" fill="url(#bandWarn)"/>
+  <rect x="24" y="473" width="3.5" height="28" rx="1.75" fill="url(#warn)"/>
+  <circle class="ping" cx="46" cy="487" r="5.5" fill="none" stroke="#f472b6" stroke-width="1.5"/>
+  <circle cx="46" cy="487" r="5" fill="url(#warn)"/>
+  <text x="62" y="491.5" fill="#ffffff" font-size="13.5" font-weight="800">Water Class IoU (Even #1 Ensemble)</text>
+  <rect x="348" y="478.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <g class="ride b7">
+      <rect x="348" y="478.0" width="319.23" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#cb7)"><rect class="sheen" x="268" y="478.0" width="80" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num b7" x="679.23" y="492" fill="#ffffff" font-size="13" font-weight="800">57.98% BLIND SPOT</text>
+  </g>
+  <circle cx="46" cy="531" r="3.8" fill="#3b4a66"/>
+  <text x="62" y="535.5" fill="#d5dceb" font-size="13.5" font-weight="600">Official SegFormer Baseline</text>
+  <rect x="348" y="522.0" width="468" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-main)">
+    <rect class="ride b8" x="348" y="522.0" width="160.88" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num b8" x="520.88" y="536" fill="#c7d2e4" font-size="13" font-weight="700">29.22%</text>
+  </g>
+  <rect x="36" y="598" width="928" height="44" rx="12" fill="#ef4444" fill-opacity="0.11" stroke="#f472b6" stroke-opacity="0.4"/>
+  <text x="54" y="625" fill="#fda4af" font-size="12.2" font-weight="800">PURE-VISION BLIND SPOT:<tspan dx="8" fill="#e2e8f0" font-weight="500">Water drops to 57.98% IoU (33.9% in GOOSE-M2F) &amp; moss/tree-root ~0% → Anchor uptime on 4D imaging radar + thermal IR.</tspan></text>
+  </g>
+</svg>

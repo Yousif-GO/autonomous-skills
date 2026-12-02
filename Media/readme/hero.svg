@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+  <title id="title">Autonomous Skills — Full-Spectrum Autonomous Vehicle Engineering for Antigravity &amp; Claude Code</title>
+  <desc id="desc">Modular, safety-first autonomous driving engineering skills spanning street edge ADAS on comma four and Jetson Orin NX 16GB, 250-300 km/h autonomous racing, and degraded-environment off-road field robotics.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#110c24"/><stop offset="0.52" stop-color="#0d172b"/><stop offset="1" stop-color="#07222b"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#60a5fa"/><stop offset="1" stop-color="#5ee0d6"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ee0d6" stop-opacity="0.20"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orb2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.22"/><stop offset="1" stop-color="#a24bf5" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <clipPath id="card"><rect x="2" y="2" width="1196" height="306" rx="24"/></clipPath>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .orb1 { animation: d1 13s ease-in-out infinite alternate; }
+      .orb2 { animation: d2 16s ease-in-out infinite alternate; }
+      .shine { animation: sweep 8s ease-in-out infinite; }
+      .radar { animation: spin 5s linear infinite; transform-origin: 990px 150px; }
+      .pulse { animation: pulse 2.6s ease-out infinite; transform-origin: 990px 150px; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 4 18; animation: flow 1.5s linear infinite; }
+      .flow2 { fill: none; stroke: #a24bf5; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 3 22; animation: flow 2.1s linear infinite; }
+      @keyframes d1 { to { transform: translate(-55px, 28px); } }
+      @keyframes d2 { to { transform: translate(65px, -30px); } }
+      @keyframes sweep { 0% { transform: translateX(-420px); } 55%, 100% { transform: translateX(1450px); } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes pulse { 0% { transform: scale(0.45); opacity: 0.85; } 100% { transform: scale(1.15); opacity: 0; } }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="306" rx="24" fill="url(#bg)"/>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="310" fill="url(#grid)"/>
+    <circle class="orb1" cx="980" cy="70" r="240" fill="url(#orb1)"/>
+    <circle class="orb2" cx="190" cy="260" r="260" fill="url(#orb2)"/>
+    <g class="shine"><rect x="0" y="0" width="320" height="310" fill="url(#shine)" transform="skewX(-18)"/></g>
+  </g>
+  <rect x="2" y="2" width="1196" height="306" rx="24" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- Left Copy -->
+  <rect x="48" y="38" width="296" height="26" rx="13" fill="#a24bf5" fill-opacity="0.18" stroke="#a24bf5" stroke-opacity="0.45"/>
+  <text x="196" y="55" text-anchor="middle" fill="#d8c4ff" font-size="11.5" font-weight="800" letter-spacing="2">ANTIGRAVITY · CLAUDE CODE · ROS 2</text>
+
+  <text x="48" y="120" fill="#ffffff" font-size="50" font-weight="900" letter-spacing="-0.5">Autonomous <tspan fill="url(#brand)">Skills</tspan></text>
+  <text x="48" y="156" fill="#cbd5e1" font-size="17" font-weight="500">Full-spectrum autonomous vehicle engineering — grounded in real 2026</text>
+  <text x="48" y="180" fill="#9aa7bf" font-size="15.5">hardware, closed-loop benchmarks, and ISO 11270 safety invariants.</text>
+
+  <!-- 3 domain chips -->
+  <g transform="translate(48 214)">
+    <rect width="212" height="50" rx="12" fill="#141c33" stroke="#5ee0d6" stroke-opacity="0.45"/>
+    <circle cx="20" cy="25" r="5" fill="#5ee0d6"/>
+    <text x="34" y="22" fill="#ffffff" font-size="13" font-weight="800">Street &amp; Edge ADAS</text>
+    <text x="34" y="39" fill="#9aa7bf" font-size="11">Comma 4 · Orin NX · MADS</text>
+
+    <rect x="228" width="218" height="50" rx="12" fill="#1a1433" stroke="#a24bf5" stroke-opacity="0.45"/>
+    <circle cx="248" cy="25" r="5" fill="#c084fc"/>
+    <text x="262" y="22" fill="#ffffff" font-size="13" font-weight="800">Autonomous Racing</text>
+    <text x="262" y="39" fill="#9aa7bf" font-size="11">IAC · A2RL · FSD · RoboRacer</text>
+
+    <rect x="462" width="224" height="50" rx="12" fill="#10242c" stroke="#34d399" stroke-opacity="0.45"/>
+    <circle cx="482" cy="25" r="5" fill="#34d399"/>
+    <text x="496" y="22" fill="#ffffff" font-size="13" font-weight="800">Off-Road &amp; Field</text>
+    <text x="496" y="39" fill="#9aa7bf" font-size="11">4D Radar · GOOSE · Chrono</text>
+  </g>
+
+  <!-- Right Animated Sensor & Trajectory Scene -->
+  <g>
+    <circle cx="990" cy="150" r="108" fill="#0b1526" fill-opacity="0.82" stroke="#283c5c" stroke-width="1.4"/>
+    <circle cx="990" cy="150" r="74" fill="none" stroke="#5ee0d6" stroke-opacity="0.16" stroke-dasharray="4 6"/>
+    <circle cx="990" cy="150" r="42" fill="none" stroke="#a24bf5" stroke-opacity="0.22" stroke-dasharray="3 5"/>
+    <circle class="pulse" cx="990" cy="150" r="90" fill="none" stroke="#5ee0d6" stroke-width="1.8"/>
+    <path class="radar" d="M990 150 L990 46 A104 104 0 0 1 1068 84 Z" fill="#5ee0d6" fill-opacity="0.16"/>
+    <path d="M898 208 C936 184 960 136 990 126 S1048 108 1082 86" fill="none" stroke="#2c3e5e" stroke-width="2.4"/>
+    <path class="flow" d="M898 208 C936 184 960 136 990 126 S1048 108 1082 86"/>
+    <path class="flow2" d="M898 218 C945 200 978 160 1012 148 S1058 130 1086 112"/>
+    <g filter="url(#glow)">
+      <rect x="-11" y="-7" width="22" height="14" rx="4" fill="#5ee0d6"/>
+      <rect x="4" y="-4.5" width="4.5" height="9" rx="1.5" fill="#0d172b"/>
+      <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto" path="M898 208 C936 184 960 136 990 126 S1048 108 1082 86"/>
+    </g>
+    <circle cx="952" cy="108" r="4" fill="#f472b6"/>
+    <circle cx="1042" cy="170" r="4" fill="#f5b041"/>
+    <circle cx="1026" cy="96" r="3.5" fill="#34d399"/>
+    <text x="990" y="286" text-anchor="middle" fill="#7c8da8" font-size="11" font-weight="700" letter-spacing="1.8">PERCEPTION · PLANNING · SAFETY</text>
+  </g>
+</svg>

@@ -36,6 +36,10 @@ Between March 2025 and October 2026, three major shifts inside openpilot transfo
 
 ## 3. Edge Compute Comparison: Comma Four vs. Jetson Orin Nano vs. Jetson Orin NX 16GB vs. Chestnut eGPU
 
+<p align="center">
+  <img src="../Media/charts/compare-hardware-compute.svg" alt="Edge Compute Comparison: Memory Capacity & Bandwidth" width="100%">
+</p>
+
 > **Critical Hardware Clarification:** NVIDIA's **Jetson Orin Nano** caps at **8 GB RAM** (67 TOPS INT8 sparse in Super Mode, **no hardware video encoder**). The 16 GB Nano-form-factor module is the **Jetson Orin NX 16GB**.
 
 | Spec / Capability | Comma Four (Standalone) | Jetson Orin Nano Super 8GB | Jetson Orin NX 16GB (Super Mode) | Comma Chestnut eGPU (RX 9060 8GB) |

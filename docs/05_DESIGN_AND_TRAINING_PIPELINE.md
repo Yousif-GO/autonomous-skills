@@ -35,6 +35,10 @@ This document provides the end-to-end engineering blueprint for building, traini
 ### Tier 3 — Setup 3: Custom Dual-Loop Navigation Research Stack on Orin NX 16GB
 *Best for: Combining single-camera reactive planning, deterministic kinematic safety, OSM SD-maps, and complexity-gated 4-bit VLM navigation.*
 
+<p align="center">
+  <img src="../Media/charts/arch-dual-loop-comma4.svg" alt="Comma Four + Jetson Orin NX 16GB Dual-Loop Architecture" width="100%">
+</p>
+
 ```mermaid
 flowchart LR
     subgraph C4["Comma Four (SD845 MAX + Red Panda)"]
@@ -103,6 +107,10 @@ To overcome covariate shift without a massive cloud world model:
 ---
 
 ## 3. Mandatory 4-Gate Pre-Road Validation & Safety Protocol
+
+<p align="center">
+  <img src="../Media/charts/flow-4-safety-gates.svg" alt="Mandatory 4-Gate Pre-Road Validation Protocol" width="100%">
+</p>
 
 No custom policy, fine-tuned ONNX model, or Jetson navigation loop may touch a public road until it passes all 4 gates in order:
 

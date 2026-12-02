@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title desc">
+  <title id="title">Off-Road Foundation &amp; VLM-Hybrid Traversability Gains (2025–2026)</title>
+  <desc id="desc">PIVOT raises mixed-terrain autonomy from 59.6% to 97.0% overall, 12.3% to 100% in grass, and 22.7% to 92.6% in woods compared to geometry-only baselines, alongside Velociraptor (-57% interventions), MAT (-75% detours), Verti-WM (23.6x RL speedup), and PTv3+PPT (82.0% 3D mIoU).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="1" stop-color="#082128"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334063"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-p"><rect x="210" y="130" width="760" height="190"/></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+      .ride { animation: ride 9.5s infinite both; }
+      .fade { animation: ride 9.5s infinite both, fade 9.5s infinite both; }
+      @keyframes ride { 0%, 72% { transform: translateX(0); animation-timing-function: cubic-bezier(.7,0,.84,0); } 80%, 84% { transform: translateX(var(--d)); animation-timing-function: cubic-bezier(.16,1,.3,1); } 100% { transform: translateX(0); } }
+      @keyframes fade { 0%, 74% { opacity: 1; } 80%, 85% { opacity: 0; } 94%, 100% { opacity: 1; } }
+      .g1 { --d: -562px; animation-delay: 0.00s; } .b1 { --d: -345px; animation-delay: 0.08s; }
+      .g2 { --d: -580px; animation-delay: 0.16s; } .b2 { --d: -71px; animation-delay: 0.24s; }
+      .g3 { --d: -537px; animation-delay: 0.32s; } .b3 { --d: -132px; animation-delay: 0.40s; }
+      .kpi { animation: rise 5.5s ease-in-out infinite; }
+      .k2 { animation-delay: -1.4s; } .k3 { animation-delay: -2.8s; } .k4 { animation-delay: -4.2s; }
+      @keyframes rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="996" height="472" rx="22" fill="url(#bg)" stroke="url(#brand)" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="36" y="44" fill="#5ee0d6" font-size="12" font-weight="800" letter-spacing="2.6">OFF-ROAD TRAVERSABILITY · PIVOT HYBRID VS. GEOMETRY-ONLY (SEPT 2026)</text>
+  <text x="36" y="78" fill="#ffffff" font-size="24" font-weight="800">Physically Grounded VLM + Classical Planning</text>
+  <text x="36" y="102" fill="#9aa7bf" font-size="13.5">Autonomy rate (%) across unstructured terrains; eliminates all 8 geometry-only false-positive stops.</text>
+
+  <rect x="640" y="64" width="18" height="10" rx="5" fill="url(#brand)"/>
+  <text x="666" y="73" fill="#ffffff" font-size="12" font-weight="700">PIVOT (VLM + C-BIT*)</text>
+  <rect x="826" y="64" width="18" height="10" rx="5" fill="url(#slate)"/>
+  <text x="852" y="73" fill="#9aa7bf" font-size="12" font-weight="600">Geometry-Only</text>
+
+  <text x="36" y="160" fill="#ffffff" font-size="14.5" font-weight="700">Overall Mixed</text>
+  <text x="36" y="176" fill="#8b97ad" font-size="11">+37.4 pts autonomy</text>
+  <rect x="210" y="142" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.05"/>
+  <rect x="210" y="162" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.04"/>
+  <g clip-path="url(#clip-p)">
+    <rect class="ride g1" x="210" y="142" width="562.6" height="15" rx="7.5" fill="url(#brand)" filter="url(#glow)"/>
+    <text class="fade num g1" x="784" y="154" fill="#ffffff" font-size="13.5" font-weight="800">97.0%</text>
+    <rect class="ride b1" x="210" y="162" width="345.7" height="15" rx="7.5" fill="url(#slate)"/>
+    <text class="fade num b1" x="566" y="174" fill="#9aa7bf" font-size="12.5" font-weight="700">59.6%</text>
+  </g>
+
+  <text x="36" y="220" fill="#ffffff" font-size="14.5" font-weight="700">Tall Grass</text>
+  <text x="36" y="236" fill="#8b97ad" font-size="11">Compressible foliage</text>
+  <rect x="210" y="202" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.05"/>
+  <rect x="210" y="222" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.04"/>
+  <g clip-path="url(#clip-p)">
+    <rect class="ride g2" x="210" y="202" width="580.0" height="15" rx="7.5" fill="url(#brand)" filter="url(#glow)"/>
+    <text class="fade num g2" x="802" y="214" fill="#ffffff" font-size="13.5" font-weight="800">100.0%</text>
+    <rect class="ride b2" x="210" y="222" width="71.3" height="15" rx="7.5" fill="url(#slate)"/>
+    <text class="fade num b2" x="292" y="234" fill="#9aa7bf" font-size="12.5" font-weight="700">12.3%</text>
+  </g>
+
+  <text x="36" y="280" fill="#ffffff" font-size="14.5" font-weight="700">Dense Woods</text>
+  <text x="36" y="296" fill="#8b97ad" font-size="11">Canopy + brush</text>
+  <rect x="210" y="262" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.05"/>
+  <rect x="210" y="282" width="580" height="15" rx="7.5" fill="#ffffff" fill-opacity="0.04"/>
+  <g clip-path="url(#clip-p)">
+    <rect class="ride g3" x="210" y="262" width="537.1" height="15" rx="7.5" fill="url(#brand)" filter="url(#glow)"/>
+    <text class="fade num g3" x="758" y="274" fill="#ffffff" font-size="13.5" font-weight="800">92.6%</text>
+    <rect class="ride b3" x="210" y="282" width="131.7" height="15" rx="7.5" fill="url(#slate)"/>
+    <text class="fade num b3" x="352" y="294" fill="#9aa7bf" font-size="12.5" font-weight="700">22.7%</text>
+  </g>
+
+  <!-- 4 Companion Off-Road Breakthrough KPI Cards (outer translate + inner animated group!) -->
+  <g transform="translate(36 338)">
+    <g><g class="kpi">
+      <rect width="218" height="108" rx="14" fill="#161433" stroke="#a24bf5" stroke-opacity="0.45"/>
+      <text x="16" y="34" fill="#c084fc" font-size="26" font-weight="900">−57%</text>
+      <text x="16" y="56" fill="#ffffff" font-size="13" font-weight="700">CMU Velociraptor</text>
+      <text x="16" y="75" fill="#9aa7bf" font-size="11">Fewer interventions via</text>
+      <text x="16" y="90" fill="#9aa7bf" font-size="11">frozen DINOv2 3D voxels</text>
+    </g></g>
+    <g transform="translate(236 0)"><g class="kpi k2">
+      <rect width="218" height="108" rx="14" fill="#102038" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <text x="16" y="34" fill="#93c5fd" font-size="26" font-weight="900">−75%</text>
+      <text x="16" y="56" fill="#ffffff" font-size="13" font-weight="700">MAT (RSS 2026)</text>
+      <text x="16" y="75" fill="#9aa7bf" font-size="11">Path detours via velocity-</text>
+      <text x="16" y="90" fill="#9aa7bf" font-size="11">conditioned Gaussian costs</text>
+    </g></g>
+    <g transform="translate(472 0)"><g class="kpi k3">
+      <rect width="218" height="108" rx="14" fill="#0d262c" stroke="#5ee0d6" stroke-opacity="0.45"/>
+      <text x="16" y="34" fill="#5ee0d6" font-size="26" font-weight="900">23.6×</text>
+      <text x="16" y="56" fill="#ffffff" font-size="13" font-weight="700">GMU Verti-WM</text>
+      <text x="16" y="75" fill="#9aa7bf" font-size="11">Faster RL training on</text>
+      <text x="16" y="90" fill="#9aa7bf" font-size="11">Verti-Bench boulder worlds</text>
+    </g></g>
+    <g transform="translate(708 0)"><g class="kpi k4">
+      <rect width="220" height="108" rx="14" fill="#0d2922" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="16" y="34" fill="#6ee7b7" font-size="26" font-weight="900">82.0%</text>
+      <text x="16" y="56" fill="#ffffff" font-size="13" font-weight="700">PTv3 + PPT (GOOSE 3D)</text>
+      <text x="16" y="75" fill="#9aa7bf" font-size="11">Multi-platform 3D LiDAR</text>
+      <text x="16" y="90" fill="#9aa7bf" font-size="11">mIoU (+22.59% on ALICE)</text>
+    </g></g>
+  </g>
+</svg>

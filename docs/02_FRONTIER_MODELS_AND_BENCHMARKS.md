@@ -22,6 +22,10 @@ This document catalogs and critiques the leading 2026 open-source autonomous dri
 
 ## 2. The Closed-Loop Reality Gap
 
+<p align="center">
+  <img src="../Media/charts/chart-vla-latency-blind-distance.svg" alt="Perception and VLA Latency vs Blind Travel at 250 km/h" width="100%">
+</p>
+
 > **Engineering Warning:** Do **not** select a driving policy based solely on open-loop ADE/FDE or non-reactive NAVSIM PDMS/EPDMS scores.
 
 - Late-2026 closed-loop evaluations demonstrate that models scoring **88.6–91.7 EPDMS** on non-reactive NAVSIM v2 drop to **9–68% turn pass rates** in closed-loop simulators due to covariate shift, off-road drift, and compounding lateral errors when the ego vehicle executes its own steering commands.

@@ -1,5 +1,9 @@
 # Master Guidelines for Autonomous Driving Development (Comma Four + Jetson Orin NX 16GB)
 
+<p align="center">
+  <img src="../Media/charts/flow-4-safety-gates.svg" alt="Mandatory 4-Gate Pre-Road Validation Protocol" width="100%">
+</p>
+
 > **Purpose:** This document is the canonical starting point and operating manual for **all future autonomous driving conversations, architecture designs, training pipelines, and on-car experiments** in this workspace (`/home/yousif/antigravity ws/f2`). Every engineer and AI assistant working in this repository MUST read and follow the invariants, hardware realities, licensing rules, and 4-gate safety validation protocol defined here.
 
 ---

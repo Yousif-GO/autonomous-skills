@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" role="img" aria-labelledby="title desc">
+  <title id="title">Inference Latency vs Blind Forward Travel at 250 km/h</title>
+  <desc id="desc">Perception &amp; VLA Latency vs. Blind Travel @ 250 km/h — At 250 km/h (69.4 m/s), even FlashDrive-accelerated Alpamayo-1.5 (151 ms) travels 10.5 m blind.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14102a"/><stop offset="0.55" stop-color="#101a2e"/><stop offset="1" stop-color="#0b2430"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="warn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#f472b6"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334063"/><stop offset="1" stop-color="#6f7fa3"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.25"/><stop offset="0.65" stop-color="#5ee0d6" stop-opacity="0.08"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bandWarn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444" stop-opacity="0.22"/><stop offset="0.65" stop-color="#f472b6" stop-opacity="0.07"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="orbTeal" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5ee0d6" stop-opacity="0.16"/><stop offset="1" stop-color="#5ee0d6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbPurple" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a24bf5" stop-opacity="0.18"/><stop offset="1" stop-color="#a24bf5" stop-opacity="0"/></radialGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="696">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0" result="soft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect x="2" y="2" width="996" height="692" rx="22"/></clipPath>
+    <clipPath id="clip-a"><rect x="276" y="174" width="356" height="464"/></clipPath>
+    <clipPath id="clip-f"><rect x="648" y="174" width="340" height="464"/></clipPath>
+    <clipPath id="ba0"><rect x="276" y="210.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="bf0"><rect x="648" y="210.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="ba1"><rect x="276" y="262.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="bf1"><rect x="648" y="262.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="ba2"><rect x="276" y="314.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="bf2"><rect x="648" y="314.0" width="10.00" height="18" rx="9"/></clipPath><clipPath id="ba4"><rect x="276" y="418.0" width="49.27" height="18" rx="9"/></clipPath><clipPath id="bf4"><rect x="648" y="418.0" width="47.30" height="18" rx="9"/></clipPath><clipPath id="ba6"><rect x="276" y="522.0" width="68.85" height="18" rx="9"/></clipPath><clipPath id="bf6"><rect x="648" y="522.0" width="66.06" height="18" rx="9"/></clipPath><clipPath id="ba7"><rect x="276" y="574.0" width="233.97" height="18" rx="9"/></clipPath><clipPath id="bf7"><rect x="648" y="574.0" width="224.51" height="18" rx="9"/></clipPath>
+    <style>
+      .num { font-variant-numeric: tabular-nums; }
+      .ride { animation: ride 9.5s infinite both; }
+      .fade { animation: ride 9.5s infinite both, fade 9.5s infinite both; }
+      @keyframes ride {
+        0%, 72% { transform: translateX(0); animation-timing-function: cubic-bezier(.7, 0, .84, 0); }
+        80%, 84% { transform: translateX(var(--d)); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+        100% { transform: translateX(0); }
+      }
+      @keyframes fade { 0%, 74% { opacity: 1; } 80%, 85% { opacity: 0; } 94%, 100% { opacity: 1; } }
+      .sheen { animation: sheen 3.6s cubic-bezier(.45, 0, .25, 1) infinite; }
+      @keyframes sheen { 0% { transform: translateX(0); } 70%, 100% { transform: translateX(340px); } }
+      .band { animation: breathe 3.2s ease-in-out infinite; }
+      @keyframes breathe { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+      .ping { animation: ping 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ping { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.1); opacity: 0; } }
+      .shine { animation: sweep 8s ease-in-out infinite; }
+      @keyframes sweep { 0% { transform: translateX(-460px); } 55%, 100% { transform: translateX(1300px); } }
+      .orb1 { animation: drift1 14s ease-in-out infinite alternate; }
+      .orb2 { animation: drift2 17s ease-in-out infinite alternate; }
+      @keyframes drift1 { to { transform: translate(-70px, 40px); } }
+      @keyframes drift2 { to { transform: translate(90px, -50px); } }
+      .a0 { --d: -10.00px; animation-delay: 0.00s; } .f0 { --d: -10.00px; animation-delay: 0.14s; } .a1 { --d: -10.00px; animation-delay: 0.08s; } .f1 { --d: -10.00px; animation-delay: 0.22s; } .a2 { --d: -10.00px; animation-delay: 0.16s; } .f2 { --d: -10.00px; animation-delay: 0.30s; } .a3 { --d: -10.00px; animation-delay: 0.24s; } .f3 { --d: -10.00px; animation-delay: 0.38s; } .a4 { --d: -49.27px; animation-delay: 0.32s; } .f4 { --d: -47.30px; animation-delay: 0.46s; } .a5 { --d: -53.52px; animation-delay: 0.40s; } .f5 { --d: -51.36px; animation-delay: 0.54s; } .a6 { --d: -68.85px; animation-delay: 0.48s; } .f6 { --d: -66.06px; animation-delay: 0.62s; } .a7 { --d: -233.97px; animation-delay: 0.56s; } .f7 { --d: -224.51px; animation-delay: 0.70s; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'>
+  <rect x="2" y="2" width="996" height="692" rx="22" fill="url(#bg)"/>
+  <g clip-path="url(#card)">
+    <circle class="orb1" cx="880" cy="70" r="220" fill="url(#orbTeal)"/>
+    <circle class="orb2" cx="140" cy="636" r="240" fill="url(#orbPurple)"/>
+    <g class="shine"><rect x="0" y="0" width="340" height="696" fill="url(#shine)" transform="skewX(-18)"/></g>
+  </g>
+  <rect x="2" y="2" width="996" height="692" rx="22" fill="none" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="36" y="46" fill="#f472b6" font-size="12" font-weight="800" letter-spacing="2.8">REAL-TIME PHYSICS · WHY VLAs CANNOT DRIVE THE 50–100 Hz LOOP</text>
+  <text x="36" y="82" fill="#ffffff" font-size="25" font-weight="800">Perception &amp; VLA Latency vs. Blind Travel @ 250 km/h</text>
+  <text x="36" y="106" fill="#a9b6cc" font-size="13.5">At 250 km/h (69.4 m/s), even FlashDrive-accelerated Alpamayo-1.5 (151 ms) travels 10.5 m blind.</text>
+
+  <rect x="36" y="124" width="20" height="10" rx="5" fill="url(#brand)"/><text x="64" y="133" fill="#cbd5e1" font-size="12" font-weight="700">Sub-20 ms Control Safe</text><rect x="263.2" y="124" width="20" height="10" rx="5" fill="url(#slate)"/><text x="291.2" y="133" fill="#cbd5e1" font-size="12" font-weight="700">Baseline / Needs TRT</text><rect x="475.2" y="124" width="20" height="10" rx="5" fill="url(#warn)"/><text x="503.2" y="133" fill="#cbd5e1" font-size="12" font-weight="700">Too Slow for 50–100 Hz Loop</text>
+
+  <text x="276" y="168" fill="#e2e8f0" font-size="14" font-weight="800">Inference Latency<tspan dx="8" fill="#8b97ad" font-size="11.5" font-weight="600">ms per pass (lower = safer)</tspan></text>
+  <path d="M276.0 182V614" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="276.0" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">0</text>
+  <path d="M341.3 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="341.3" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">200</text>
+  <path d="M406.5 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="406.5" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">400</text>
+  <path d="M471.8 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="471.8" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">600</text>
+  <path d="M524.0 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="524.0" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">760 ms</text>
+  <text x="648" y="168" fill="#e2e8f0" font-size="14" font-weight="800">Blind Travel @ 250 km/h<tspan dx="8" fill="#8b97ad" font-size="11.5" font-weight="600">metres @ 69.4 m/s</tspan></text>
+  <path d="M648.0 182V614" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="648.0" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">0</text>
+  <path d="M715.6 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="715.6" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">15</text>
+  <path d="M783.3 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="783.3" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">30</text>
+  <path d="M850.9 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="850.9" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">45</text>
+  <path d="M896.0 182V614" stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="2 5"/>
+  <text x="896.0" y="634" fill="#6b7891" font-size="11.5" font-weight="600" text-anchor="middle" class="num">55 m</text>
+  <path d="M36 178H968" stroke="#ffffff" stroke-opacity="0.08"/>
+  
+  <rect class="band" x="24" y="197" width="952" height="44" rx="14" fill="url(#band)"/>
+  <rect x="24" y="203" width="3.5" height="32" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="48" cy="219" r="6.5" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <circle cx="48" cy="219" r="6" fill="url(#brand)"/>
+  <text x="64" y="218" fill="#ffffff" font-size="14" font-weight="800">BME FRT Cone Classifier</text>
+  <text x="64" y="233" fill="#9aa7bf" font-size="10.8" font-weight="600">FSD LiDAR RF (98.33% F1)</text>
+  <rect x="276" y="210.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a0">
+      <rect x="276" y="210.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#ba0)"><rect class="sheen" x="206" y="210.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a0" x="296.00" y="224" fill="#ffffff" font-size="13.5" font-weight="800">3.1 ms</text>
+  </g>
+  <rect x="648" y="210.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f0">
+      <rect x="648" y="210.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#bf0)"><rect class="sheen" x="578" y="210.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f0" x="668.00" y="224" fill="#ffffff" font-size="13.5" font-weight="800">0.22 m</text>
+  </g>
+  <rect class="band" x="24" y="249" width="952" height="44" rx="14" fill="url(#band)"/>
+  <rect x="24" y="255" width="3.5" height="32" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="48" cy="271" r="6.5" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <circle cx="48" cy="271" r="6" fill="url(#brand)"/>
+  <text x="64" y="270" fill="#ffffff" font-size="14" font-weight="800">UNIMORE 7-Cam tkDNN</text>
+  <text x="64" y="285" fill="#9aa7bf" font-size="10.8" font-weight="600">A2RL batched RTX 6000 Ada</text>
+  <rect x="276" y="262.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a1">
+      <rect x="276" y="262.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#ba1)"><rect class="sheen" x="206" y="262.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a1" x="296.00" y="276" fill="#ffffff" font-size="13.5" font-weight="800">4.5 ms</text>
+  </g>
+  <rect x="648" y="262.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f1">
+      <rect x="648" y="262.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#bf1)"><rect class="sheen" x="578" y="262.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f1" x="668.00" y="276" fill="#ffffff" font-size="13.5" font-weight="800">0.31 m</text>
+  </g>
+  <rect class="band" x="24" y="301" width="952" height="44" rx="14" fill="url(#band)"/>
+  <rect x="24" y="307" width="3.5" height="32" rx="1.75" fill="url(#brand)"/>
+  <circle class="ping" cx="48" cy="323" r="6.5" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <circle cx="48" cy="323" r="6" fill="url(#brand)"/>
+  <text x="64" y="322" fill="#ffffff" font-size="14" font-weight="800">AutoE2E Reactive (79.9M)</text>
+  <text x="64" y="337" fill="#9aa7bf" font-size="10.8" font-weight="600">~76 FPS on RTX 5080 (SwinV2-T)</text>
+  <rect x="276" y="314.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a2">
+      <rect x="276" y="314.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#ba2)"><rect class="sheen" x="206" y="314.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a2" x="296.00" y="328" fill="#ffffff" font-size="13.5" font-weight="800">13.2 ms</text>
+  </g>
+  <rect x="648" y="314.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f2">
+      <rect x="648" y="314.0" width="10.00" height="18" rx="9" fill="url(#brand)" filter="url(#glow)"/>
+      <g clip-path="url(#bf2)"><rect class="sheen" x="578" y="314.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f2" x="668.00" y="328" fill="#ffffff" font-size="13.5" font-weight="800">0.92 m</text>
+  </g>
+  <circle cx="48" cy="375" r="4" fill="#3b4a66"/>
+  <text x="64" y="374" fill="#d5dceb" font-size="14" font-weight="700">TUM Pruned PointRCNN</text>
+  <text x="64" y="389" fill="#9aa7bf" font-size="10.8" font-weight="600">A2RL 4,000-pt 200 m tracker</text>
+  <rect x="276" y="366.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <rect class="ride a3" x="276" y="366.0" width="10.00" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num a3" x="296.00" y="380" fill="#c7d2e4" font-size="13.5" font-weight="700">19.8 ms</text>
+  </g>
+  <rect x="648" y="366.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <rect class="ride f3" x="648" y="366.0" width="10.00" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num f3" x="668.00" y="380" fill="#c7d2e4" font-size="13.5" font-weight="700">1.38 m</text>
+  </g>
+  <rect class="band" x="24" y="405" width="952" height="44" rx="14" fill="url(#bandWarn)"/>
+  <rect x="24" y="411" width="3.5" height="32" rx="1.75" fill="url(#warn)"/>
+  <circle class="ping" cx="48" cy="427" r="6.5" fill="none" stroke="#f472b6" stroke-width="1.6"/>
+  <circle cx="48" cy="427" r="6" fill="url(#warn)"/>
+  <text x="64" y="426" fill="#ffffff" font-size="14" font-weight="800">Alpamayo-1.5 + FlashDrive</text>
+  <text x="64" y="441" fill="#9aa7bf" font-size="10.8" font-weight="600">4.7× speedup · RTX PRO 6000</text>
+  <rect x="276" y="418.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a4">
+      <rect x="276" y="418.0" width="49.27" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#ba4)"><rect class="sheen" x="206" y="418.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a4" x="335.27" y="432" fill="#ffffff" font-size="13.5" font-weight="800">151 ms</text>
+  </g>
+  <rect x="648" y="418.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f4">
+      <rect x="648" y="418.0" width="47.30" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#bf4)"><rect class="sheen" x="578" y="418.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f4" x="705.30" y="432" fill="#ffffff" font-size="13.5" font-weight="800">10.5 m</text>
+  </g>
+  <circle cx="48" cy="479" r="4" fill="#3b4a66"/>
+  <text x="64" y="478" fill="#d5dceb" font-size="14" font-weight="700">SparseWAM (PyTorch ref)</text>
+  <text x="64" y="493" fill="#9aa7bf" font-size="10.8" font-weight="600">1 front cam (convert to TRT)</text>
+  <rect x="276" y="470.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <rect class="ride a5" x="276" y="470.0" width="53.52" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num a5" x="339.52" y="484" fill="#c7d2e4" font-size="13.5" font-weight="700">164 ms</text>
+  </g>
+  <rect x="648" y="470.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <rect class="ride f5" x="648" y="470.0" width="51.36" height="18" rx="9" fill="url(#slate)"/>
+    <text class="fade num f5" x="709.36" y="484" fill="#c7d2e4" font-size="13.5" font-weight="700">11.4 m</text>
+  </g>
+  <rect class="band" x="24" y="509" width="952" height="44" rx="14" fill="url(#bandWarn)"/>
+  <rect x="24" y="515" width="3.5" height="32" rx="1.75" fill="url(#warn)"/>
+  <circle class="ping" cx="48" cy="531" r="6.5" fill="none" stroke="#f472b6" stroke-width="1.6"/>
+  <circle cx="48" cy="531" r="6" fill="url(#warn)"/>
+  <text x="64" y="530" fill="#ffffff" font-size="14" font-weight="800">Alpamayo-R1 + FlashDrive</text>
+  <text x="64" y="545" fill="#9aa7bf" font-size="10.8" font-weight="600">3.9× speedup · 10B VLA</text>
+  <rect x="276" y="522.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a6">
+      <rect x="276" y="522.0" width="68.85" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#ba6)"><rect class="sheen" x="206" y="522.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a6" x="354.85" y="536" fill="#ffffff" font-size="13.5" font-weight="800">211 ms</text>
+  </g>
+  <rect x="648" y="522.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f6">
+      <rect x="648" y="522.0" width="66.06" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#bf6)"><rect class="sheen" x="578" y="522.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f6" x="724.06" y="536" fill="#ffffff" font-size="13.5" font-weight="800">14.7 m</text>
+  </g>
+  <rect class="band" x="24" y="561" width="952" height="44" rx="14" fill="url(#bandWarn)"/>
+  <rect x="24" y="567" width="3.5" height="32" rx="1.75" fill="url(#warn)"/>
+  <circle class="ping" cx="48" cy="583" r="6.5" fill="none" stroke="#f472b6" stroke-width="1.6"/>
+  <circle cx="48" cy="583" r="6" fill="url(#warn)"/>
+  <text x="64" y="582" fill="#ffffff" font-size="14" font-weight="800">Alpamayo-1.5 Unoptimized</text>
+  <text x="64" y="597" fill="#9aa7bf" font-size="10.8" font-weight="600">10B VLA · offline teacher only</text>
+  <rect x="276" y="574.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-a)">
+    <g class="ride a7">
+      <rect x="276" y="574.0" width="233.97" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#ba7)"><rect class="sheen" x="206" y="574.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num a7" x="519.97" y="588" fill="#ffffff" font-size="13.5" font-weight="800">717 ms</text>
+  </g>
+  <rect x="648" y="574.0" width="248" height="18" rx="9" fill="#ffffff" fill-opacity="0.045"/>
+  <g clip-path="url(#clip-f)">
+    <g class="ride f7">
+      <rect x="648" y="574.0" width="224.51" height="18" rx="9" fill="url(#warn)" filter="url(#glow)"/>
+      <g clip-path="url(#bf7)"><rect class="sheen" x="578" y="574.0" width="70" height="18" fill="url(#sheen)"/></g>
+    </g>
+    <text class="fade num f7" x="882.51" y="588" fill="#ffffff" font-size="13.5" font-weight="800">49.8 m</text>
+  </g>
+  <text x="36" y="676" fill="#7c8da8" font-size="11.5">Rule: Keep fast control ≤20 ms (10–100 Hz) and confine VLAs to 0.5–1 Hz gated Desire / AutoMoT strategy or offline auto-labeling.</text>
+  </g>
+</svg>

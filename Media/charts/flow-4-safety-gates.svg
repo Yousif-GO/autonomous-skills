@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" role="img" aria-labelledby="title desc">
+  <title id="title">Mandatory 4-Gate Pre-Road Validation &amp; ISO 11270 Safety Protocol</title>
+  <desc id="desc">Sequential safety gates required before any custom driving model or Jetson bridge touches a public road: Gate 1 Offline Shadow Replay, Gate 2 Closed-Loop Simulation, Gate 3 On-Car Shadow Telemetry, Gate 4 Empty-Lot Hardware Fail-Safe Drill under 1.0 second.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e0c21"/><stop offset="1" stop-color="#071d26"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#5ee0d6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h { fill: #ffffff; font-size: 16px; font-weight: 800; }
+      .s { fill: #9aa7bf; font-size: 12px; }
+      .wire { fill: none; stroke: #2c4a5e; stroke-width: 2.6; }
+      .flow { fill: none; stroke: url(#brand); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 20; animation: flow 1.6s linear infinite; }
+      .p1 { animation: glow 4.8s ease-in-out infinite; }
+      .p2 { animation: glow 4.8s ease-in-out infinite; animation-delay: 1.2s; }
+      .p3 { animation: glow 4.8s ease-in-out infinite; animation-delay: 2.4s; }
+      .p4 { animation: glow 4.8s ease-in-out infinite; animation-delay: 3.6s; }
+      @keyframes flow { to { stroke-dashoffset: -50; } }
+      @keyframes glow { 0%, 60%, 100% { stroke-opacity: 0.45; } 25% { stroke-opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="334" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="334" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="332" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.5" stroke-width="1.8"/>
+
+  <text x="36" y="44" fill="#34d399" font-size="12" font-weight="800" letter-spacing="2.6">MANDATORY PRE-ROAD SAFETY PROTOCOL · ISO 11270 / MADS</text>
+  <text x="36" y="76" fill="#ffffff" font-size="24" font-weight="800">Four Sequential Gates Before Public-Road Actuation</text>
+
+  <!-- Separate connector paths so every transition renders an arrowhead -->
+  <path class="wire" d="M276 196H316" marker-end="url(#ah)"/>
+  <path class="wire" d="M562 196H602" marker-end="url(#ah)"/>
+  <path class="wire" d="M848 196H888" marker-end="url(#ah)"/>
+  <path class="flow" d="M276 196H312M562 196H598M848 196H884"/>
+
+  <g transform="translate(36 108)">
+    <rect width="240" height="178" rx="16" fill="#131932" stroke="#a24bf5" stroke-width="2" class="p1"/>
+    <rect x="16" y="16" width="76" height="22" rx="11" fill="#a24bf5" fill-opacity="0.22"/>
+    <text x="54" y="31" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="800">GATE 01</text>
+    <text x="16" y="66" class="h">Offline Shadow Replay</text>
+    <text x="16" y="90" class="s">Held-out rlog.zst + HEVC</text>
+    <text x="16" y="109" class="s">compare_models.py 1s/2s lat</text>
+    <text x="16" y="128" class="s">Zero NaN / curvature spikes</text>
+    <text x="16" y="158" fill="#c084fc" font-size="11" font-weight="700">Workstation / Laptop</text>
+  </g>
+
+  <g transform="translate(322 108)">
+    <rect width="240" height="178" rx="16" fill="#111d34" stroke="#60a5fa" stroke-width="2" class="p2"/>
+    <rect x="16" y="16" width="76" height="22" rx="11" fill="#60a5fa" fill-opacity="0.22"/>
+    <text x="54" y="31" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="800">GATE 02</text>
+    <text x="16" y="66" class="h">Closed-Loop Sim</text>
+    <text x="16" y="90" class="s">CARLA · CommonRoad</text>
+    <text x="16" y="109" class="s">NVIDIA AlpaSim / Chrono</text>
+    <text x="16" y="128" class="s">Closes 9–68% turn-gap risk</text>
+    <text x="16" y="158" fill="#93c5fd" font-size="11" font-weight="700">Covariate-Shift Recovery</text>
+  </g>
+
+  <g transform="translate(608 108)">
+    <rect width="240" height="178" rx="16" fill="#0e2230" stroke="#5ee0d6" stroke-width="2" class="p3"/>
+    <rect x="16" y="16" width="76" height="22" rx="11" fill="#5ee0d6" fill-opacity="0.22"/>
+    <text x="54" y="31" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="800">GATE 03</text>
+    <text x="16" y="66" class="h">On-Car Shadow Log</text>
+    <text x="16" y="90" class="s">Jetson read-only on USB 3</text>
+    <text x="16" y="109" class="s">Log p99 latency &amp; USB drops</text>
+    <text x="16" y="128" class="s">Verify 40W vs 25W thermals</text>
+    <text x="16" y="158" fill="#5ee0d6" font-size="11" font-weight="700">Frenetix Rejection Audit</text>
+  </g>
+
+  <g transform="translate(894 108)">
+    <rect width="270" height="178" rx="16" fill="#0d2922" stroke="#34d399" stroke-width="2.2" class="p4"/>
+    <rect x="16" y="16" width="76" height="22" rx="11" fill="#34d399" fill-opacity="0.22"/>
+    <text x="54" y="31" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="800">GATE 04</text>
+    <text x="16" y="66" class="h">Hardware Fail-Safe Drill</text>
+    <text x="16" y="90" class="s">Unmodified opendbc/safety/</text>
+    <text x="16" y="109" class="s">Unplug USB 3 in empty lot</text>
+    <text x="16" y="128" class="s">TAKE CONTROL + fallback &lt;1.0 s</text>
+    <text x="16" y="158" fill="#6ee7b7" font-size="11" font-weight="800">MADS Lateral-Only Cleared</text>
+  </g>
+
+  <text x="36" y="314" fill="#7c8da8" font-size="11.5">Never skip closed-loop testing: models scoring 88.6–91.7 EPDMS open-loop drop to 9–68% turn survival closed-loop.</text>
+</svg>

@@ -33,6 +33,10 @@ Between 2024 and late 2026, autonomous racing moved from single-car oval time tr
 
 ## 3. Camera-Based Perception Algorithms & Real-World Track Failure Modes
 
+<p align="center">
+  <img src="../Media/charts/chart-vla-latency-blind-distance.svg" alt="Perception & VLA Latency vs Blind Travel at 250 km/h" width="100%">
+</p>
+
 At 200 km/h (55.6 m/s), 100 ms latency = **5.5 m** travel; at 250 km/h (69.4 m/s), a 20 Hz LiDAR scan (50 ms) = **3.5 m** travel, with closing speeds up to 60–80 m/s against a spun car. On A2RL Vmax (`arXiv:2607.17813`), standard 3D LiDAR AP collapses past 80 m (best model `CenterPoint Voxel` hits only **32.9% AP** past 130 m; transformer/SSM models `DSVT`, `Voxel-Mamba`, `LION`, `PV-RCNN` breach 50 ms latency at 70–186 ms) and carries 0.157–0.295 rad orientation error.
 
 ### Four Specialized Camera Perception Fronts
