@@ -29,9 +29,14 @@ description: >-
   Chrono, Verti-Bench, DARPA RACER, BARN, mining/ag/construction retrofits),
   8-layer full-stack E2E architecture (Autoware 2.0, Apollo 11.0, Zenoh,
   iceoryx2, dora-rs, GLIM, acados, ad-rss-lib, CARLA UE5, AlpaSim+NuRec,
-  MCAP/Lichtblick/Rerun/FiftyOne, 3-layer license audit), animated GitHub SVG
-  documentation (`av-svg-docs`), and mandatory 4-gate ISO 11270 safety
-  validation.
+  MCAP/Lichtblick/Rerun/FiftyOne, 3-layer license audit), 40-year AV mastery
+  blueprint (Lie theory SO(3)/SE(3), ESKF/IESKF, GTSAM/Ceres/OSQP, SGM,
+  ORB-SLAM3, Patchwork++, FAST-LIO2, CenterPoint/BEVFormer/BEVFusion/MapTR,
+  VectorNet/QCNet, Hybrid A*/Frenet/EM Planner/CILQR/Stanley, DiffusionDrive,
+  OmniRe, RAF-VLA, DAgger/MaxEnt IRL/DPO/GRPO, ISO 26262/SOTIF/ISO 34503/
+  UL 4600/RSS, Uber/Cruise/Tesla forensic post-mortems & 10 invariants),
+  animated GitHub SVG documentation (`av-svg-docs`), and mandatory 4-gate
+  ISO 11270 safety validation.
 ---
 
 # Autonomous Skills Collection (`Yousif-GO/autonomous-skills`)
@@ -81,6 +86,12 @@ A pullable collection of autonomous vehicle engineering skills from [Yousif-GO/a
 
 - **[e2e-stack-blueprint](./repo/skills/full-stack-architecture/e2e-stack-blueprint/SKILL.md)** — 8-layer architecture: Autoware 2.0 Generator–Selector, Apollo 11.0, CARMA3, ROS 2 Jazzy/Lyrical, `Zenoh`/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, edge runtimes, DBW CAN & 3-Layer Commercial License Audit.
 - **[sim-and-data-flywheel](./repo/skills/full-stack-architecture/sim-and-data-flywheel/SKILL.md)** — CARLA 0.10.0 UE5, `tier4/AWSIM`, Isaac Sim/Lab, `AlpaSim+NuRec`, `Cosmos 3`, `HUGSIM`, retired-sim guardrails, and `MCAP`/`Lichtblick`/`Rerun`/`CVAT`/`Potato`/`FiftyOne` data flywheel.
+
+## Foundations, Mathematics, Safety Standards & Failure Forensics (`./repo/skills/foundations-and-forensics/`)
+
+- **[av-math-and-algorithms](./repo/skills/foundations-and-forensics/av-math-and-algorithms/SKILL.md)** — Complete `Input → Process → Output → Example → Production Usage` matrix across Lie theory (`SO(3)/SE(3)`), ESKF/IESKF, GTSAM/Ceres/OSQP/`acados`/RSS, SGM/`ORB-SLAM3`/`Patchwork++`/`FAST-LIO2`, `CenterPoint`/`BEVFormer`/`FB-OCC`/`BEVFusion`/`MapTR`/`ByteTrack`, `VectorNet`/`QCNet`, Hybrid A\*/Frenet/EM Planner/CILQR/Stanley, `UniAD`/`DiffusionDrive`/`OmniRe`/`RAF-VLA`, and DAgger/MaxEnt IRL/DPO/GRPO/RAD.
+- **[av-safety-standards-and-vmodel](./repo/skills/foundations-and-forensics/av-safety-standards-and-vmodel/SKILL.md)** — 40-year evolution (1985–2026), PTP/AVB time sync, Autoware/Apollo/openpilot safety boundaries, V-Model (`MIL → SIL → PIL → HIL → VIL` + Shadow Data Engine), and interlocking `ISO 26262` / `ISO 21448 SOTIF` / `ISO 34503 ODD` / `ANSI/UL 4600` / `RSS`.
+- **[av-failure-postmortems-and-invariants](./repo/skills/foundations-and-forensics/av-failure-postmortems-and-invariants/SKILL.md)** — Uber ATG Tempe 2018 (`NTSB/HAR-19/03`), Cruise SF 2023 (`arXiv:2406.05281`), Tesla Autopilot 2016/2018, 5 methodological anti-patterns (`AD-MLP`, causal confusion, L2 mode averaging, VLA mismatch, ABI rot), and the **10 Non-Negotiable Engineering Invariants**.
 
 ## Updating
 

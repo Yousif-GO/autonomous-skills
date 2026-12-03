@@ -1,7 +1,7 @@
 {
   "name": "autonomous-skills",
-  "version": "1.4.0",
-  "description": "Full-spectrum autonomous vehicle engineering skills for Antigravity and Claude Code: 8-layer E2E full-stack architecture (Autoware 2.0, Apollo 11.0, openpilot, Zenoh, iceoryx2, dora-rs, GLIM, acados, ad-rss-lib, CARLA UE5, AlpaSim+NuRec, MCAP/Rerun/FiftyOne, 3-layer license audit), edge ADAS (comma four, Jetson Orin NX), frontier VLAs/WAMs, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/MAT, CVaR-MPPI, Chrono), animated SVG docs, and 4-gate ISO 11270 safety validation.",
+  "version": "1.5.0",
+  "description": "Full-spectrum autonomous vehicle engineering skills for Antigravity and Claude Code: 40-year AV mastery blueprint (1985-2026), Lie-group/ESKF/SLAM/BEV/planning/control/RL math matrix, ISO 26262/SOTIF/ISO 34503/UL 4600/RSS safety cases, forensic crash post-mortems & 10 non-negotiable invariants, 8-layer E2E full-stack architecture (Autoware 2.0, Apollo 11.0, openpilot, Zenoh, iceoryx2, dora-rs, GLIM, acados, ad-rss-lib, CARLA UE5, AlpaSim+NuRec, MCAP/Rerun/FiftyOne, 3-layer license audit), edge ADAS (comma four, Jetson Orin NX), frontier VLAs/WAMs, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/MAT, CVaR-MPPI, Chrono), animated SVG docs, and 4-gate safety validation.",
   "author": {
     "name": "Yousif-GO",
     "url": "https://github.com/Yousif-GO"
@@ -38,6 +38,9 @@
     "./skills/offroad/offroad-perception-and-traversability",
     "./skills/offroad/offroad-control-commercial-and-competitions",
     "./skills/full-stack-architecture/e2e-stack-blueprint",
-    "./skills/full-stack-architecture/sim-and-data-flywheel"
+    "./skills/full-stack-architecture/sim-and-data-flywheel",
+    "./skills/foundations-and-forensics/av-math-and-algorithms",
+    "./skills/foundations-and-forensics/av-safety-standards-and-vmodel",
+    "./skills/foundations-and-forensics/av-failure-postmortems-and-invariants"
   ]
 }

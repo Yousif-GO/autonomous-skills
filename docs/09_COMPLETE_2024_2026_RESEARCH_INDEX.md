@@ -6,17 +6,17 @@
 
 > **Navigation:** [📚 All Manuals](./README.md) · [🧭 Skills Map](../skills/README.md) · [🏠 Repo Home](../README.md)
 
-A curated, verified **3-year (2024–2026)** primary-source index spanning **96 open-source GitHub repositories**, **65 landmark arXiv research papers**, and **33 Hugging Face models & datasets** across **Full-Stack Middleware/Sim/Data Flywheel**, **On-Road / Edge ADAS & Robotaxis**, **Autonomous Racing**, and **Off-Road & Field Robotics**.
+A curated, verified primary-source index spanning **127 open-source GitHub repositories**, **81 canonical & 2024–2026 arXiv research papers**, and **33 Hugging Face models & datasets** across **Foundations/Math/SLAM/3DGS**, **Full-Stack Middleware/Sim/Data Flywheel**, **On-Road / Edge ADAS & Robotaxis**, **Autonomous Racing**, and **Off-Road & Field Robotics**.
 
 > **Automated Offline Archiver:** Pull any subset (or all) of these repos, PDFs, and Hugging Face metadata cards locally with:
 > ```bash
 > AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain all
-> # Or filter by domain: --domain street | racing | offroad | core
+> # Or filter by domain: --domain street | racing | offroad | fullstack | foundations
 > ```
 
 ---
 
-## 1. Open-Source GitHub Repositories (96 Projects Across All Domains)
+## 1. Open-Source GitHub Repositories (127 Projects Across All Domains)
 
 ### A. On-Road Openpilot, Edge Compute & Full-Stack AD Platforms
 | Repository | Organization | Focus & License |
@@ -138,9 +138,44 @@ A curated, verified **3-year (2024–2026)** primary-source index spanning **96 
 | [`lichtblick-suite/lichtblick`](https://github.com/lichtblick-suite/lichtblick) | Lichtblick / BMW | Open-source community fork of Foxglove Studio for MCAP & ROS 2 playback — **MPL-2.0** |
 | [`voxel51/fiftyone`](https://github.com/voxel51/fiftyone) | Voxel51 | Multimodal dataset curation, failure-mode slicing & 3D LiDAR views (+ Rerun plugin) — **Apache-2.0** |
 
+### G. Canonical Math, SLAM, Perception, Tracking, 3DGS, World Models & Curriculum Trackers (31 Projects)
+| Repository | Organization | Focus & License |
+|---|---|---|
+| [`autowarefoundation/autoware_universe`](https://github.com/autowarefoundation/autoware_universe) | Autoware Foundation | Production ROS 2 / C++ modular, hybrid & E2E L4 stack with MRM operators — Apache-2.0 |
+| [`borglab/gtsam`](https://github.com/borglab/gtsam) | Georgia Tech | Factor graphs, Bayes Trees (`iSAM2`), Lie groups, GP factors & CUDA BA — BSD-3 |
+| [`ceres-solver/ceres-solver`](https://github.com/ceres-solver/ceres-solver) | Google | Sparse nonlinear least squares, Levenberg–Marquardt, BA & sensor calibration — BSD-3 |
+| [`osqp/osqp`](https://github.com/osqp/osqp) | OSQP | Library-free embeddable C ADMM convex QP solver for piecewise-jerk planning & MPC — Apache-2.0 |
+| [`casadi/casadi`](https://github.com/casadi/casadi) | CasADi | Symbolic algorithmic differentiation & nonlinear optimal control expression graphs — LGPL-3.0 |
+| [`open-mmlab/mmdetection3d`](https://github.com/open-mmlab/mmdetection3d) | OpenMMLab | Unified PyTorch 3D perception codebase (`PointPillars`, `CenterPoint`, `BEVFusion`, `MapTR`) — Apache-2.0 |
+| [`AtsushiSakai/PythonRobotics`](https://github.com/AtsushiSakai/PythonRobotics) | Community | Minimal-dependency Python textbook implementations (EKF, PF, ICP, A\*, D\* Lite, RRT\*, Frenet, Stanley, LQR, MPC) — MIT |
+| [`url-kaist/patchwork-plusplus`](https://github.com/url-kaist/patchwork-plusplus) | KAIST URL | >40 Hz adaptive 3D LiDAR ground segmentation (RNR, CZM, R-VPF, PCA R-GPF, A-GLE, TGR) — MIT |
+| [`TixiaoShan/LIO-SAM`](https://github.com/TixiaoShan/LIO-SAM) | Tixiao Shan | Tightly coupled GTSAM factor-graph LiDAR-inertial SLAM with Scan-Context loops (9-axis IMU) — BSD-3 |
+| [`UZ-SLAMLab/ORB_SLAM3`](https://github.com/UZ-SLAMLab/ORB_SLAM3) | UZ-SLAMLab | Monocular/stereo/RGB-D visual-inertial multi-map (Atlas) SLAM — GPL-3.0 |
+| [`tier4/ndt_omp`](https://github.com/tier4/ndt_omp) | TIER IV | Multithreaded OpenMP Normal Distributions Transform (NDT) scan-to-map registration — BSD-2 |
+| [`SMRT-AIST/fast_gicp`](https://github.com/SMRT-AIST/fast_gicp) | AIST | Multithreaded / GPU Generalized ICP (GICP / VGICP) point-cloud registration — BSD-3 |
+| [`tianweiy/CenterPoint`](https://github.com/tianweiy/CenterPoint) | UT Austin | Anchor-free keypoint-center 3D LiDAR detection & velocity-projected tracking — MIT |
+| [`fundamentalvision/BEVFormer`](https://github.com/fundamentalvision/BEVFormer) | Shanghai AI Lab | Spatiotemporal camera-only BEV Transformer perception (56.9% nuScenes test NDS) — Apache-2.0 |
+| [`ADLab-AutoDrive/BEVFusion`](https://github.com/ADLab-AutoDrive/BEVFusion) | ADLab | LiDAR-Camera BEV fusion (69.6 mAP / 72.1 NDS; 54.0 mAP survival under LiDAR failure) — Apache-2.0 |
+| [`NVlabs/FB-BEV`](https://github.com/NVlabs/FB-BEV) | NVIDIA Research | Forward-Backward BEV & `FB-OCC` 3D semantic occupancy (CVPR '23 Champion) — Apache-2.0 |
+| [`hustvl/MapTR`](https://github.com/hustvl/MapTR) | HUST VL | Real-time online vectorized HD map construction (`MapTR` & `MapTRv2`) — MIT |
+| [`xinshuoweng/AB3DMOT`](https://github.com/xinshuoweng/AB3DMOT) | CMU | 3D Kalman Filter + Hungarian bipartite matching baseline (207+ FPS on KITTI) — MIT |
+| [`ifzhang/ByteTrack`](https://github.com/ifzhang/ByteTrack) | ByteDance | Two-stage multi-object tracking recovering occluded objects from low-score boxes — MIT |
+| [`hustvl/DiffusionDriveV2`](https://github.com/hustvl/DiffusionDriveV2) | HUST VL | RL-constrained truncated anchor diffusion E2E driving planner — MIT code |
+| [`zju3dv/street_gaussians`](https://github.com/zju3dv/street_gaussians) | ZJU 3DV | Dynamic urban 3D Gaussian Splatting street-scene reconstruction & rendering |
+| [`ziyc/drivestudio`](https://github.com/ziyc/drivestudio) | DriveStudio | `OmniRe` holistic 4DGS urban reconstruction (`gsplat` + SMPL-Gaussians for pedestrians/cyclists) |
+| [`JeffWang987/DriveDreamer`](https://github.com/JeffWang987/DriveDreamer) | GigaAI | Action- & text-controllable driving world model |
+| [`GigaAI-research/DriveDreamer4D`](https://github.com/GigaAI-research/DriveDreamer4D) | GigaAI | World-model novel-trajectory 4DGS reconstruction data engine |
+| [`OpenDriveLab/DriveLM`](https://github.com/OpenDriveLab/DriveLM) | OpenDriveLab | Graph Visual Question Answering for driving reasoning VLAs — Apache-2.0 |
+| [`NVIDIA/Alpamayo-R1`](https://github.com/NVIDIA/Alpamayo-R1) | NVIDIA | 10B Chain-of-Causation reasoning VLA + conditional flow-matching (`nvidia/Alpamayo-R1-10B`) |
+| [`TUMFTM/autoware_carla_leaderboard`](https://github.com/TUMFTM/autoware_carla_leaderboard) | TUM-FTM | Autoware Universe DDS bridge for CARLA Leaderboard closed-loop evaluation |
+| [`nutonomy/nuscenes-devkit`](https://github.com/nutonomy/nuscenes-devkit) | Motional / nuTonomy | Official nuScenes 1,000-scene multi-sensor perception, panoptic & lidarseg devkit — Apache-2.0 code |
+| [`worldbench/awesome-vla-for-ad`](https://github.com/worldbench/awesome-vla-for-ad) | Community | Living index of Vision-Language-Action (VLA) models for autonomous driving |
+| [`RYNing/Awesome-Post-Training-In-Autonomous-Driving-Papers`](https://github.com/RYNing/Awesome-Post-Training-In-Autonomous-Driving-Papers) | Community | Living tracker of GRPO, DPO, RLHF & closed-loop RL post-training in AD |
+| [`LincanLi98/Awesome-Data-Centric-Autonomous-Driving`](https://github.com/LincanLi98/Awesome-Data-Centric-Autonomous-Driving) | Community | Living index of closed-loop fleet data engines, shadow mining & auto-labeling |
+
 ---
 
-## 2. Landmark Research Papers (2024–2026 Verified arXiv Index)
+## 2. Landmark Research Papers (81 Canonical & 2024–2026 Verified arXiv Index)
 
 ### A. On-Road VLAs, World Models, E2E Planners & Safety (2024–2026 + Foundational)
 | arXiv ID | Year | Title & Key Contribution |
@@ -219,9 +254,29 @@ A curated, verified **3-year (2024–2026)** primary-source index spanning **96 
 | [`2406.09414`](https://arxiv.org/abs/2406.09414) | 2024 | **Depth Anything V2 (NeurIPS 2024):** Monocular depth foundation model powering low-cost off-road UGVs |
 | [`2404.07110`](https://arxiv.org/abs/2404.07110) | 2024 | **Wild Visual Navigation (ETH RSL, AURO 2025):** Online self-supervised visual traversability |
 
+### D. Canonical Foundations: Lie Math, SLAM, Perception, Planning, Diffusion/VLA & Forensics (16 Papers)
+| arXiv ID | Year | Title & Key Contribution |
+|---|---|---|
+| [`2609.17728`](https://arxiv.org/abs/2609.17728) | 2026 | **RAF-VLA:** Future-frame latent alignment during SFT + GRPO RFT dropped at inference (**1 ms** overhead) |
+| [`2411.15139`](https://arxiv.org/abs/2411.15139) | 2025 | **DiffusionDrive (CVPR '25 Highlight):** Truncated anchor-prior diffusion solving L2 mode averaging (~45 FPS) |
+| [`2406.05281`](https://arxiv.org/abs/2406.05281) | 2024 | **Cruise Robotaxi Pedestrian Dragging Analysis (Koopman):** Forensic post-mortem of pre/post-impact MRC & disclosure failures |
+| [`2305.10430`](https://arxiv.org/abs/2305.10430) | 2023 | **Rethinking Open-Loop Evaluation (`AD-MLP`, Zhai et al.):** Proves blind ego-kinematics MLP matches E2E on nuScenes open-loop L2 |
+| [`2208.14437`](https://arxiv.org/abs/2208.14437) | 2023 | **MapTR (ICLR 2023):** Real-time online vectorized HD map construction via permutation-equivalent point sets |
+| [`2207.11919`](https://arxiv.org/abs/2207.11919) | 2022 | **Patchwork++ (IROS 2022):** >40 Hz adaptive 3D LiDAR ground segmentation with RNR, CZM, R-VPF, A-GLE & TGR |
+| [`2203.17270`](https://arxiv.org/abs/2203.17270) | 2022 | **BEVFormer (ECCV 2022):** Spatiotemporal camera-only BEV Transformer with deformable cross-attention |
+| [`2107.06829`](https://arxiv.org/abs/2107.06829) | 2022 | **FAST-LIO2 (IEEE T-RO):** Direct IESKF LiDAR-inertial odometry with incremental `ikd-Tree` & native 6-axis IMU |
+| [`2008.08063`](https://arxiv.org/abs/2008.08063) | 2020 | **AB3DMOT (IROS 2020):** 3D Kalman Filter + Hungarian matching baseline running at 207+ FPS on KITTI |
+| [`2007.11898`](https://arxiv.org/abs/2007.11898) | 2021 | **ORB-SLAM3 (IEEE T-RO):** Accurate open-source visual, visual-inertial & Atlas multi-map SLAM |
+| [`2006.11275`](https://arxiv.org/abs/2006.11275) | 2021 | **CenterPoint (CVPR 2021):** Anchor-free BEV center keypoint 3D LiDAR detection & velocity tracking |
+| [`1812.03079`](https://arxiv.org/abs/1812.03079) | 2018 | **ChauffeurNet (Waymo, RSS 2019):** Past Motion Dropout & synthesized perturbations for drift-resilient mid-to-mid IL |
+| [`1812.01537`](https://arxiv.org/abs/1812.01537) | 2018 | **A Micro Lie Theory for State Estimation in Robotics (Solà et al.):** Singularity-free $SO(3)/SE(3)$ manifold calculus |
+| [`1807.08048`](https://arxiv.org/abs/1807.08048) | 2018 | **Baidu Apollo EM Motion Planner:** Frenet SL/ST Dynamic Programming + Piecewise-Jerk QP across 68,000+ closed-loop km |
+| [`1711.02508`](https://arxiv.org/abs/1711.02508) | 2017 | **Quaternion Kinematics for the Error-State Kalman Filter (Solà):** Canonical ESKF formulation & manifold Jacobians |
+| [`1105.1186`](https://arxiv.org/abs/1105.1186) | 2011 | **Sampling-Based Algorithms for Optimal Motion Planning (`RRT*`, Karaman & Frazzoli):** Almost-sure asymptotic optimality |
+
 ---
 
-## 3. Hugging Face Open Models & Datasets Hub (31+ Verified Checkpoints)
+## 3. Hugging Face Open Models & Datasets Hub (33 Verified Checkpoints)
 
 ### Open Models (`huggingface.co/<id>`)
 - **Driving VLAs & Reactive Planners:** `Qwen/Qwen-Drive-1.0-4B` (Apache-2.0), `AutowareFoundation/auto_e2e` (CC BY-NC-SA 4.0), `nvidia/Alpamayo2-Edge`, `nvidia/Alpamayo2-Super`, `nvidia/Alpamayo-1.5-10B`, `nvidia/Alpamayo-R1-10B` (OpenMDW-1.1), `Oscar-Huang/AutoMoT`, `SerValera/RaceVLA_models`, `Eachannn/VLArena`.

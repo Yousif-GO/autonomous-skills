@@ -20,6 +20,7 @@ No fine-tuned ONNX policy, external neural planner, or Jetson Orin NX navigation
 ## Reference Manuals
 - [`../../../docs/00_MASTER_GUIDELINES.md`](../../../docs/00_MASTER_GUIDELINES.md)
 - [`../../../docs/05_DESIGN_AND_TRAINING_PIPELINE.md`](../../../docs/05_DESIGN_AND_TRAINING_PIPELINE.md)
+- [`../../../docs/11_AV_ENGINEERING_MASTERY_AND_POSTMORTEMS.md`](../../../docs/11_AV_ENGINEERING_MASTERY_AND_POSTMORTEMS.md) (V-Model MIL→HIL→VIL, ISO 26262 / SOTIF / UL 4600 / RSS & forensic crash post-mortems)
 
 ## Why This Protocol Is Mandatory
 - Late-2026 evaluations prove a severe **open-loop vs. closed-loop reality gap**: models achieving **88.6–91.7 EPDMS** on non-reactive NAVSIM v2 drop to **9–68% turn pass rates** in closed-loop simulators due to covariate shift and compounding steering errors.
@@ -53,3 +54,6 @@ No fine-tuned ONNX policy, external neural planner, or Jetson Orin NX navigation
 - Confirm **MADS** / Always-On Lateral is active with openpilot longitudinal **disabled**.
 - **Physical Disconnect Drill:** While engaged at low speed in an empty lot, physically unplug the USB 3 cable between comma four and Jetson.
 - **Pass Criteria:** Immediate `TAKE CONTROL` alert and seamless fallback to the comma four's on-device small model in **`< 1.0 s`**.
+
+## Program-Level Safety Case & Post-Collision Hardening
+For fleet/L4 deployments, anchor these 4 operational gates inside the full V-Model (`MIL → SIL → PIL → HIL → VIL`) and interlocking **ISO 26262 + ISO 21448 (SOTIF) + ISO 34503 (ODD) + ANSI/UL 4600 (live SPIs) + RSS** workflow documented in [`av-safety-standards-and-vmodel`](../../foundations-and-forensics/av-safety-standards-and-vmodel/SKILL.md) and [`av-failure-postmortems-and-invariants`](../../foundations-and-forensics/av-failure-postmortems-and-invariants/SKILL.md).

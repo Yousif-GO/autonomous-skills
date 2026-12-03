@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="348" viewBox="0 0 1100 348" role="img" aria-labelledby="title desc">
+  <title id="title">40-Year AV Architectural Evolution (1985–2026) &amp; Interlocking Safety Stack</title>
+  <desc id="desc">Top band tracks four eras of autonomous vehicle architectures from Era 1 dynamic vision and ALVINN (1985-1995), Era 2 DARPA modular L4 and HD maps (2005-2023), Era 3 planning-oriented E2E and diffusion (2023-2025), to Era 4 generative world models and reasoning VLAs (2025-2026). Bottom band illustrates the interlocking V-Model and five safety assurance frameworks: ISO 26262 FuSa, ISO 21448 SOTIF, ISO 34503 ODD, ANSI/UL 4600 GSN/SPIs, and Mobileye RSS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#110c24"/><stop offset="0.55" stop-color="#0d182d"/><stop offset="1" stop-color="#08232c"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#60a5fa"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h { fill: #ffffff; font-size: 13px; font-weight: 800; }
+      .s { fill: #9aa7bf; font-size: 10.5px; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.6; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.5s linear infinite; }
+      .flowg { fill: none; stroke: #34d399; stroke-width: 2.2; stroke-dasharray: 4 20; stroke-linecap: round; animation: flow 2.1s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1100" height="348" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="348" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="346" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="40" fill="#c084fc" font-size="11.5" font-weight="800" letter-spacing="2.4">AV ENGINEERING MASTERY BLUEPRINT · 1985–2026</text>
+  <text x="34" y="68" fill="#ffffff" font-size="23" font-weight="900">Four Eras of Autonomy &amp; the Interlocking 5-Standard Safety Envelope</text>
+
+  <!-- Band 1: 4 Historical Eras -->
+  <rect x="24" y="84" width="1052" height="122" rx="16" fill="#a24bf5" fill-opacity="0.06" stroke="#a24bf5" stroke-opacity="0.4"/>
+  <text x="42" y="106" fill="#d8b4fe" font-size="11" font-weight="800" letter-spacing="2">ARCHITECTURAL EVOLUTION (1985–2026) · CONVERGING ON HYBRID REASONING + FORMAL SAFETY</text>
+
+  <!-- Band 2: Interlocking Safety & V-Model -->
+  <rect x="24" y="220" width="1052" height="108" rx="16" fill="#34d399" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.4"/>
+  <text x="42" y="242" fill="#6ee7b7" font-size="11" font-weight="800" letter-spacing="2">INTERLOCKING SAFETY ASSURANCE &amp; V-MODEL (MIL → SIL → PIL → HIL → VIL → SHADOW FLEET)</text>
+
+  <!-- Wires BEHIND boxes -->
+  <path d="M270 156 H298" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M530 156 H558" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M790 156 H818" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path class="flow" d="M270 156 H814"/>
+
+  <path d="M234 282 H256" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M442 282 H464" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M650 282 H672" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M858 282 H880" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path class="flowg" d="M234 282 H876"/>
+
+  <!-- Era Boxes -->
+  <rect x="40" y="118" width="230" height="74" rx="12" fill="#14182e" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="155" y="139" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="800">ERA 1 · 1985–1995</text>
+  <text x="155" y="157" text-anchor="middle" class="h">Dynamic Vision &amp; ALVINN</text>
+  <text x="155" y="174" text-anchor="middle" class="s">VaMoRs-P (1600 km) · Covariate shift</text>
+
+  <rect x="302" y="118" width="228" height="74" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.55"/>
+  <text x="416" y="139" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="800">ERA 2 · 2005–2023</text>
+  <text x="416" y="157" text-anchor="middle" class="h">Modular L4 &amp; HD Maps</text>
+  <text x="416" y="174" text-anchor="middle" class="s">Stanley · Boss · Autoware · Apollo</text>
+
+  <rect x="562" y="118" width="228" height="74" rx="12" fill="#122034" stroke="#5ee0d6" stroke-opacity="0.6"/>
+  <text x="676" y="139" text-anchor="middle" fill="#7ff0e3" font-size="10.5" font-weight="800">ERA 3 · 2023–2025</text>
+  <text x="676" y="157" text-anchor="middle" class="h">Planning-Oriented E2E</text>
+  <text x="676" y="174" text-anchor="middle" class="s">UniAD · VAD · FSD v12 · DiffusionDrive</text>
+
+  <rect x="822" y="118" width="238" height="74" rx="12" fill="#0d2922" stroke="#34d399" stroke-width="1.8"/>
+  <text x="941" y="139" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="800">ERA 4 · 2025–2026</text>
+  <text x="941" y="157" text-anchor="middle" class="h">World Models &amp; VLAs</text>
+  <text x="941" y="174" text-anchor="middle" fill="#bbf7d0" font-size="10.5">EMMA · Alpamayo-R1 · GAIA-3 · Gen-6</text>
+
+  <!-- 5 Interlocking Standards -->
+  <rect x="40" y="254" width="194" height="58" rx="11" fill="#102229" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="137" y="276" text-anchor="middle" class="h">ISO 26262 (FuSa)</text>
+  <text x="137" y="294" text-anchor="middle" class="s">HARA · ASIL A–D · HW Faults</text>
+
+  <rect x="260" y="254" width="182" height="58" rx="11" fill="#102229" stroke="#5ee0d6" stroke-opacity="0.55"/>
+  <text x="351" y="276" text-anchor="middle" class="h">ISO 21448 (SOTIF)</text>
+  <text x="351" y="294" text-anchor="middle" class="s">4 Areas · AI Limits · Misuse</text>
+
+  <rect x="468" y="254" width="182" height="58" rx="11" fill="#102229" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="559" y="276" text-anchor="middle" class="h">ISO 34503 (ODD)</text>
+  <text x="559" y="294" text-anchor="middle" class="s">Scenery · Env · Dynamic</text>
+
+  <rect x="676" y="254" width="182" height="58" rx="11" fill="#151936" stroke="#a24bf5" stroke-opacity="0.6"/>
+  <text x="767" y="276" text-anchor="middle" class="h">ANSI / UL 4600</text>
+  <text x="767" y="294" text-anchor="middle" class="s">GSN Safety Case · Live SPIs</text>
+
+  <rect x="884" y="254" width="176" height="58" rx="11" fill="#0d2922" stroke="#34d399" stroke-width="1.6"/>
+  <text x="972" y="276" text-anchor="middle" class="h">Mobileye RSS</text>
+  <text x="972" y="294" text-anchor="middle" fill="#bbf7d0" font-size="10.5">5 Formal Safety Bounds</text>
+</svg>

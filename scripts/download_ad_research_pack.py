@@ -2,8 +2,8 @@
 """
 Download the comprehensive 2024-2026 Autonomous Driving Research Pack across ALL
 domains covered by Yousif-GO/autonomous-skills:
-  - 96 open-source GitHub repositories (shallow --depth 1)
-  - 65 verified 2024-2026 arXiv research paper PDFs
+  - 127 open-source GitHub repositories (shallow --depth 1)
+  - 81 canonical & 2024-2026 arXiv research paper PDFs
   - 33 Hugging Face model & dataset metadata cards (README + API JSON; no TB binary bloat)
 
 Usage:
@@ -12,6 +12,7 @@ Usage:
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain offroad
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain street
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain fullstack
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain foundations
 """
 
 import argparse
@@ -135,6 +136,39 @@ GITHUB_REPOS = {
         ("offroad/LiDARDustX", "https://github.com/vincentweikey/LiDARDustX.git"),
         ("offroad/AutoMine-Nav", "https://github.com/DeSCI-aca/AutoMine-Nav.git"),
     ],
+    "foundations": [
+        ("foundations/autoware_universe", "https://github.com/autowarefoundation/autoware_universe.git"),
+        ("foundations/gtsam", "https://github.com/borglab/gtsam.git"),
+        ("foundations/ceres-solver", "https://github.com/ceres-solver/ceres-solver.git"),
+        ("foundations/osqp", "https://github.com/osqp/osqp.git"),
+        ("foundations/casadi", "https://github.com/casadi/casadi.git"),
+        ("foundations/mmdetection3d", "https://github.com/open-mmlab/mmdetection3d.git"),
+        ("foundations/PythonRobotics", "https://github.com/AtsushiSakai/PythonRobotics.git"),
+        ("foundations/patchwork-plusplus", "https://github.com/url-kaist/patchwork-plusplus.git"),
+        ("foundations/LIO-SAM", "https://github.com/TixiaoShan/LIO-SAM.git"),
+        ("foundations/ORB_SLAM3", "https://github.com/UZ-SLAMLab/ORB_SLAM3.git"),
+        ("foundations/ndt_omp", "https://github.com/tier4/ndt_omp.git"),
+        ("foundations/fast_gicp", "https://github.com/SMRT-AIST/fast_gicp.git"),
+        ("foundations/CenterPoint", "https://github.com/tianweiy/CenterPoint.git"),
+        ("foundations/BEVFormer", "https://github.com/fundamentalvision/BEVFormer.git"),
+        ("foundations/BEVFusion", "https://github.com/ADLab-AutoDrive/BEVFusion.git"),
+        ("foundations/FB-BEV", "https://github.com/NVlabs/FB-BEV.git"),
+        ("foundations/MapTR", "https://github.com/hustvl/MapTR.git"),
+        ("foundations/AB3DMOT", "https://github.com/xinshuoweng/AB3DMOT.git"),
+        ("foundations/ByteTrack", "https://github.com/ifzhang/ByteTrack.git"),
+        ("foundations/DiffusionDriveV2", "https://github.com/hustvl/DiffusionDriveV2.git"),
+        ("foundations/street_gaussians", "https://github.com/zju3dv/street_gaussians.git"),
+        ("foundations/drivestudio", "https://github.com/ziyc/drivestudio.git"),
+        ("foundations/DriveDreamer", "https://github.com/JeffWang987/DriveDreamer.git"),
+        ("foundations/DriveDreamer4D", "https://github.com/GigaAI-research/DriveDreamer4D.git"),
+        ("foundations/DriveLM", "https://github.com/OpenDriveLab/DriveLM.git"),
+        ("foundations/Alpamayo-R1", "https://github.com/NVIDIA/Alpamayo-R1.git"),
+        ("foundations/autoware_carla_leaderboard", "https://github.com/TUMFTM/autoware_carla_leaderboard.git"),
+        ("foundations/nuscenes-devkit", "https://github.com/nutonomy/nuscenes-devkit.git"),
+        ("foundations/awesome-vla-for-ad", "https://github.com/worldbench/awesome-vla-for-ad.git"),
+        ("foundations/Awesome-Post-Training-AD", "https://github.com/RYNing/Awesome-Post-Training-In-Autonomous-Driving-Papers.git"),
+        ("foundations/Awesome-Data-Centric-AD", "https://github.com/LincanLi98/Awesome-Data-Centric-Autonomous-Driving.git"),
+    ],
 }
 
 # Verified 2024-2026 (+ foundational) arXiv PDFs grouped by domain
@@ -209,6 +243,24 @@ ARXIV_PAPERS = {
         ("PIETRA_2409.03005.pdf", "https://arxiv.org/pdf/2409.03005.pdf", "PIETRA Physics-Informed Evidential"),
         ("Depth-Anything-V2_2406.09414.pdf", "https://arxiv.org/pdf/2406.09414.pdf", "Depth Anything V2"),
         ("ETH-Wild-Visual-Nav_2404.07110.pdf", "https://arxiv.org/pdf/2404.07110.pdf", "ETH Wild Visual Navigation"),
+    ],
+    "foundations": [
+        ("Micro-Lie-Theory_1812.01537.pdf", "https://arxiv.org/pdf/1812.01537.pdf", "Micro Lie Theory for State Estimation"),
+        ("Quaternion-ESKF_1711.02508.pdf", "https://arxiv.org/pdf/1711.02508.pdf", "Quaternion Kinematics for ESKF"),
+        ("ORB-SLAM3_2007.11898.pdf", "https://arxiv.org/pdf/2007.11898.pdf", "ORB-SLAM3 Multi-Map VIO"),
+        ("FAST-LIO2_2107.06829.pdf", "https://arxiv.org/pdf/2107.06829.pdf", "FAST-LIO2 Direct LiDAR-Inertial Odometry"),
+        ("PatchworkPP_2207.11919.pdf", "https://arxiv.org/pdf/2207.11919.pdf", "Patchwork++ Ground Segmentation"),
+        ("CenterPoint_2006.11275.pdf", "https://arxiv.org/pdf/2006.11275.pdf", "CenterPoint 3D Object Detection"),
+        ("BEVFormer_2203.17270.pdf", "https://arxiv.org/pdf/2203.17270.pdf", "BEVFormer Spatiotemporal Camera BEV"),
+        ("MapTR_2208.14437.pdf", "https://arxiv.org/pdf/2208.14437.pdf", "MapTR Online Vectorized HD Mapping"),
+        ("AB3DMOT_2008.08063.pdf", "https://arxiv.org/pdf/2008.08063.pdf", "AB3DMOT 3D Multi-Object Tracking"),
+        ("RRT-Star_1105.1186.pdf", "https://arxiv.org/pdf/1105.1186.pdf", "Sampling-based Optimal Motion Planning RRT*"),
+        ("Baidu-Apollo-EM_1807.08048.pdf", "https://arxiv.org/pdf/1807.08048.pdf", "Baidu Apollo EM Motion Planner"),
+        ("AD-MLP-OpenLoop_2305.10430.pdf", "https://arxiv.org/pdf/2305.10430.pdf", "Rethinking Open-Loop Evaluation (AD-MLP)"),
+        ("ChauffeurNet_1812.03079.pdf", "https://arxiv.org/pdf/1812.03079.pdf", "ChauffeurNet Perturbation Imitation Learning"),
+        ("DiffusionDrive_2411.15139.pdf", "https://arxiv.org/pdf/2411.15139.pdf", "DiffusionDrive Truncated Diffusion E2E"),
+        ("RAF-VLA_2609.17728.pdf", "https://arxiv.org/pdf/2609.17728.pdf", "RAF-VLA Future Representation Alignment + GRPO"),
+        ("Cruise-PostMortem-Koopman_2406.05281.pdf", "https://arxiv.org/pdf/2406.05281.pdf", "Cruise Robotaxi Pedestrian Dragging Analysis (Koopman)"),
     ],
 }
 
@@ -313,13 +365,13 @@ def fetch_hf_metadata(kind: str, repo_id: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download 2024-2026 Autonomous Driving Research Pack")
-    parser.add_argument("--domain", choices=["all", "street", "racing", "offroad", "fullstack"], default="all")
+    parser.add_argument("--domain", choices=["all", "street", "racing", "offroad", "fullstack", "foundations"], default="all")
     parser.add_argument("--skip-repos", action="store_true")
     parser.add_argument("--skip-papers", action="store_true")
     parser.add_argument("--skip-hf", action="store_true")
     args = parser.parse_args()
 
-    domains = ["street", "racing", "offroad", "fullstack"] if args.domain == "all" else [args.domain]
+    domains = ["street", "racing", "offroad", "fullstack", "foundations"] if args.domain == "all" else [args.domain]
     manifest = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "domain": args.domain, "repos": [], "papers": [], "huggingface": []}
 
     if not args.skip_repos:

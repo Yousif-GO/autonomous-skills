@@ -731,8 +731,173 @@ def make_middleware_and_licenses() -> str:
 </svg>"""
 
 
+def make_track_40yr_evolution_and_vmodel() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="348" viewBox="0 0 1100 348" role="img" aria-labelledby="title desc">
+  <title id="title">40-Year AV Architectural Evolution (1985–2026) &amp; Interlocking Safety Stack</title>
+  <desc id="desc">Top band tracks four eras of autonomous vehicle architectures from Era 1 dynamic vision and ALVINN (1985-1995), Era 2 DARPA modular L4 and HD maps (2005-2023), Era 3 planning-oriented E2E and diffusion (2023-2025), to Era 4 generative world models and reasoning VLAs (2025-2026). Bottom band illustrates the interlocking V-Model and five safety assurance frameworks: ISO 26262 FuSa, ISO 21448 SOTIF, ISO 34503 ODD, ANSI/UL 4600 GSN/SPIs, and Mobileye RSS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#110c24"/><stop offset="0.55" stop-color="#0d182d"/><stop offset="1" stop-color="#08232c"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#60a5fa"/><stop offset="1" stop-color="#5ee0d6"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <style>
+      text {{ font-family: {FONT}; }}
+      .h {{ fill: #ffffff; font-size: 13px; font-weight: 800; }}
+      .s {{ fill: #9aa7bf; font-size: 10.5px; }}
+      .flow {{ fill: none; stroke: #5ee0d6; stroke-width: 2.6; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.5s linear infinite; }}
+      .flowg {{ fill: none; stroke: #34d399; stroke-width: 2.2; stroke-dasharray: 4 20; stroke-linecap: round; animation: flow 2.1s linear infinite; }}
+      @keyframes flow {{ to {{ stroke-dashoffset: -44; }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>
+  <rect width="1100" height="348" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="348" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="346" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="40" fill="#c084fc" font-size="11.5" font-weight="800" letter-spacing="2.4">AV ENGINEERING MASTERY BLUEPRINT · 1985–2026</text>
+  <text x="34" y="68" fill="#ffffff" font-size="23" font-weight="900">Four Eras of Autonomy &amp; the Interlocking 5-Standard Safety Envelope</text>
+
+  <!-- Band 1: 4 Historical Eras -->
+  <rect x="24" y="84" width="1052" height="122" rx="16" fill="#a24bf5" fill-opacity="0.06" stroke="#a24bf5" stroke-opacity="0.4"/>
+  <text x="42" y="106" fill="#d8b4fe" font-size="11" font-weight="800" letter-spacing="2">ARCHITECTURAL EVOLUTION (1985–2026) · CONVERGING ON HYBRID REASONING + FORMAL SAFETY</text>
+
+  <!-- Band 2: Interlocking Safety & V-Model -->
+  <rect x="24" y="220" width="1052" height="108" rx="16" fill="#34d399" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.4"/>
+  <text x="42" y="242" fill="#6ee7b7" font-size="11" font-weight="800" letter-spacing="2">INTERLOCKING SAFETY ASSURANCE &amp; V-MODEL (MIL → SIL → PIL → HIL → VIL → SHADOW FLEET)</text>
+
+  <!-- Wires BEHIND boxes -->
+  <path d="M270 156 H298" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M530 156 H558" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M790 156 H818" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path class="flow" d="M270 156 H814"/>
+
+  <path d="M234 282 H256" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M442 282 H464" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M650 282 H672" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path d="M858 282 H880" stroke="#1e5645" stroke-width="2" marker-end="url(#ahg)"/>
+  <path class="flowg" d="M234 282 H876"/>
+
+  <!-- Era Boxes -->
+  <rect x="40" y="118" width="230" height="74" rx="12" fill="#14182e" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="155" y="139" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="800">ERA 1 · 1985–1995</text>
+  <text x="155" y="157" text-anchor="middle" class="h">Dynamic Vision &amp; ALVINN</text>
+  <text x="155" y="174" text-anchor="middle" class="s">VaMoRs-P (1600 km) · Covariate shift</text>
+
+  <rect x="302" y="118" width="228" height="74" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.55"/>
+  <text x="416" y="139" text-anchor="middle" fill="#d8b4fe" font-size="10.5" font-weight="800">ERA 2 · 2005–2023</text>
+  <text x="416" y="157" text-anchor="middle" class="h">Modular L4 &amp; HD Maps</text>
+  <text x="416" y="174" text-anchor="middle" class="s">Stanley · Boss · Autoware · Apollo</text>
+
+  <rect x="562" y="118" width="228" height="74" rx="12" fill="#122034" stroke="#5ee0d6" stroke-opacity="0.6"/>
+  <text x="676" y="139" text-anchor="middle" fill="#7ff0e3" font-size="10.5" font-weight="800">ERA 3 · 2023–2025</text>
+  <text x="676" y="157" text-anchor="middle" class="h">Planning-Oriented E2E</text>
+  <text x="676" y="174" text-anchor="middle" class="s">UniAD · VAD · FSD v12 · DiffusionDrive</text>
+
+  <rect x="822" y="118" width="238" height="74" rx="12" fill="#0d2922" stroke="#34d399" stroke-width="1.8"/>
+  <text x="941" y="139" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="800">ERA 4 · 2025–2026</text>
+  <text x="941" y="157" text-anchor="middle" class="h">World Models &amp; VLAs</text>
+  <text x="941" y="174" text-anchor="middle" fill="#bbf7d0" font-size="10.5">EMMA · Alpamayo-R1 · GAIA-3 · Gen-6</text>
+
+  <!-- 5 Interlocking Standards -->
+  <rect x="40" y="254" width="194" height="58" rx="11" fill="#102229" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="137" y="276" text-anchor="middle" class="h">ISO 26262 (FuSa)</text>
+  <text x="137" y="294" text-anchor="middle" class="s">HARA · ASIL A–D · HW Faults</text>
+
+  <rect x="260" y="254" width="182" height="58" rx="11" fill="#102229" stroke="#5ee0d6" stroke-opacity="0.55"/>
+  <text x="351" y="276" text-anchor="middle" class="h">ISO 21448 (SOTIF)</text>
+  <text x="351" y="294" text-anchor="middle" class="s">4 Areas · AI Limits · Misuse</text>
+
+  <rect x="468" y="254" width="182" height="58" rx="11" fill="#102229" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="559" y="276" text-anchor="middle" class="h">ISO 34503 (ODD)</text>
+  <text x="559" y="294" text-anchor="middle" class="s">Scenery · Env · Dynamic</text>
+
+  <rect x="676" y="254" width="182" height="58" rx="11" fill="#151936" stroke="#a24bf5" stroke-opacity="0.6"/>
+  <text x="767" y="276" text-anchor="middle" class="h">ANSI / UL 4600</text>
+  <text x="767" y="294" text-anchor="middle" class="s">GSN Safety Case · Live SPIs</text>
+
+  <rect x="884" y="254" width="176" height="58" rx="11" fill="#0d2922" stroke="#34d399" stroke-width="1.6"/>
+  <text x="972" y="276" text-anchor="middle" class="h">Mobileye RSS</text>
+  <text x="972" y="294" text-anchor="middle" fill="#bbf7d0" font-size="10.5">5 Formal Safety Bounds</text>
+</svg>"""
+
+
+def make_chart_postmortem_invariants() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="486" viewBox="0 0 1000 486" role="img" aria-labelledby="title desc">
+  <title id="title">Forensic AV Post-Mortem Failure Chains Mapped to the 10 Non-Negotiable Invariants</title>
+  <desc id="desc">Left panel summarizes four major real-world and methodological failure chains: Uber ATG Tempe 2018 (class-flicker track reset and disabled AEB), Cruise San Francisco 2023 (unverified MRC pullover dragging and non-disclosure), Tesla Autopilot 2016/2018 (SOTIF foreseeable misuse), and AD-MLP / Causal Confusion / L2 Mode Averaging. Right panel summarizes the 10 Non-Negotiable Engineering Invariants that prevent every failure mode.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#140d24"/><stop offset="1" stop-color="#081f29"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="0.45" stop-color="#f5b041"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <style>
+      text {{ font-family: {FONT}; }}
+      .h {{ fill: #ffffff; font-size: 13px; font-weight: 800; }}
+      .s {{ fill: #cbd5e1; font-size: 10.8px; }}
+      .m {{ fill: #9aa7bf; font-size: 10.5px; }}
+      .beat {{ animation: beat 3s ease-in-out infinite; }}
+      @keyframes beat {{ 0%, 100% {{ stroke-opacity: 0.45; }} 50% {{ stroke-opacity: 1; }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>
+  <rect width="1000" height="486" rx="22" fill="url(#bg)"/>
+  <rect width="1000" height="486" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="998" height="484" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.6"/>
+
+  <text x="34" y="42" fill="#fda4af" font-size="11.5" font-weight="800" letter-spacing="2.4">FORENSIC FAILURE POST-MORTEMS · SYSTEMS ANTI-PATTERNS → HARDENED INVARIANTS</text>
+  <text x="34" y="72" fill="#ffffff" font-size="23" font-weight="900">Why AV Fleets Fail in the Real World &amp; the 10 Non-Negotiable Rules</text>
+
+  <!-- LEFT PANEL: Historic & Methodological Post-Mortems -->
+  <rect x="28" y="94" width="464" height="366" rx="16" fill="#0d1527" stroke="#3c2638"/>
+  <text x="46" y="120" fill="#fda4af" font-size="11.8" font-weight="800" letter-spacing="1.8">REAL-WORLD CRASHES &amp; BENCHMARK TRAPS</text>
+
+  <rect x="44" y="134" width="432" height="72" rx="11" fill="#2b121c" stroke="#ef4444" stroke-width="1.5" class="beat"/>
+  <text x="58" y="155" fill="#fecdd3" font-size="12.5" font-weight="800">1. Uber ATG Tempe (2018 · NTSB/HAR-19/03)</text>
+  <text x="58" y="174" class="s">Class flicker reset tracking history (5.6 s → impact); braking</text>
+  <text x="58" y="191" class="s">suppressed until 1.3 s; Volvo FCW/AEB disabled; no DMS.</text>
+
+  <rect x="44" y="216" width="432" height="72" rx="11" fill="#2b121c" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="58" y="237" fill="#fecdd3" font-size="12.5" font-weight="800">2. Cruise SF Dragging (2023 · arXiv:2406.05281)</text>
+  <text x="58" y="256" class="s">Accelerated past VRU conflict; unverified MRC pullover dragged</text>
+  <text x="58" y="273" class="s">pedestrian 20 ft (7.7 mph) + non-disclosure → $2M fines &amp; recall.</text>
+
+  <rect x="44" y="298" width="432" height="68" rx="11" fill="#2a1d10" stroke="#f5b041" stroke-width="1.4"/>
+  <text x="58" y="319" fill="#fde68a" font-size="12.5" font-weight="800">3. Tesla Autopilot (2016 / 2018 · SOTIF Misuse)</text>
+  <text x="58" y="338" class="s">High-reliability L2 induces human supervision collapse when</text>
+  <text x="58" y="355" class="s">ODD boundaries are oversold &amp; attention monitoring is weak.</text>
+
+  <rect x="44" y="376" width="432" height="70" rx="11" fill="#1b1534" stroke="#a24bf5" stroke-width="1.4"/>
+  <text x="58" y="397" fill="#d8b4fe" font-size="12.5" font-weight="800">4. Methodological Traps (AD-MLP · Copycat · L2)</text>
+  <text x="58" y="416" class="s">Blind ego MLP matches E2E on open-loop L2; causal confusion;</text>
+  <text x="58" y="433" class="s">mode averaging; VLA mismatch; PTP sync &amp; native ABI rot.</text>
+
+  <!-- RIGHT PANEL: 10 Non-Negotiable Engineering Invariants -->
+  <rect x="508" y="94" width="464" height="366" rx="16" fill="#0d1527" stroke="#1e4d40"/>
+  <text x="526" y="120" fill="#6ee7b7" font-size="11.8" font-weight="800" letter-spacing="1.8">10 NON-NEGOTIABLE AGENT INVARIANTS (BLOCKING)</text>
+
+  <rect x="524" y="134" width="432" height="114" rx="11" fill="#0d2922" stroke="#34d399" stroke-width="1.5"/>
+  <text x="538" y="154" fill="#6ee7b7" font-size="11.5" font-weight="800">RUNTIME &amp; POST-COLLISION SAFETY (INV 1–4)</text>
+  <text x="538" y="173" class="s">1. Decouple kinematic track persistence from semantic labels.</text>
+  <text x="538" y="191" class="s">2. Keep HW-isolated safety monitors (panda C / ASIL-D AEB).</text>
+  <text x="538" y="209" class="s">3. Gate post-crash MRC on 360° clearance + wheel-slip check.</text>
+  <text x="538" y="227" class="s">4. Enforce defensive VRU margins at adjacent-lane conflicts.</text>
+
+  <rect x="524" y="258" width="432" height="90" rx="11" fill="#102234" stroke="#5ee0d6" stroke-width="1.5"/>
+  <text x="538" y="278" fill="#7ff0e3" font-size="11.5" font-weight="800">GEOMETRY, SYNC &amp; CLOSED-LOOP GATES (INV 5–7)</text>
+  <text x="538" y="297" class="s">5. Use Lie manifolds SO(3)/SE(3) — zero Euclidean angle adds.</text>
+  <text x="538" y="315" class="s">6. Audit PTP timestamps, deskewing &amp; 6- vs. 9-axis IMU first.</text>
+  <text x="538" y="333" class="s">7. Reject open-loop L2; gate on Bench2Drive / NAVSIM / Waymax.</text>
+
+  <rect x="524" y="358" width="432" height="88" rx="11" fill="#151936" stroke="#a24bf5" stroke-width="1.5"/>
+  <text x="538" y="378" fill="#d8b4fe" font-size="11.5" font-weight="800">MULTI-MODAL AI, CADENCE &amp; SPIs (INV 8–10)</text>
+  <text x="538" y="397" class="s">8. Fight mode averaging via dropout, diffusion/flow &amp; RL/DPO.</text>
+  <text x="538" y="415" class="s">9. Separate slow VLA reasoning from fast control + RSS shield.</text>
+  <text x="538" y="433" class="s">10. Bind ISO/SOTIF/UL4600 claims to live SPIs &amp; full disclosure.</text>
+</svg>"""
+
+
 def main() -> None:
-    print("Generating 9 educational track & full-stack SVGs...")
+    print("Generating 11 educational track, full-stack & mastery SVGs...")
     write_svg(MEDIA_TRACKS / "track-racing-apex.svg", make_track_racing_apex())
     write_svg(MEDIA_TRACKS / "track-offroad-terrain.svg", make_track_offroad_terrain())
     write_svg(MEDIA_TRACKS / "track-hardware-usb3.svg", make_track_hardware_usb3())
@@ -742,7 +907,9 @@ def main() -> None:
     write_svg(MEDIA_TRACKS / "track-svg-design-system.svg", make_track_svg_design_system())
     write_svg(MEDIA_TRACKS / "track-8layer-fullstack.svg", make_track_8layer_fullstack())
     write_svg(MEDIA_CHARTS / "chart-middleware-and-licenses.svg", make_middleware_and_licenses())
-    print("All 9 track & full-stack SVGs generated and XML-validated!")
+    write_svg(MEDIA_TRACKS / "track-40yr-evolution-and-vmodel.svg", make_track_40yr_evolution_and_vmodel())
+    write_svg(MEDIA_CHARTS / "chart-postmortem-invariants.svg", make_chart_postmortem_invariants())
+    print("All 11 track, full-stack & mastery SVGs generated and XML-validated!")
 
 
 if __name__ == "__main__":

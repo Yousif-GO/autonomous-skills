@@ -232,7 +232,7 @@ def make_pillars() -> str:
 def make_stats() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-labelledby="title desc">
   <title id="title">Autonomous Skills at a glance</title>
-  <desc id="desc">17 modular skills, 11 reference manuals, 96 curated GitHub repos, and 65 verified 2024-2026 arXiv papers across full-stack, street, racing, and off-road autonomy.</desc>
+  <desc id="desc">20 modular skills, 12 reference manuals, 127 curated GitHub repos, and 81 canonical + 2024-2026 arXiv papers across 8 autonomous driving tracks.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#140f2a"/><stop offset="1" stop-color="#0a2027"/>
@@ -254,22 +254,22 @@ def make_stats() -> str:
   <rect x="1" y="1" width="998" height="118" rx="20" fill="url(#bg)" stroke="url(#brand)" stroke-opacity="0.45"/>
   <path d="M250 24V96M500 24V96M750 24V96" stroke="#ffffff" stroke-opacity="0.08"/>
   <g transform="translate(34 0)">
-    <text x="0" y="60" class="v">17<tspan class="u" dx="6">skills</tspan></text>
-    <text x="0" y="84" class="l">MODULAR WORKFLOWS</text>
+    <text x="0" y="60" class="v">20<tspan class="u" dx="6">skills</tspan></text>
+    <text x="0" y="84" class="l">8 LEARNING TRACKS</text>
     <rect class="bar" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(284 0)">
-    <text x="0" y="60" class="v">11<tspan class="u" dx="6">manuals</tspan></text>
-    <text x="0" y="84" class="l">2024–2026 FIELD DOCS</text>
+    <text x="0" y="60" class="v">12<tspan class="u" dx="6">manuals</tspan></text>
+    <text x="0" y="84" class="l">1985–2026 FIELD DOCS</text>
     <rect class="bar b2" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(534 0)">
-    <text x="0" y="60" class="v">96<tspan class="u" dx="6">repos</tspan></text>
+    <text x="0" y="60" class="v">127<tspan class="u" dx="6">repos</tspan></text>
     <text x="0" y="84" class="l">OPEN CODEBASES</text>
     <rect class="bar b3" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
   <g transform="translate(784 0)">
-    <text x="0" y="60" class="v">65<tspan class="u" dx="6">papers</tspan></text>
+    <text x="0" y="60" class="v">81<tspan class="u" dx="6">papers</tspan></text>
     <text x="0" y="84" class="l">ARXIV + 33 HF HUBS</text>
     <rect class="bar b4" x="0" y="96" width="176" height="3" rx="1.5" fill="url(#brand)"/>
   </g>
@@ -998,8 +998,8 @@ def main() -> None:
     write_svg(MEDIA_README / "footer.svg", make_footer())
     write_svg(MEDIA_README / "section-01-architecture.svg", make_section("01", "Domains &amp; Architectures", "On-road dual-loop, 250+ km/h racing, and degraded off-road stacks", "#a24bf5", 422))
     write_svg(MEDIA_README / "section-02-benchmarks.svg", make_section("02", "Benchmarks &amp; Physics", "Compute limits, VLA latency reality, and outdoor perception", "#5ee0d6", 398))
-    write_svg(MEDIA_README / "section-03-safety.svg", make_section("03", "Safety &amp; Training", "Mandatory 4-gate validation, NR-RFT, and 2024–2026 research pack", "#34d399", 336))
-    write_svg(MEDIA_README / "section-04-catalog.svg", make_section("04", "Skill Catalog", "17 progressive-disclosure skills across 7 tracks", "#60a5fa", 254))
+    write_svg(MEDIA_README / "section-03-safety.svg", make_section("03", "Safety &amp; Forensics", "ISO 26262 / SOTIF / UL 4600, 4-gate drills &amp; 10 invariants", "#34d399", 362))
+    write_svg(MEDIA_README / "section-04-catalog.svg", make_section("04", "Skill Catalog", "20 progressive-disclosure skills across 8 tracks", "#60a5fa", 254))
     write_svg(MEDIA_README / "section-05-quickstart.svg", make_section("05", "30-Second Setup", "Install once for Google Antigravity, Claude Code, or Gemini CLI", "#f472b6", 292))
 
     write_svg(MEDIA_CHARTS / "arch-dual-loop-comma4.svg", make_dual_loop_arch())

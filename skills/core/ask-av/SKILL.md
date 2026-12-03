@@ -28,6 +28,7 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 | High-speed (200–300+ km/h) or scaled (F1TENTH/FSD/Drone) autonomous racing | **Motorsport & Edge Racing** | `autonomous-racing-perception`, `offline-racing-rl-and-sim`, `university-av-stacks` |
 | Unstructured off-road (ag, mining, construction, forestry, defense, DARPA RACER, BARN, GOOSE) | **Off-Road & Field Autonomy** | `offroad-perception-and-traversability`, `offroad-control-commercial-and-competitions`, `university-av-stacks` |
 | Designing a complete 8-layer L2++→L4 stack (Autoware 2.0, Apollo 11, zero-copy IPC, 3DGS sim, data flywheel, license audit) | **Full-Stack E2E Systems** | `e2e-stack-blueprint`, `sim-and-data-flywheel`, `av-architecture-review` |
+| Deriving/choosing AV math, Lie/ESKF/SLAM/BEV/MPC/RL algorithms, ISO 26262/SOTIF/UL 4600 safety cases, or auditing against crash post-mortems & 10 invariants | **Foundations, Safety Cases & Forensics** | `av-math-and-algorithms`, `av-safety-standards-and-vmodel`, `av-failure-postmortems-and-invariants` |
 | Creating or updating animated GitHub SVG docs, diagrams, charts, or READMEs | **Animated Visual Docs** | `av-svg-docs` |
 
 ## 2. Skill Directory Map
@@ -55,6 +56,10 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 - **Full-Stack E2E Architecture, Middleware & Data Flywheel:**
   - `skills/full-stack-architecture/e2e-stack-blueprint/SKILL.md` — Autoware 2.0 Generator–Selector, Apollo 11.0, CARMA3, ROS 2 Jazzy/Lyrical, `Zenoh`/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, edge runtimes, DBW & 3-Layer Commercial License Audit.
   - `skills/full-stack-architecture/sim-and-data-flywheel/SKILL.md` — CARLA 0.10.0 UE5, `tier4/AWSIM`, Isaac Sim/Lab, `AlpaSim+NuRec`, `Cosmos 3`, `HUGSIM`, retired-sim guardrails, and `MCAP`/`Lichtblick`/`Rerun`/`CVAT`/`Potato`/`FiftyOne` data flywheel.
+- **Foundations, Mathematics, Safety Standards & Failure Forensics:**
+  - `skills/foundations-and-forensics/av-math-and-algorithms/SKILL.md` — Standardized `Input → Process → Output → Example → Production Usage` matrix across Lie theory, ESKF/IESKF, GTSAM/Ceres/OSQP/`acados`, SGM/`ORB-SLAM3`/`Patchwork++`/`FAST-LIO2`, `CenterPoint`/`BEVFormer`/`BEVFusion`/`MapTR`/`ByteTrack`, `VectorNet`/`QCNet`, Hybrid A\*/Frenet/EM Planner/CILQR/Stanley, `UniAD`/`DiffusionDrive`/`OmniRe`/`RAF-VLA`, and DAgger/MaxEnt IRL/DPO/GRPO/RAD.
+  - `skills/foundations-and-forensics/av-safety-standards-and-vmodel/SKILL.md` — 40-year evolution (1985–2026), PTP/AVB time sync, Autoware/Apollo/openpilot safety boundaries, V-Model (MIL→SIL→PIL→HIL→VIL + Shadow Data Engine), and interlocking `ISO 26262` / `ISO 21448 SOTIF` / `ISO 34503 ODD` / `ANSI/UL 4600` / `RSS`.
+  - `skills/foundations-and-forensics/av-failure-postmortems-and-invariants/SKILL.md` — Uber ATG (2018), Cruise SF (2023), Tesla Autopilot (2016/2018) crash post-mortems, 5 methodological anti-patterns (`AD-MLP`, causal confusion, L2 mode averaging, VLA mismatch, ABI rot), and the **10 Non-Negotiable Engineering Invariants**.
 
 ## 3. Master Reference
 
