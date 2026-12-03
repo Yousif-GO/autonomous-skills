@@ -1,7 +1,7 @@
 {
   "name": "autonomous-skills",
-  "version": "1.3.0",
-  "description": "Autonomous vehicle engineering skills for Antigravity and Claude Code: comma four, Jetson Orin NX 16GB, openpilot/MADS, frontier VLAs/WAMs, TUM Frenetix, PoliMi ActThinkAbstain, industry patterns, NR-RFT training, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/VAMOS/MAT, CVaR-MPPI, Bekker terramechanics, DARPA RACER/BARN, mining/ag/construction), and 4-gate ISO 11270 safety validation.",
+  "version": "1.4.0",
+  "description": "Full-spectrum autonomous vehicle engineering skills for Antigravity and Claude Code: 8-layer E2E full-stack architecture (Autoware 2.0, Apollo 11.0, openpilot, Zenoh, iceoryx2, dora-rs, GLIM, acados, ad-rss-lib, CARLA UE5, AlpaSim+NuRec, MCAP/Rerun/FiftyOne, 3-layer license audit), edge ADAS (comma four, Jetson Orin NX), frontier VLAs/WAMs, autonomous racing (IAC/A2RL/FSD/RoboRacer), off-road autonomy (4D radar, GOOSE, PIVOT/MAT, CVaR-MPPI, Chrono), animated SVG docs, and 4-gate ISO 11270 safety validation.",
   "author": {
     "name": "Yousif-GO",
     "url": "https://github.com/Yousif-GO"
@@ -36,6 +36,8 @@
     "./skills/racing/autonomous-racing-perception",
     "./skills/racing/offline-racing-rl-and-sim",
     "./skills/offroad/offroad-perception-and-traversability",
-    "./skills/offroad/offroad-control-commercial-and-competitions"
+    "./skills/offroad/offroad-control-commercial-and-competitions",
+    "./skills/full-stack-architecture/e2e-stack-blueprint",
+    "./skills/full-stack-architecture/sim-and-data-flywheel"
   ]
 }

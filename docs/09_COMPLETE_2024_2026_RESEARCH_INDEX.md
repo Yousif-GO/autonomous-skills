@@ -6,7 +6,7 @@
 
 > **Navigation:** [📚 All Manuals](./README.md) · [🧭 Skills Map](../skills/README.md) · [🏠 Repo Home](../README.md)
 
-A curated, verified **3-year (2024–2026)** primary-source index spanning **65+ open-source GitHub repositories**, **55+ landmark arXiv research papers**, and **31+ Hugging Face models & datasets** across **On-Road / Edge ADAS & Robotaxis**, **Autonomous Racing**, and **Off-Road & Field Robotics**.
+A curated, verified **3-year (2024–2026)** primary-source index spanning **96 open-source GitHub repositories**, **65 landmark arXiv research papers**, and **33 Hugging Face models & datasets** across **Full-Stack Middleware/Sim/Data Flywheel**, **On-Road / Edge ADAS & Robotaxis**, **Autonomous Racing**, and **Off-Road & Field Robotics**.
 
 > **Automated Offline Archiver:** Pull any subset (or all) of these repos, PDFs, and Hugging Face metadata cards locally with:
 > ```bash
@@ -16,7 +16,7 @@ A curated, verified **3-year (2024–2026)** primary-source index spanning **65+
 
 ---
 
-## 1. Open-Source GitHub Repositories (65+ Projects Across All Domains)
+## 1. Open-Source GitHub Repositories (96 Projects Across All Domains)
 
 ### A. On-Road Openpilot, Edge Compute & Full-Stack AD Platforms
 | Repository | Organization | Focus & License |
@@ -109,6 +109,34 @@ A curated, verified **3-year (2024–2026)** primary-source index spanning **65+
 | [`konyul/STONE`](https://github.com/konyul/STONE) | ICRA 2026 | 6-cam + 128-ch LiDAR + **3× 4D radar** off-road 3D voxel traversability |
 | [`vincentweikey/LiDARDustX`](https://github.com/vincentweikey/LiDARDustX) | ICRA 2025 | 30k-frame dusty open-pit mine LiDAR benchmark (Dust, Noise, Rainwater, Ruts labels) |
 | [`DeSCI-aca/AutoMine-Nav`](https://github.com/DeSCI-aca/AutoMine-Nav) | Research | Multi-vehicle open-pit mining localization & navigation benchmark |
+
+### F. Full-Stack Middleware, Zero-Copy IPC, SLAM, Control, Simulators & Data Flywheel (24 Core Projects)
+| Repository | Organization | Focus & License |
+|---|---|---|
+| [`eclipse-iceoryx/iceoryx2`](https://github.com/eclipse-iceoryx/iceoryx2) | Eclipse Foundation | Rust thread-less true zero-copy shared-memory IPC (sub-µs for >4 GB/s cameras) — Apache-2.0 / MIT |
+| [`eclipse-zenoh/zenoh`](https://github.com/eclipse-zenoh/zenoh) | Eclipse / ZettaScale | Pub/sub + query middleware replacing DDS multicast over Wi-Fi/VPN/multi-AV — EPL-2.0 / Apache-2.0 |
+| [`dora-rs/dora`](https://github.com/dora-rs/dora) | dora-rs | v1.0 Rust/Python AI dataflow DAGs with zero-copy Apache Arrow & CUDA IPC — **Apache-2.0** |
+| [`eclipse-ecal/ecal`](https://github.com/eclipse-ecal/ecal) | Eclipse Foundation | High-performance C++ automotive pub/sub middleware — Apache-2.0 |
+| [`koide3/glim`](https://github.com/koide3/glim) | Kenji Koide | v1.2.2 GPU-accelerated sensor-agnostic multi-scan factor-graph SLAM — **MIT** |
+| [`hku-mars/FAST_LIO`](https://github.com/hku-mars/FAST_LIO) | HKU MaRS | >100 Hz tightly coupled LiDAR-Inertial odometry (ikd-Tree) — GPL-2.0 (verify fork terms) |
+| [`fzi-forschungszentrum-informatik/Lanelet2`](https://github.com/fzi-forschungszentrum-informatik/Lanelet2) | FZI / KIT | Canonical C++14/Python HD semantic vector map library (Autoware native) — **BSD-3-Clause** |
+| [`BehaviorTree/BehaviorTree.CPP`](https://github.com/BehaviorTree/BehaviorTree.CPP) | Davide Faconti | v4.9 reactive C++17 Behavior Tree execution engine — **MIT** |
+| [`acados/acados`](https://github.com/acados/acados) | Univ. of Freiburg | Real-time embedded nonlinear MPC compiler (BLASFEO/HPIPM/OSQP + `leap-c`) — **BSD-2-Clause** |
+| [`intel/ad-rss-lib`](https://github.com/intel/ad-rss-lib) | Intel | v5.x Mobileye Responsibility-Sensitive Safety (RSS) Doer-Checker — **LGPL-2.1** |
+| [`carla-simulator/carla`](https://github.com/carla-simulator/carla) | CARLA | 0.10.0+ Unreal Engine 5.5 simulator (Nanite/Lumen/Chaos, native `--ros2`) — **MIT** |
+| [`tier4/AWSIM`](https://github.com/tier4/AWSIM) | TIER IV | Official Unity HDRP digital twin for Autoware (replaces archived `AWSIM-Labs`) — Apache-2.0 |
+| [`isaac-sim/IsaacSim`](https://github.com/isaac-sim/IsaacSim) | NVIDIA | Open-sourced v5+/6.x OpenUSD PhysX/Newton simulator with NuRec 3DGS — Apache-2.0 repo |
+| [`isaac-sim/IsaacLab`](https://github.com/isaac-sim/IsaacLab) | NVIDIA | v2.2+ massively parallel policy training & eval atop Isaac Sim — **BSD-3-Clause** |
+| [`eclipse-sumo/sumo`](https://github.com/eclipse-sumo/sumo) | Eclipse Foundation | v1.28.0 city-scale microscopic multi-modal traffic simulator (TraCI/`libsumo`) — EPL-2.0 |
+| [`esmini/esmini`](https://github.com/esmini/esmini) | esmini | C++ ASAM OpenSCENARIO 1.0–1.3 / OpenDRIVE / OSI scenario CI player — **MPL-2.0** |
+| [`metadrive-simulator/metadrive`](https://github.com/metadrive-simulator/metadrive) | MetaDrive | Lightweight RL simulator + ScenarioNet real traffic import & openpilot bridge — **Apache-2.0** |
+| [`waymo-research/waymax`](https://github.com/waymo-research/waymax) | Waymo | JAX-accelerated multi-agent simulator for WOSAC rollouts — Non-Commercial |
+| [`hustvl/DiffusionDrive`](https://github.com/hustvl/DiffusionDrive) | HUST / Horizon | CVPR 2025 Highlight truncated diffusion E2E planner — **MIT code / NC Model Card** |
+| [`FundamentalVision/SparseDrive`](https://github.com/FundamentalVision/SparseDrive) | Horizon / Community | Symmetric sparse perception + parallel motion planner (`V2` Apr 2026) — Apache-2.0 |
+| [`OpenDriveLab/Vista`](https://github.com/OpenDriveLab/Vista) | OpenDriveLab | Open generalizable driving world model — Apache-2.0 |
+| [`rerun-io/rerun`](https://github.com/rerun-io/rerun) | Rerun | v0.44.0 Rust `.rrd` temporal multimodal DB, MCAP import, SQL & MCP agent viewer — **MIT / Apache-2.0** |
+| [`lichtblick-suite/lichtblick`](https://github.com/lichtblick-suite/lichtblick) | Lichtblick / BMW | Open-source community fork of Foxglove Studio for MCAP & ROS 2 playback — **MPL-2.0** |
+| [`voxel51/fiftyone`](https://github.com/voxel51/fiftyone) | Voxel51 | Multimodal dataset curation, failure-mode slicing & 3D LiDAR views (+ Rerun plugin) — **Apache-2.0** |
 
 ---
 

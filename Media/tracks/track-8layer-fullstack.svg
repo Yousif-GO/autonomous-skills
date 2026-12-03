@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="328" viewBox="0 0 1100 328" role="img" aria-labelledby="title desc">
+  <title id="title">8-Layer Open-Source End-to-End Autonomous Driving Stack &amp; Offline Flywheel</title>
+  <desc id="desc">Animated blueprint separating the 7-layer On-Vehicle Real-Time Stack (Autoware 2.0/openpilot, zero-copy iceoryx2/Zenoh over 4 GB/s, E2E/VLA Generator-Selector, GLIM/Lanelet2/acados/ad-rss-lib, TensorRT/ONNX Runtime, DBW safety firmware) from Layer 8, the Offline Multimodal Data and 3DGS Simulation Flywheel (MCAP, Rerun, FiftyOne, CVAT, CARLA UE5, AlpaSim+NuRec, Cosmos 3).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#100c22"/><stop offset="1" stop-color="#071e29"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#5ee0d6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c084fc"/></marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .h { fill: #ffffff; font-size: 13px; font-weight: 800; }
+      .s { fill: #9aa7bf; font-size: 10.5px; }
+      .flow { fill: none; stroke: #5ee0d6; stroke-width: 2.6; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.4s linear infinite; }
+      .flowv { fill: none; stroke: #c084fc; stroke-width: 2.4; stroke-dasharray: 4 20; stroke-linecap: round; animation: flow 2.0s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -44; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1100" height="328" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="328" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="326" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="40" fill="#5ee0d6" font-size="11.5" font-weight="800" letter-spacing="2.4">FULL-STACK E2E BLUEPRINT (LATE 2026) · 8 COMPLEMENTARY LAYERS</text>
+  <text x="34" y="68" fill="#ffffff" font-size="23" font-weight="900">On-Vehicle Real-Time Stack (Layers 1–7) vs. Offline Flywheel (Layer 8)</text>
+
+  <!-- Lane containers -->
+  <rect x="24" y="84" width="1052" height="114" rx="16" fill="#2dd4bf" fill-opacity="0.06" stroke="#5ee0d6" stroke-opacity="0.4"/>
+  <text x="42" y="106" fill="#7ff0e3" font-size="11" font-weight="800" letter-spacing="2">ON-VEHICLE REAL-TIME STACK (10–100 Hz · &gt;4 GB/s ZERO-COPY IPC)</text>
+
+  <rect x="24" y="212" width="1052" height="96" rx="16" fill="#a24bf5" fill-opacity="0.07" stroke="#a24bf5" stroke-opacity="0.4"/>
+  <text x="42" y="234" fill="#d8b4fe" font-size="11" font-weight="800" letter-spacing="2">LAYER 8 · OFFLINE MULTIMODAL DATA &amp; 3DGS SIMULATION FLYWHEEL</text>
+
+  <!-- Wires BEHIND boxes -->
+  <path d="M236 150 H268" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M478 150 H510" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M724 150 H756" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path class="flow" d="M236 150 H752"/>
+
+  <path d="M278 268 H312" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path d="M558 268 H592" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path d="M830 268 H864" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path class="flowv" d="M278 268 H860"/>
+
+  <!-- Flywheel vertical feedback loop arrows -->
+  <path d="M976 184 V238" stroke="#533d7a" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahv)"/>
+  <path d="M138 242 V188" stroke="#256e54" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/>
+
+  <!-- Row 1: Layers 1-7 -->
+  <rect x="40" y="118" width="196" height="66" rx="12" fill="#121b30" stroke="#5ee0d6" stroke-opacity="0.5"/>
+  <text x="138" y="140" text-anchor="middle" class="h">L1 &amp; L4 · OS + Zero-Copy</text>
+  <text x="138" y="158" text-anchor="middle" class="s">Autoware 2.0 · ROS 2 Jazzy/Lyrical</text>
+  <text x="138" y="173" text-anchor="middle" fill="#5ee0d6" font-size="10" font-weight="700">iceoryx2 · Zenoh · dora-rs</text>
+
+  <rect x="272" y="118" width="206" height="66" rx="12" fill="#181436" stroke="#a24bf5" stroke-opacity="0.6"/>
+  <text x="375" y="140" text-anchor="middle" class="h">L2 &amp; L6 · E2E / VLA Policy</text>
+  <text x="375" y="158" text-anchor="middle" class="s">AutoE2E · Meteor · Alpamayo 2</text>
+  <text x="375" y="173" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="700">TensorRT 10.8 · ONNX RT 1.22</text>
+
+  <rect x="514" y="118" width="210" height="66" rx="12" fill="#102234" stroke="#60a5fa" stroke-opacity="0.6"/>
+  <text x="619" y="140" text-anchor="middle" class="h">L5 · SLAM, NMPC &amp; RSS</text>
+  <text x="619" y="158" text-anchor="middle" class="s">GLIM (MIT) · Lanelet2 · acados</text>
+  <text x="619" y="173" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700">ad-rss-lib · CommonRoad · BT</text>
+
+  <rect x="760" y="118" width="298" height="66" rx="12" fill="#0d2922" stroke="#34d399" stroke-width="1.8"/>
+  <text x="909" y="140" text-anchor="middle" class="h">L7 · DBW &amp; Hardware Safety</text>
+  <text x="909" y="158" text-anchor="middle" fill="#bbf7d0" font-size="10.5">opendbc/panda (ISO 26262 C) · SocketCAN</text>
+  <text x="909" y="173" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">Autoware MRM · Redundancy Switcher</text>
+
+  <!-- Row 2: Layer 8 Flywheel -->
+  <rect x="40" y="242" width="238" height="52" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.45"/>
+  <text x="159" y="264" text-anchor="middle" class="h">1. Log &amp; Replay (MCAP)</text>
+  <text x="159" y="281" text-anchor="middle" class="s">Lichtblick · Rerun v0.44 · PlotJuggler</text>
+
+  <rect x="316" y="242" width="242" height="52" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.45"/>
+  <text x="437" y="264" text-anchor="middle" class="h">2. Mine &amp; Annotate</text>
+  <text x="437" y="281" text-anchor="middle" class="s">FiftyOne · CVAT · Potato · Label Studio</text>
+
+  <rect x="596" y="242" width="234" height="52" rx="12" fill="#14182e" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="713" y="264" text-anchor="middle" class="h">3. Physics &amp; 3DGS Sim</text>
+  <text x="713" y="281" text-anchor="middle" class="s">CARLA UE5 · AWSIM · AlpaSim+NuRec</text>
+
+  <rect x="868" y="242" width="190" height="52" rx="12" fill="#12242c" stroke="#5ee0d6" stroke-opacity="0.55"/>
+  <text x="963" y="264" text-anchor="middle" class="h">4. Closed-Loop CI</text>
+  <text x="963" y="281" text-anchor="middle" class="s">NAVSIM v2 · Bench2Drive · HUGSIM</text>
+</svg>

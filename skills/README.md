@@ -6,7 +6,7 @@
 
 > **Navigation:** [🏠 Repo Home](../README.md) · [📚 Reference Manuals](../docs/README.md) · [📖 Glossary](../GLOSSARY.md)
 
-Welcome to the **15 modular autonomous driving skills** organized into **6 navigable learning tracks**. Click any track below to jump into its animated guide, mental models, and hands-on skills!
+Welcome to the **17 modular autonomous driving skills** organized into **7 navigable learning tracks**. Click any track below to jump into its animated guide, mental models, and hands-on skills!
 
 ---
 
@@ -20,3 +20,4 @@ Welcome to the **15 modular autonomous driving skills** organized into **6 navig
 | **4. Training, Data & Simulation** | **[Open Training Track →](./training-and-data/README.md)** | `comma4-training-pipeline`, `av-datasets-and-sim` | Fine-tuning local `rlog.zst`, NR-RFT, or CARLA/AlpaSim eval. |
 | **5. Autonomous Racing** | **[Open Racing Track →](./racing/README.md)** | `autonomous-racing-perception`, `offline-racing-rl-and-sim` | High-speed 250–300+ km/h IAC/A2RL, RoboRacer, FSD, or vision RL. |
 | **6. Off-Road & Field Autonomy** | **[Open Off-Road Track →](./offroad/README.md)** | `offroad-perception-and-traversability`, `offroad-control-commercial-and-competitions` | 4D radar, GOOSE/DINOv3, PIVOT/MAT, CVaR-MPPI, BARN/RACER, retrofits. |
+| **7. Full-Stack E2E, Middleware & Data Flywheel** | **[Open Full-Stack Track →](./full-stack-architecture/README.md)** | `e2e-stack-blueprint`, `sim-and-data-flywheel` | Autoware 2.0, Apollo 11.0, `iceoryx2`/`Zenoh`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, CARLA UE5/NuRec, `MCAP`/`Rerun`/`FiftyOne`, 3-layer license audit. |

@@ -27,8 +27,11 @@ description: >-
   radar, thermal IR, DINOv3/SigLIP2/SAM3, PIVOT, VAMOS, MAT, GOOSE 2D/3D
   PTv3+PPT, CVaR-MPPI, Bekker terramechanics, elevation_mapping_cupy, Project
   Chrono, Verti-Bench, DARPA RACER, BARN, mining/ag/construction retrofits),
-  animated GitHub SVG documentation (`av-svg-docs`), and mandatory 4-gate
-  ISO 11270 safety validation.
+  8-layer full-stack E2E architecture (Autoware 2.0, Apollo 11.0, Zenoh,
+  iceoryx2, dora-rs, GLIM, acados, ad-rss-lib, CARLA UE5, AlpaSim+NuRec,
+  MCAP/Lichtblick/Rerun/FiftyOne, 3-layer license audit), animated GitHub SVG
+  documentation (`av-svg-docs`), and mandatory 4-gate ISO 11270 safety
+  validation.
 ---
 
 # Autonomous Skills Collection (`Yousif-GO/autonomous-skills`)
@@ -73,6 +76,11 @@ A pullable collection of autonomous vehicle engineering skills from [Yousif-GO/a
 
 - **[offroad-perception-and-traversability](./repo/skills/offroad/offroad-perception-and-traversability/SKILL.md)** — 76–81 GHz 4D imaging radar, thermal IR, `DINOv3`/`SigLIP2`/`SAM3`, `PIVOT`/`VAMOS`/`MAT`, ICRA 2025/2026 GOOSE 2D/3D (`PTv3+PPT`), and off-road datasets (`ORAD-3D`, `STONE`, `GOOSE-Ex`, `GOOSELoc`, `FoMo`, `LiDARDustX`).
 - **[offroad-control-commercial-and-competitions](./repo/skills/offroad/offroad-control-commercial-and-competitions/SKILL.md)** — `elevation_mapping_cupy` v2.2.0, `CVaR-MPPI` with GP residuals, Bekker pressure-sinkage monitor, `Project Chrono 10.0` / `Verti-Bench`, BARN/DARPA RACER/FRE/IGVC strategies, and commercial retrofit playbooks.
+
+## Full-Stack E2E Architecture, Middleware & Data Flywheel (`./repo/skills/full-stack-architecture/`)
+
+- **[e2e-stack-blueprint](./repo/skills/full-stack-architecture/e2e-stack-blueprint/SKILL.md)** — 8-layer architecture: Autoware 2.0 Generator–Selector, Apollo 11.0, CARMA3, ROS 2 Jazzy/Lyrical, `Zenoh`/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, edge runtimes, DBW CAN & 3-Layer Commercial License Audit.
+- **[sim-and-data-flywheel](./repo/skills/full-stack-architecture/sim-and-data-flywheel/SKILL.md)** — CARLA 0.10.0 UE5, `tier4/AWSIM`, Isaac Sim/Lab, `AlpaSim+NuRec`, `Cosmos 3`, `HUGSIM`, retired-sim guardrails, and `MCAP`/`Lichtblick`/`Rerun`/`CVAT`/`Potato`/`FiftyOne` data flywheel.
 
 ## Updating
 

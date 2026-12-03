@@ -7,3 +7,5 @@ repos/
 papers/
 huggingface/
 .scratch/
+__pycache__/
+*.pyc

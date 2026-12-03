@@ -27,6 +27,7 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 | Offline auto-labeling, NR-RFT intervention mining, or teacher-student distillation | **Workstation Teacher → Edge Student** | `comma4-training-pipeline`, `frontier-ad-models`, `av-datasets-and-sim` |
 | High-speed (200–300+ km/h) or scaled (F1TENTH/FSD/Drone) autonomous racing | **Motorsport & Edge Racing** | `autonomous-racing-perception`, `offline-racing-rl-and-sim`, `university-av-stacks` |
 | Unstructured off-road (ag, mining, construction, forestry, defense, DARPA RACER, BARN, GOOSE) | **Off-Road & Field Autonomy** | `offroad-perception-and-traversability`, `offroad-control-commercial-and-competitions`, `university-av-stacks` |
+| Designing a complete 8-layer L2++→L4 stack (Autoware 2.0, Apollo 11, zero-copy IPC, 3DGS sim, data flywheel, license audit) | **Full-Stack E2E Systems** | `e2e-stack-blueprint`, `sim-and-data-flywheel`, `av-architecture-review` |
 | Creating or updating animated GitHub SVG docs, diagrams, charts, or READMEs | **Animated Visual Docs** | `av-svg-docs` |
 
 ## 2. Skill Directory Map
@@ -51,6 +52,9 @@ Use this skill to route any autonomous vehicle question, design session, or impl
 - **Off-Road & Field Autonomy:**
   - `skills/offroad/offroad-perception-and-traversability/SKILL.md` — 76–81 GHz 4D imaging radar, thermal IR, DINOv3/SigLIP2/SAM3, PIVOT/VAMOS/MAT, GOOSE 2D/3D winning levers (PTv3+PPT), ORAD-3D/STONE/GOOSE-Ex/FoMo/LiDARDustX datasets.
   - `skills/offroad/offroad-control-commercial-and-competitions/SKILL.md` — `elevation_mapping_cupy` v2.2.0, CVaR-MPPI with GP residuals, Bekker pressure-sinkage monitor, Project Chrono 10.0 / Verti-Bench, BARN/DARPA RACER/FRE/IGVC strategies, commercial retrofit playbooks.
+- **Full-Stack E2E Architecture, Middleware & Data Flywheel:**
+  - `skills/full-stack-architecture/e2e-stack-blueprint/SKILL.md` — Autoware 2.0 Generator–Selector, Apollo 11.0, CARMA3, ROS 2 Jazzy/Lyrical, `Zenoh`/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, edge runtimes, DBW & 3-Layer Commercial License Audit.
+  - `skills/full-stack-architecture/sim-and-data-flywheel/SKILL.md` — CARLA 0.10.0 UE5, `tier4/AWSIM`, Isaac Sim/Lab, `AlpaSim+NuRec`, `Cosmos 3`, `HUGSIM`, retired-sim guardrails, and `MCAP`/`Lichtblick`/`Rerun`/`CVAT`/`Potato`/`FiftyOne` data flywheel.
 
 ## 3. Master Reference
 

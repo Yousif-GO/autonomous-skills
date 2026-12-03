@@ -6,7 +6,7 @@
 
 > **Navigation:** [🏠 Repo Home](../README.md) · [🧭 Interactive Skills Map](../skills/README.md) · [📖 Domain Glossary](../GLOSSARY.md)
 
-Every technical claim, hardware constraint, latency measurement, dataset license, and safety gate across all 15 skills is backed by these **10 verified 2024–2026 reference manuals**.
+Every technical claim, hardware constraint, latency measurement, dataset license, and safety gate across all 17 skills is backed by these **11 verified 2024–2026 reference manuals**.
 
 ---
 
@@ -35,4 +35,5 @@ Every technical claim, hardware constraint, latency measurement, dataset license
 | `06` | **[Datasets & Hugging Face Catalog](./06_DATASETS_AND_HF_CATALOG.md)** | 13+ datasets & HF models, sizes, commercial vs. NC licenses, disk-safe selective download commands |
 | `07` | **[Autonomous Racing Research](./07_AUTONOMOUS_RACING_RESEARCH.md)** | IAC/A2RL/F1TENTH/FSD/Drone, TUM SPARK, UNIMORE tkDNN, Sony AI vision RL, TRI drift, Cosmos 3 Nano |
 | `08` | **[Off-Road Autonomous Systems](./08_OFFROAD_AUTONOMOUS_SYSTEMS.md)** | 4D imaging radar, DINOv3/GOOSE 2D/3D, PIVOT/VAMOS/MAT, CVaR-MPPI, Bekker, BARN/RACER, commercial retrofits |
-| `09` | **[Complete 2024–2026 Research Index](./09_COMPLETE_2024_2026_RESEARCH_INDEX.md)** | All **72 GitHub repos**, **65 verified arXiv PDFs**, and **33 Hugging Face models/datasets** across every domain |
+| `09` | **[Complete 2024–2026 Research Index](./09_COMPLETE_2024_2026_RESEARCH_INDEX.md)** | All **96 GitHub repos**, **65 verified arXiv PDFs**, and **33 Hugging Face models/datasets** across every domain |
+| `10` | **[Open-Source 8-Layer E2E Full-Stack Blueprint](./10_E2E_FULL_STACK_BLUEPRINT.md)** | Autoware 2.0, Apollo 11.0, CARMA3, Zenoh/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, CARLA UE5/AlpaSim+NuRec, `MCAP`/`Lichtblick`/`Rerun`/`FiftyOne`, 3 recipes & 3-layer license audit |

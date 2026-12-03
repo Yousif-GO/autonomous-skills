@@ -10,7 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA_TRACKS = ROOT / "Media" / "tracks"
+MEDIA_CHARTS = ROOT / "Media" / "charts"
 MEDIA_TRACKS.mkdir(parents=True, exist_ok=True)
+MEDIA_CHARTS.mkdir(parents=True, exist_ok=True)
 
 FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 
@@ -566,8 +568,171 @@ def make_track_svg_design_system() -> str:
 </svg>"""
 
 
+def make_track_8layer_fullstack() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="328" viewBox="0 0 1100 328" role="img" aria-labelledby="title desc">
+  <title id="title">8-Layer Open-Source End-to-End Autonomous Driving Stack &amp; Offline Flywheel</title>
+  <desc id="desc">Animated blueprint separating the 7-layer On-Vehicle Real-Time Stack (Autoware 2.0/openpilot, zero-copy iceoryx2/Zenoh over 4 GB/s, E2E/VLA Generator-Selector, GLIM/Lanelet2/acados/ad-rss-lib, TensorRT/ONNX Runtime, DBW safety firmware) from Layer 8, the Offline Multimodal Data and 3DGS Simulation Flywheel (MCAP, Rerun, FiftyOne, CVAT, CARLA UE5, AlpaSim+NuRec, Cosmos 3).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#100c22"/><stop offset="1" stop-color="#071e29"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#5ee0d6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ee0d6"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+    <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c084fc"/></marker>
+    <style>
+      text {{ font-family: {FONT}; }}
+      .h {{ fill: #ffffff; font-size: 13px; font-weight: 800; }}
+      .s {{ fill: #9aa7bf; font-size: 10.5px; }}
+      .flow {{ fill: none; stroke: #5ee0d6; stroke-width: 2.6; stroke-dasharray: 4 18; stroke-linecap: round; animation: flow 1.4s linear infinite; }}
+      .flowv {{ fill: none; stroke: #c084fc; stroke-width: 2.4; stroke-dasharray: 4 20; stroke-linecap: round; animation: flow 2.0s linear infinite; }}
+      @keyframes flow {{ to {{ stroke-dashoffset: -44; }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>
+  <rect width="1100" height="328" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="328" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1098" height="326" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <text x="34" y="40" fill="#5ee0d6" font-size="11.5" font-weight="800" letter-spacing="2.4">FULL-STACK E2E BLUEPRINT (LATE 2026) · 8 COMPLEMENTARY LAYERS</text>
+  <text x="34" y="68" fill="#ffffff" font-size="23" font-weight="900">On-Vehicle Real-Time Stack (Layers 1–7) vs. Offline Flywheel (Layer 8)</text>
+
+  <!-- Lane containers -->
+  <rect x="24" y="84" width="1052" height="114" rx="16" fill="#2dd4bf" fill-opacity="0.06" stroke="#5ee0d6" stroke-opacity="0.4"/>
+  <text x="42" y="106" fill="#7ff0e3" font-size="11" font-weight="800" letter-spacing="2">ON-VEHICLE REAL-TIME STACK (10–100 Hz · &gt;4 GB/s ZERO-COPY IPC)</text>
+
+  <rect x="24" y="212" width="1052" height="96" rx="16" fill="#a24bf5" fill-opacity="0.07" stroke="#a24bf5" stroke-opacity="0.4"/>
+  <text x="42" y="234" fill="#d8b4fe" font-size="11" font-weight="800" letter-spacing="2">LAYER 8 · OFFLINE MULTIMODAL DATA &amp; 3DGS SIMULATION FLYWHEEL</text>
+
+  <!-- Wires BEHIND boxes -->
+  <path d="M236 150 H268" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M478 150 H510" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path d="M724 150 H756" stroke="#2d5264" stroke-width="2.2" marker-end="url(#ah)"/>
+  <path class="flow" d="M236 150 H752"/>
+
+  <path d="M278 268 H312" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path d="M558 268 H592" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path d="M830 268 H864" stroke="#533d7a" stroke-width="2" marker-end="url(#ahv)"/>
+  <path class="flowv" d="M278 268 H860"/>
+
+  <!-- Flywheel vertical feedback loop arrows -->
+  <path d="M976 184 V238" stroke="#533d7a" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahv)"/>
+  <path d="M138 242 V188" stroke="#256e54" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/>
+
+  <!-- Row 1: Layers 1-7 -->
+  <rect x="40" y="118" width="196" height="66" rx="12" fill="#121b30" stroke="#5ee0d6" stroke-opacity="0.5"/>
+  <text x="138" y="140" text-anchor="middle" class="h">L1 &amp; L4 · OS + Zero-Copy</text>
+  <text x="138" y="158" text-anchor="middle" class="s">Autoware 2.0 · ROS 2 Jazzy/Lyrical</text>
+  <text x="138" y="173" text-anchor="middle" fill="#5ee0d6" font-size="10" font-weight="700">iceoryx2 · Zenoh · dora-rs</text>
+
+  <rect x="272" y="118" width="206" height="66" rx="12" fill="#181436" stroke="#a24bf5" stroke-opacity="0.6"/>
+  <text x="375" y="140" text-anchor="middle" class="h">L2 &amp; L6 · E2E / VLA Policy</text>
+  <text x="375" y="158" text-anchor="middle" class="s">AutoE2E · Meteor · Alpamayo 2</text>
+  <text x="375" y="173" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="700">TensorRT 10.8 · ONNX RT 1.22</text>
+
+  <rect x="514" y="118" width="210" height="66" rx="12" fill="#102234" stroke="#60a5fa" stroke-opacity="0.6"/>
+  <text x="619" y="140" text-anchor="middle" class="h">L5 · SLAM, NMPC &amp; RSS</text>
+  <text x="619" y="158" text-anchor="middle" class="s">GLIM (MIT) · Lanelet2 · acados</text>
+  <text x="619" y="173" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700">ad-rss-lib · CommonRoad · BT</text>
+
+  <rect x="760" y="118" width="298" height="66" rx="12" fill="#0d2922" stroke="#34d399" stroke-width="1.8"/>
+  <text x="909" y="140" text-anchor="middle" class="h">L7 · DBW &amp; Hardware Safety</text>
+  <text x="909" y="158" text-anchor="middle" fill="#bbf7d0" font-size="10.5">opendbc/panda (ISO 26262 C) · SocketCAN</text>
+  <text x="909" y="173" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="800">Autoware MRM · Redundancy Switcher</text>
+
+  <!-- Row 2: Layer 8 Flywheel -->
+  <rect x="40" y="242" width="238" height="52" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.45"/>
+  <text x="159" y="264" text-anchor="middle" class="h">1. Log &amp; Replay (MCAP)</text>
+  <text x="159" y="281" text-anchor="middle" class="s">Lichtblick · Rerun v0.44 · PlotJuggler</text>
+
+  <rect x="316" y="242" width="242" height="52" rx="12" fill="#14182e" stroke="#a24bf5" stroke-opacity="0.45"/>
+  <text x="437" y="264" text-anchor="middle" class="h">2. Mine &amp; Annotate</text>
+  <text x="437" y="281" text-anchor="middle" class="s">FiftyOne · CVAT · Potato · Label Studio</text>
+
+  <rect x="596" y="242" width="234" height="52" rx="12" fill="#14182e" stroke="#60a5fa" stroke-opacity="0.5"/>
+  <text x="713" y="264" text-anchor="middle" class="h">3. Physics &amp; 3DGS Sim</text>
+  <text x="713" y="281" text-anchor="middle" class="s">CARLA UE5 · AWSIM · AlpaSim+NuRec</text>
+
+  <rect x="868" y="242" width="190" height="52" rx="12" fill="#12242c" stroke="#5ee0d6" stroke-opacity="0.55"/>
+  <text x="963" y="264" text-anchor="middle" class="h">4. Closed-Loop CI</text>
+  <text x="963" y="281" text-anchor="middle" class="s">NAVSIM v2 · Bench2Drive · HUGSIM</text>
+</svg>"""
+
+
+def make_middleware_and_licenses() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="474" viewBox="0 0 1000 474" role="img" aria-labelledby="title desc">
+  <title id="title">Zero-Copy Middleware Matrix &amp; 3-Layer Commercial License Audit Firewall</title>
+  <desc id="desc">Left panel compares zero-copy IPC and middleware options for 4+ GB/s multi-camera streams (iceoryx2, Zenoh, dora-rs, eCAL, Fast DDS). Right panel summarizes the 3-Layer Commercial License Audit Firewall separating permissive MIT/Apache-2.0/BSD-3 code from LGPL dynamic-link libraries and GPL/Non-Commercial weight and dataset traps.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#130e27"/><stop offset="1" stop-color="#081f2a"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a24bf5"/><stop offset="0.5" stop-color="#5ee0d6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+    <style>
+      text {{ font-family: {FONT}; }}
+      .h {{ fill: #ffffff; font-size: 13.5px; font-weight: 800; }}
+      .s {{ fill: #9aa7bf; font-size: 11px; }}
+      .beat {{ animation: beat 3s ease-in-out infinite; }}
+      @keyframes beat {{ 0%, 100% {{ stroke-opacity: 0.45; }} 50% {{ stroke-opacity: 1; }} }}
+      @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    </style>
+  </defs>
+  <rect width="1000" height="474" rx="22" fill="url(#bg)"/>
+  <rect width="1000" height="474" rx="22" fill="url(#grid)"/>
+  <rect x="1" y="1" width="998" height="472" rx="21" fill="none" stroke="url(#brand)" stroke-opacity="0.55" stroke-width="1.6"/>
+
+  <text x="34" y="42" fill="#5ee0d6" font-size="11.5" font-weight="800" letter-spacing="2.4">SYSTEMS ENGINEERING &amp; COMPLIANCE · LATE 2026 PRODUCTION GUARDRAILS</text>
+  <text x="34" y="74" fill="#ffffff" font-size="24" font-weight="900">Zero-Copy Middleware (&gt;4 GB/s) &amp; Commercial License Firewall</text>
+
+  <!-- LEFT PANEL: Middleware & IPC -->
+  <rect x="30" y="96" width="462" height="350" rx="16" fill="#0d1628" stroke="#2c4460"/>
+  <text x="48" y="124" fill="#7ff0e3" font-size="12" font-weight="800" letter-spacing="1.8">MIDDLEWARE &amp; ZERO-COPY IPC</text>
+
+  <rect x="46" y="138" width="430" height="54" rx="10" fill="#102530" stroke="#5ee0d6" class="beat"/>
+  <text x="60" y="160" class="h">Eclipse iceoryx2 (Rust Zero-Copy)</text>
+  <text x="60" y="178" class="s">Sub-µs intra-host shared memory · dozens of GB/s · rmw alpha</text>
+
+  <rect x="46" y="200" width="430" height="54" rx="10" fill="#151936" stroke="#a24bf5" stroke-opacity="0.6"/>
+  <text x="60" y="222" class="h">Zenoh (rmw_zenoh_cpp · Jazzy / Lyrical)</text>
+  <text x="60" y="240" class="s">Replaces DDS multicast over Wi-Fi, VPN, cloud-edge &amp; multi-AV</text>
+
+  <rect x="46" y="262" width="430" height="54" rx="10" fill="#121e33" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="60" y="284" class="h">dora-rs v1.0 (Apache Arrow + CUDA IPC)</text>
+  <text x="60" y="302" class="s">Rust/Python AI dataflow DAGs + Zenoh clustering (Apache-2.0)</text>
+
+  <rect x="46" y="324" width="430" height="52" rx="10" fill="#12192b" stroke="#3b4d6b"/>
+  <text x="60" y="345" class="h">Fast DDS / Cyclone DDS &amp; Eclipse eCAL</text>
+  <text x="60" y="363" class="s">Universal ROS 2 default; watch serialization jitter on 6 raw cams</text>
+
+  <rect x="46" y="384" width="430" height="48" rx="10" fill="#0d2622" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="60" y="404" fill="#6ee7b7" font-size="11.5" font-weight="800">ROS 2 LYRICAL (MAY 2026 · LTS 2031)</text>
+  <text x="60" y="421" class="s">EventsCBGExecutor (−10–15% CPU) · circular --max-bag-files</text>
+
+  <!-- RIGHT PANEL: 3-Layer License Audit Firewall -->
+  <rect x="508" y="96" width="462" height="350" rx="16" fill="#0d1628" stroke="#2c4460"/>
+  <text x="526" y="124" fill="#f472b6" font-size="12" font-weight="800" letter-spacing="1.8">3-LAYER COMMERCIAL LICENSE FIREWALL</text>
+
+  <!-- Green Permissive Zone -->
+  <rect x="524" y="138" width="430" height="84" rx="12" fill="#0d2922" stroke="#34d399" stroke-width="1.6"/>
+  <text x="540" y="161" fill="#6ee7b7" font-size="12" font-weight="800">SAFE · PERMISSIVE COMMERCIAL CORE (MIT / APACHE / BSD)</text>
+  <text x="540" y="182" class="s" style="fill:#cbd5e1">Autoware 2.0 · Apollo · openpilot · GLIM · Lanelet2 · CommonRoad</text>
+  <text x="540" y="200" class="s" style="fill:#cbd5e1">Qwen-Drive-1.0 · Open3D · Rerun · CVAT · Xtreme1 · MCAP · ONNX RT</text>
+
+  <!-- Amber LGPL Zone -->
+  <rect x="524" y="234" width="430" height="82" rx="12" fill="#2a1d10" stroke="#f5b041" stroke-width="1.6"/>
+  <text x="540" y="257" fill="#fde68a" font-size="12" font-weight="800">CAUTION · DYNAMIC LINKING / RESTRICTED CLAUSES</text>
+  <text x="540" y="278" class="s" style="fill:#e2e8f0">LGPL-2.1: ad-rss-lib, CasADi (dynamic link; watch OSQP 0.5/0.6 ABI)</text>
+  <text x="540" y="296" class="s" style="fill:#e2e8f0">PhysicalAI-AV: internal AV dev OK; no redistribution / Sec. 3 terms</text>
+
+  <!-- Red GPL / Non-Commercial Trap Zone -->
+  <rect x="524" y="328" width="430" height="104" rx="12" fill="#2b121c" stroke="#ef4444" stroke-width="1.8" class="beat"/>
+  <text x="540" y="351" fill="#fda4af" font-size="12" font-weight="800">BLOCKING · GPL COPYLEFT &amp; NON-COMMERCIAL TRAPS</text>
+  <text x="540" y="372" class="s" style="fill:#fecdd3">GPL Copyleft: ORB-SLAM3 (GPLv3), FAST-LIVO2 (GPLv2), SUSTechPOINTS</text>
+  <text x="540" y="391" class="s" style="fill:#fecdd3">NC Weights: DiffusionDrive (Model Card), Alpamayo 1, AutoE2E ckpts</text>
+  <text x="540" y="410" class="s" style="fill:#fecdd3">NC Data: nuScenes, Waymo Open, Argoverse 2 (research only!)</text>
+</svg>"""
+
+
 def main() -> None:
-    print("Generating 7 educational track & concept SVGs...")
+    print("Generating 9 educational track & full-stack SVGs...")
     write_svg(MEDIA_TRACKS / "track-racing-apex.svg", make_track_racing_apex())
     write_svg(MEDIA_TRACKS / "track-offroad-terrain.svg", make_track_offroad_terrain())
     write_svg(MEDIA_TRACKS / "track-hardware-usb3.svg", make_track_hardware_usb3())
@@ -575,7 +740,9 @@ def main() -> None:
     write_svg(MEDIA_TRACKS / "track-research-ecosystem.svg", make_track_research_ecosystem())
     write_svg(MEDIA_TRACKS / "track-core-navigator.svg", make_track_core_navigator())
     write_svg(MEDIA_TRACKS / "track-svg-design-system.svg", make_track_svg_design_system())
-    print("All 7 track SVGs generated and XML-validated!")
+    write_svg(MEDIA_TRACKS / "track-8layer-fullstack.svg", make_track_8layer_fullstack())
+    write_svg(MEDIA_CHARTS / "chart-middleware-and-licenses.svg", make_middleware_and_licenses())
+    print("All 9 track & full-stack SVGs generated and XML-validated!")
 
 
 if __name__ == "__main__":

@@ -2,15 +2,16 @@
 """
 Download the comprehensive 2024-2026 Autonomous Driving Research Pack across ALL
 domains covered by Yousif-GO/autonomous-skills:
-  - 65+ open-source GitHub repositories (shallow --depth 1)
-  - 55+ verified 2024-2026 arXiv research paper PDFs
-  - 31+ Hugging Face model & dataset metadata cards (README + API JSON; no TB binary bloat)
+  - 96 open-source GitHub repositories (shallow --depth 1)
+  - 65 verified 2024-2026 arXiv research paper PDFs
+  - 33 Hugging Face model & dataset metadata cards (README + API JSON; no TB binary bloat)
 
 Usage:
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain racing
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain offroad
   AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain street
+  AD_WORKSPACE=/path/to/ad-workspace python3 scripts/download_ad_research_pack.py --domain fullstack
 """
 
 import argparse
@@ -85,6 +86,32 @@ GITHUB_REPOS = {
         ("racing/assetto_corsa_gym", "https://github.com/dasGringuen/assetto_corsa_gym.git"),
         ("racing/AWSIM-Labs-with-prediction", "https://github.com/tier4/AWSIM-Labs-with-prediction.git"),
         ("racing/AutoDRIVE-F1TENTH-Sim-Racing", "https://github.com/Tinker-Twins/AutoDRIVE-F1TENTH-Sim-Racing.git"),
+    ],
+    "fullstack": [
+        ("fullstack/iceoryx2", "https://github.com/eclipse-iceoryx/iceoryx2.git"),
+        ("fullstack/zenoh", "https://github.com/eclipse-zenoh/zenoh.git"),
+        ("fullstack/dora", "https://github.com/dora-rs/dora.git"),
+        ("fullstack/ecal", "https://github.com/eclipse-ecal/ecal.git"),
+        ("fullstack/glim", "https://github.com/koide3/glim.git"),
+        ("fullstack/FAST_LIO", "https://github.com/hku-mars/FAST_LIO.git"),
+        ("fullstack/Lanelet2", "https://github.com/fzi-forschungszentrum-informatik/Lanelet2.git"),
+        ("fullstack/BehaviorTree.CPP", "https://github.com/BehaviorTree/BehaviorTree.CPP.git"),
+        ("fullstack/acados", "https://github.com/acados/acados.git"),
+        ("fullstack/ad-rss-lib", "https://github.com/intel/ad-rss-lib.git"),
+        ("fullstack/carla", "https://github.com/carla-simulator/carla.git"),
+        ("fullstack/AWSIM", "https://github.com/tier4/AWSIM.git"),
+        ("fullstack/IsaacSim", "https://github.com/isaac-sim/IsaacSim.git"),
+        ("fullstack/IsaacLab", "https://github.com/isaac-sim/IsaacLab.git"),
+        ("fullstack/sumo", "https://github.com/eclipse-sumo/sumo.git"),
+        ("fullstack/esmini", "https://github.com/esmini/esmini.git"),
+        ("fullstack/metadrive", "https://github.com/metadrive-simulator/metadrive.git"),
+        ("fullstack/waymax", "https://github.com/waymo-research/waymax.git"),
+        ("fullstack/DiffusionDrive", "https://github.com/hustvl/DiffusionDrive.git"),
+        ("fullstack/SparseDrive", "https://github.com/FundamentalVision/SparseDrive.git"),
+        ("fullstack/Vista", "https://github.com/OpenDriveLab/Vista.git"),
+        ("fullstack/rerun", "https://github.com/rerun-io/rerun.git"),
+        ("fullstack/lichtblick", "https://github.com/lichtblick-suite/lichtblick.git"),
+        ("fullstack/fiftyone", "https://github.com/voxel51/fiftyone.git"),
     ],
     "offroad": [
         ("offroad/elevation_mapping_cupy", "https://github.com/leggedrobotics/elevation_mapping_cupy.git"),
@@ -286,17 +313,17 @@ def fetch_hf_metadata(kind: str, repo_id: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download 2024-2026 Autonomous Driving Research Pack")
-    parser.add_argument("--domain", choices=["all", "street", "racing", "offroad"], default="all")
+    parser.add_argument("--domain", choices=["all", "street", "racing", "offroad", "fullstack"], default="all")
     parser.add_argument("--skip-repos", action="store_true")
     parser.add_argument("--skip-papers", action="store_true")
     parser.add_argument("--skip-hf", action="store_true")
     args = parser.parse_args()
 
-    domains = ["street", "racing", "offroad"] if args.domain == "all" else [args.domain]
+    domains = ["street", "racing", "offroad", "fullstack"] if args.domain == "all" else [args.domain]
     manifest = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "domain": args.domain, "repos": [], "papers": [], "huggingface": []}
 
     if not args.skip_repos:
-        tasks = [item for d in domains for item in GITHUB_REPOS[d]]
+        tasks = [item for d in domains for item in GITHUB_REPOS.get(d, [])]
         print(f"=== Cloning {len(tasks)} GitHub repos ({args.domain}) ===", flush=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
             for r in ex.map(lambda t: clone_repo(*t), tasks):
@@ -304,7 +331,7 @@ def main() -> None:
                 print(f"  [REPO] {r['name']}: {r['status']} {r.get('error', '')}", flush=True)
 
     if not args.skip_papers:
-        tasks = [item for d in domains for item in ARXIV_PAPERS[d]]
+        tasks = [item for d in domains for item in ARXIV_PAPERS.get(d, [])]
         print(f"\n=== Downloading {len(tasks)} arXiv PDFs ({args.domain}) ===", flush=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
             for r in ex.map(lambda t: download_paper(*t), tasks):
@@ -312,7 +339,7 @@ def main() -> None:
                 print(f"  [PAPER] {r['filename']}: {r['status']} {r.get('error', '')}", flush=True)
 
     if not args.skip_hf:
-        tasks = [item for d in domains for item in HF_REPOS[d]]
+        tasks = [item for d in domains for item in HF_REPOS.get(d, [])]
         print(f"\n=== Fetching {len(tasks)} Hugging Face cards ({args.domain}) ===", flush=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
             for r in ex.map(lambda t: fetch_hf_metadata(*t), tasks):
