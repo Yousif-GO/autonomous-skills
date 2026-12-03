@@ -54,10 +54,11 @@ Never repeat these visual bugs:
 
 ## 3. Generator & Mandatory Visual QA Workflow
 
-1. **Code-Generate SVGs for Exact Math:** Edit `scripts/generate_svgs.py` so every bar width, tick mark, clip path, and coordinate is computed programmatically.
-2. **Run & XML-Validate:**
+1. **Code-Generate SVGs for Exact Math:** Edit `scripts/generate_svgs.py` (README/benchmarks) or `scripts/generate_track_svgs.py` (tracks/full-stack/mastery) so every bar width, tick mark, clip path, and coordinate is computed programmatically.
+2. **Run & XML-Validate All 26 SVGs:**
    ```bash
-   python3 scripts/generate_svgs.py
+   npm run svgs
+   # runs: python3 scripts/generate_svgs.py && python3 scripts/generate_track_svgs.py
    ```
    Every generated file is parsed with `xml.etree.ElementTree.fromstring()` to guarantee valid XML.
 3. **Headless Chrome Visual Inspection (Mandatory Before Pushing):**

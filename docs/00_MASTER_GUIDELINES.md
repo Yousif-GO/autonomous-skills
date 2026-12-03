@@ -21,7 +21,11 @@
 | `docs/04_INDUSTRY_ARCHITECTURES.md` | Tesla FSD v13–v15, Waymo 6th-Gen/EMMA/WWM, Baidu Apollo, Wayve, XPeng, Zhuoyu/DJI, BYD God's Eye, Mobileye, Huawei ADS 4.0 WEWA, Li Auto MindVLA-U1, Motional SpanVLA — and transferable lessons |
 | `docs/05_DESIGN_AND_TRAINING_PIPELINE.md` | Concrete 3-tier implementation blueprints (Standalone, JetLink, Custom Dual-Loop), comma four data/distillation/NR-RFT training pipeline, and mandatory 4-gate pre-road validation |
 | `docs/06_DATASETS_AND_HF_CATALOG.md` | All public datasets & Hugging Face repos with exact URLs, licenses, sizes, gating status, and selective download commands |
-| `docs/07_DOWNLOAD_MANIFEST.md` | Verified inventory of every cloned GitHub repository, downloaded research paper PDF, and Hugging Face metadata card in this workspace |
+| `docs/07_AUTONOMOUS_RACING_RESEARCH.md` | 2024–2026 IAC/A2RL/RoboRacer/FSD/Drone camera perception, TUM SPARK, UNIMORE tkDNN, Sony AI vision RL, TRI drift, Cosmos 3 Nano |
+| `docs/08_OFFROAD_AUTONOMOUS_SYSTEMS.md` | 2025–2026 4D imaging radar, DINOv3/GOOSE 2D/3D, PIVOT/VAMOS/MAT, CVaR-MPPI, Bekker, Project Chrono 10.0, BARN/RACER, commercial retrofits |
+| `docs/09_COMPLETE_2024_2026_RESEARCH_INDEX.md` | Master verified index of **127 GitHub repos**, **81 arXiv PDFs**, and **33 Hugging Face hubs** across every domain |
+| `docs/10_E2E_FULL_STACK_BLUEPRINT.md` | Complete 8-layer open-source E2E stack (Autoware 2.0, Apollo 11.0, Zenoh/`iceoryx2`/`dora-rs`, `GLIM`/`acados`/`ad-rss-lib`, CARLA UE5/NuRec, `MCAP`/`Rerun`/`FiftyOne`, 3-layer license audit) |
+| `docs/11_AV_ENGINEERING_MASTERY_AND_POSTMORTEMS.md` | 40-year AV blueprint (1985–2026), Lie/ESKF/SLAM/BEV/MPC/RL math matrix, ISO 26262/SOTIF/ISO 34503/UL 4600/RSS, Uber/Cruise/Tesla post-mortems & **10 Non-Negotiable Engineering Invariants** |
 | `comma_recordings/` | Local comma four drive logs (`rlog.zst`, `fcamera.hevc`, `ecamera.hevc`, `turn_study`, `drive_*`) |
 | `sunnypilot/`, `auto_e2e/`, `Qwen-Drive-1.0/` | Primary local source trees (also symlinked under `repos/`) |
 | `repos/` | Shallow clones of all openpilot, frontier model, university, and industry GitHub repositories |
