@@ -1,0 +1,40 @@
+{
+  "onnx_checker": "PASS",
+  "n_held_out_turn_frames": 1623,
+  "conditions": {
+    "real_vision_feats": {
+      "n": 1623,
+      "all_turns_y_mae_m": 0.1734,
+      "all_turns_y_2s_m": 0.3078,
+      "right_y_mae_m": 0.1825,
+      "left_y_mae_m": 0.1641,
+      "yaw_mae_rad": 0.0256
+    },
+    "shuffled_straight_feats": {
+      "n": 1623,
+      "all_turns_y_mae_m": 0.8037,
+      "all_turns_y_2s_m": 1.355,
+      "right_y_mae_m": 0.8087,
+      "left_y_mae_m": 0.7986,
+      "yaw_mae_rad": 0.1752
+    },
+    "zero_vision_feats": {
+      "n": 1623,
+      "all_turns_y_mae_m": 0.6954,
+      "all_turns_y_2s_m": 1.2058,
+      "right_y_mae_m": 0.7265,
+      "left_y_mae_m": 0.6635,
+      "yaw_mae_rad": 0.1616
+    }
+  },
+  "causal_divergence": {
+    "mean_abs_dy_real_vs_straight_m": 0.8014,
+    "mean_abs_dy_2s_real_vs_straight_m": 1.3475,
+    "mean_abs_dy_real_vs_zero_m": 0.6933
+  },
+  "latency_ms_per_step": {
+    "cpu_ort": 0.685,
+    "cuda_ort": 0.623
+  },
+  "ablation_passed": true
+}

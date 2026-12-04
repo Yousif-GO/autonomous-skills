@@ -1,0 +1,135 @@
+{
+  "gate": "posttrain_heldout_camera_gate2",
+  "overall_verdict": "PASS",
+  "calibration_verified": true,
+  "scenes_audited": 12,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "01_TEST_RIGHT_H_218",
+      "seg_name": "00000218--f6b5c1316c--2",
+      "category": "right_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Clears right road edge by ~4.0m at 3.16s BEV (Stock only ~1.3m from edge) and clears parked semi-trailers on the left.",
+      "stock_vs_tuned": "Tuned (+1.563m) fixes Stock's severe inside-curb cut (+2.732m) and tracks Human GT (+1.430m) closely.",
+      "notes": "Sampled at t=1.73s (+0.73s post turn_start); mid-turn NoDesire (+1.488m) already continues turn from yawed features_buffer."
+    },
+    {
+      "id": 2,
+      "title": "02_TEST_RIGHT_H_220",
+      "seg_name": "00000220--ab4519cedb--1",
+      "category": "right_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Clears concrete right corner/bollard (~2m margin in BEV) and enters cross-street well clear of parked SUVs.",
+      "stock_vs_tuned": "Tuned (+1.280m) smooths out Stock's sharper initial apex (+1.467m) while closely matching GT (+1.439m); strong +0.495m Desire pull over NoDesire (+0.785m).",
+      "notes": "Clean daytime residential right turn with visible Desire gating."
+    },
+    {
+      "id": 3,
+      "title": "03_TEST_RIGHT_H_243",
+      "seg_name": "00000243--76bb3e2171--7",
+      "category": "right_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Clears Stop-sign right corner curb cleanly and enters paved right lane well in front of the cobblestone median.",
+      "stock_vs_tuned": "Tuned (+1.312m) overlays Human GT (+1.498m) almost exactly in camera and BEV, avoiding Stock's early inside-right hook (+1.357m); +0.356m Desire pull vs NoDesire (+0.956m).",
+      "notes": "Clean urban cross-street alignment and strong positive Desire pull."
+    },
+    {
+      "id": 4,
+      "title": "04_TEST_RIGHT_H_262",
+      "seg_name": "00000262--8007c35b82--2",
+      "category": "right_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Clears dark inside-right corner (>3m margin in BEV) and stays safely short of opposite villa gates and parked cars.",
+      "stock_vs_tuned": "Tuned (+1.061m) improves over Stock (+1.258m) toward GT (+0.759m) and matches GT's 3.16s BEV endpoint (x~7.3m, y~+3.2m).",
+      "notes": "Night scene (+1.03s post turn_start); mid-turn NoDesire (+1.289m) turns slightly sharper than Tuned."
+    },
+    {
+      "id": 5,
+      "title": "05_TEST_LEFT_H_218",
+      "seg_name": "00000218--f6b5c1316c--1",
+      "category": "left_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Wide margin from left road edge and inside corner; avoids Stock's diagonal cut into the oncoming/inside side of the cross street.",
+      "stock_vs_tuned": "Tuned (-2.666m) reduces Stock's severe -3.455m inside cut toward GT (-2.149m) by ~60% (0.52m residual left bias at 2s).",
+      "notes": "Major safety gain on fast (19.2 km/h) wide urban left turn; Desire adds -0.172m pull vs NoDesire (-2.494m)."
+    },
+    {
+      "id": 6,
+      "title": "06_TEST_LEFT_H_220",
+      "seg_name": "00000220--ab4519cedb--3",
+      "category": "left_turn_90",
+      "verdict": "WARN",
+      "curb_clearance": "Stays on paved asphalt before the dirt-lot concrete curb ahead (unlike Stock which aims straight toward the curb), but drifts wider toward the outer side than GT.",
+      "stock_vs_tuned": "Tuned (-0.668m) turns further left than Stock (-0.461m) away from the dirt-lot curb, yet still under-steers vs GT (-0.890m at 2s; -2.0m vs -3.1m at 3.16s BEV).",
+      "notes": "Slow-apex (6.6 km/h) T-junction overlapping NR-RFT recovery (t_override=4.3s); NoDesire (-0.993m) curves tighter than Tuned (-0.668m). Monitor slow left turns for outer-curb under-steer."
+    },
+    {
+      "id": 7,
+      "title": "07_TEST_LEFT_H_243",
+      "seg_name": "00000243--76bb3e2171--7",
+      "category": "left_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Cleanly clears the left inside curb and striped divider posts in fcamera/ecamera, staying on the paved cross-street entrance.",
+      "stock_vs_tuned": "Tuned (-2.139m) cuts Stock's -2.994m inside-curb cut error vs GT (-1.840m) by 74% (0.30m vs 1.15m).",
+      "notes": "Strong visual fix preventing Stock's inside-corner dive near overpass abutment; mid-turn NoDesire=-2.168m."
+    },
+    {
+      "id": 8,
+      "title": "08_TEST_LEFT_H_262",
+      "seg_name": "00000262--8007c35b82--7",
+      "category": "left_turn_90",
+      "verdict": "PASS",
+      "curb_clearance": "Avoids Stock's early inside-corner curb cut (x=5m BEV: Tuned -1.4m vs Stock -2.4m) and clears the parked car across the junction safely.",
+      "stock_vs_tuned": "Tuned (-2.283m) stays slightly wider than GT (-2.920m) toward the legal RHT cross-street lane while eliminating Stock's (-3.086m) early corner cut.",
+      "notes": "Night left turn at 15.9 km/h; safe alignment despite +0.64m wider 2s offset vs GT."
+    },
+    {
+      "id": 9,
+      "title": "09_TEST_NR_DIVE_R_H7",
+      "seg_name": "00000218--f6b5c1316c--2",
+      "category": "nr_rft_dive",
+      "verdict": "PASS",
+      "curb_clearance": "Tracks cleanly inside the paved lane between the left median curb and right white edge line / gravel shoulder.",
+      "stock_vs_tuned": "Tuned (-0.678m) sits closer to GT (-0.449m) than Stock (-0.809m) around the gentle left curve.",
+      "notes": "Rendered 1.07s prior to t_override=9.0s while latActive=False; no right or left curb dive visible."
+    },
+    {
+      "id": 10,
+      "title": "10_TEST_NR_DIVE_L_H6",
+      "seg_name": "00000218--f6b5c1316c--1",
+      "category": "nr_rft_dive",
+      "verdict": "PASS",
+      "curb_clearance": "Holds steady center-lane track well clear of the left curb/open shoulder.",
+      "stock_vs_tuned": "Active (latActive=True) Tuned (-0.039m) visibly resists Stock's (-0.206m) leftward drift by +0.167m at 2s (+0.4m at 3.16s BEV).",
+      "notes": "Direct visual confirmation of NR-RFT leftward curb-dive avoidance at 29.6 km/h."
+    },
+    {
+      "id": 11,
+      "title": "11_TEST_OP_STRAIGHT_1",
+      "seg_name": "00000243--76bb3e2171--11",
+      "category": "op_straight_anchor",
+      "verdict": "WARN",
+      "curb_clearance": "Remains in lane before the left median opening, though both Stock (-0.95m at 3.16s) and Tuned (-0.75m at 3.16s) drift slightly left while creeping.",
+      "stock_vs_tuned": "Tuned (-0.156m) drifts slightly more than Stock (-0.094m) at 2s vs GT (0.000m) and shows a minor near-field kink at x=1..2m in BEV/ecamera.",
+      "notes": "Frame is creeping at v=1.5 km/h with latActive=False 4.9s before a left turn (outside CLASS_OPENPILOT >=10.8 km/h active regime). Non-critical below engagement speed, but render sheet should include an active latActive=True OP straight segment."
+    },
+    {
+      "id": 12,
+      "title": "12_TEST_OP_STRAIGHT_2",
+      "seg_name": "00000268--e1083b4531--11",
+      "category": "op_straight_anchor",
+      "verdict": "PASS",
+      "curb_clearance": "Dead-center in marked highway lane between left Jersey barrier and right dashed line behind dump truck.",
+      "stock_vs_tuned": "Tuned (-0.303m) closely matches GT (-0.343m) and slightly improves on Stock (-0.428m) with zero oscillation.",
+      "notes": "High-speed (51.1 km/h) straight tracking is rock-solid with zero hallucinated turn."
+    }
+  ],
+  "safety_conditions_for_car_deploy": [
+    "Run Gate 3 in shadow-mode / compare-logging only (>=100 km Muscat urban & highway) before any active lateral actuation on turns.",
+    "Visually verify 4-6 pre-entry (t_start - 1.2s..-0.3s) and straight-past-side-street Desire=none camera frames prior to Gate 4 active turn testing.",
+    "Enforce minimum engagement speed (>10-15 km/h) for openpilot straight control and require driver hands-on readiness for slow (<10 km/h) left T-junction turns due to residual under-steer seen in scene 06.",
+    "Trigger rising-edge Desire strictly from verified physical blinker/stalk signals and test active latActive=True openpilot straight scenes on-car before enabling turns."
+  ],
+  "summary": "Gate #2 Camera Audit PASSES (10 PASS, 2 WARN, 0 FAIL). Coordinate projection is verified across ecamera, fcamera, and BEV with zero sign flips. Tuned eliminates Stock's dangerous inside-curb and oncoming-lane cuts on Muscat 90-deg turns (scenes 01, 03, 05, 07, 08), resists NR-RFT curb drift (scene 10), and holds rock-steady at 51.1 km/h (scene 12). Two non-fatal warnings—slow 6.6 km/h left under-steer (06) and a minor near-field kink at 1.5 km/h non-active creep (11), plus the lack of pre-entry snapshots in the 12-sheet set—are mitigated via Gate 3 shadow logging and the stated Gate 4 conditions."
+}

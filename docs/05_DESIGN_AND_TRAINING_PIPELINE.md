@@ -110,6 +110,12 @@ To overcome covariate shift without a massive cloud world model:
 1. On a workstation GPU (≥24 GB VRAM), run Apache-2.0 **`Qwen-Drive-1.0`** (`Qwen-Drive-1.0/`) or **`Apollo-Vision-Net`** (`repos/industry/Apollo-Vision-Net/`) offline on recorded comma four video segments to generate pseudo-labels (drivable space, road edges, 3D bounding boxes, multi-modal trajectories).
 2. Distill those multi-target labels into a compact edge student (following **`NVlabs/Hydra-MDP`** multi-target Hydra-distillation) for TensorRT FP16/INT8 deployment on Jetson Orin NX 16GB.
 
+### Stage E: Verified Muscat Stage 2 Vision-Embedding Policy & Camera Teacher Gate ([`tools/muscat_stage2/`](../tools/muscat_stage2/README.md))
+1. **Six Dataset Integrity Fixes (`muscat_targets.py`):** Quarantine active openpilot frames (`62` OP-poison turns separated into `CLASS_OPENPILOT`), reject sign mismatches (`3`) and non-90° turns, preserve slow intersection apexes (`<3.6 km/h`), enforce route-grouped zero-leakage splits (`44` routes / `183` segs: `115/25/43`), stitch `100 Hz` neighbor kinematics (`14` neighbors), and label SpanVLA asymmetric NR-RFT negative-dive vs. human recovery windows.
+2. **Real Vision + Desire Fine-Tuning (`train_muscat_policy.py`):** Fine-tunes North Nevada V2 `driving_policy.onnx` on frozen `driving_vision.onnx` camera embeddings with `Desire` intent (`all_passed: true` across all 8 ONNXRuntime Gate 1 + Gate 2 checks; held-out `hard_hotspot_test_routes` lateral MAE improves Right `0.3964 -> 0.1825 m`, Left `0.3592 -> 0.1641 m`, NR recovery `0.3448 -> 0.1939 m`, `60.0%` dive avoidance, `+4.5 mm` OP anchor drift).
+3. **Vision-Embedding Causal Ablation & Camera Teacher Audit:** With identical `Desire` pulses, replacing real cross-street vision embeddings with straight-road features degrades held-out turn MAE from `0.1734 m` to `0.8037 m` (and `0.6954 m` zeroed). Both pre-train (`6` scenes) and post-train (`12` held-out scenes) `ecamera`/`fcamera` + BEV inspections PASS under the independent multimodal Teacher Gate (`teacher_camera_audit.json`).
+4. **Comma Four `DEV=QCOM` Tinygrad Compilation:** [`deploy_comma4_stage2.sh`](../tools/muscat_stage2/deploy_comma4_stage2.sh) verifies `SHA256SUMS.txt`, compiles `driving_vision.onnx` + `driving_policy_muscat_v1.onnx` on-device via `openpilot/sunnypilot/modeld_v2/compile_modeld.py`, and gates activation behind Gate 3 Shadow Mode (`BlinkerPauseLateral=1`) before Gate 4 empty-lot validation (`opendbc/safety/` unmodified).
+
 ---
 
 ## 3. Mandatory 4-Gate Pre-Road Validation & Safety Protocol
