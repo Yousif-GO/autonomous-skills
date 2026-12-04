@@ -81,8 +81,11 @@ if ! git diff --quiet opendbc_repo/opendbc/safety/ 2>/dev/null; then
   echo "SAFETY VIOLATION: opendbc safety has local edits!"
   exit 1
 fi
-PYTHONPATH=/data/openpilot:/data/openpilot/opendbc_repo DEV=QCOM TINYGRAD_PATH=/data/openpilot/tinygrad_repo \
-  /usr/local/venv/bin/python openpilot/sunnypilot/modeld_v2/compile_modeld.py \
+rm -f "${REMOTE_STAGE2}/muscat_stage2_v1_tinygrad.pkl" "${REMOTE_STAGE2}/muscat_stage2_v1_tinygrad.pkl.cache"
+PYTHONPATH=/data/openpilot:/data/openpilot/opendbc_repo \
+  DEV=QCOM IMAGE=1 FLOAT16=1 NOLOCALS=1 JIT_BATCH_SIZE=0 OPENPILOT_HACKS=1 \
+  TINYGRAD_PATH=/data/openpilot/tinygrad_repo \
+  taskset -c 7 /usr/local/venv/bin/python openpilot/sunnypilot/modeld_v2/compile_modeld.py \
   --model-type vision_policy \
   --model-size 512x256 \
   --camera-resolutions 1344x760 1928x1208 \
